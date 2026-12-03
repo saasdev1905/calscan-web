@@ -48,4 +48,7 @@ export const env = {
   stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET ?? "",
   /** Signs session cookies / tokens. Long random string. */
   sessionSecret: process.env.SESSION_SECRET ?? "",
+  /** Magic sign-in links. Resend (resend.com) key and the verified sender. */
+  resendKey: process.env.RESEND_API_KEY ?? "",
+  mailFrom: process.env.MAIL_FROM ?? "CalScan <hello@calscanai.app>",
 };

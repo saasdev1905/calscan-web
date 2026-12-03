@@ -67,8 +67,12 @@ Betik şunları yapar ve diğer sitelere **dokunmaz**:
 **CoinGecko anahtarını ekle:**
 ```bash
 nano /var/www/calscan/server/.env
-# COINGECKO_API_KEY=buraya_anahtar
-# COINGECKO_PLAN=demo   (ücretsiz Demo key)  ya da  pro  (35$ Basic plan)
+# USDA_API_KEY=buraya_anahtar        (bedava: https://fdc.nal.usda.gov/api-key-signup)
+# ANTHROPIC_API_KEY=                   (CalScan Brief + Photo Scan)
+# STRIPE_SECRET_KEY=sk_live_...        (Stripe → Developers → API keys)
+# STRIPE_WEBHOOK_SECRET=whsec_...      (Stripe → Developers → Webhooks → endpoint https://calscanai.app/api/v1/billing/webhook)
+# RESEND_API_KEY=                      (giriş e-postaları; resend.com, domain doğrulanmış olmalı)
+# SESSION_SECRET=                      (uzun rastgele: openssl rand -hex 32)
 pm2 restart calscan-api --update-env
 ```
 Demo key ile yenileme hızları otomatik yavaşlar (ayda 10.000 çağrı sınırının altında kalmak için),
@@ -110,3 +114,21 @@ Kayıtlar: `tail -f /var/log/calscan-deploy.log`. Derleme başarısız olursa ca
 | API kullanım sayısı | `curl -s -H "Authorization: Bearer ADMIN_TOKEN" http://127.0.0.1:8788/v1/health` |
 
 `ADMIN_TOKEN` değeri `server/.env` içinde.
+
+
+## 7. Stripe (10 dk)
+
+1. Stripe → Developers → API keys → **Secret key** (`sk_live_...`) → `.env` içine `STRIPE_SECRET_KEY`.
+2. Stripe → Developers → Webhooks → **Add endpoint**:
+   - URL: `https://calscanai.app/api/v1/billing/webhook`
+   - Events: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`
+   - Açılan **Signing secret** (`whsec_...`) → `.env` içine `STRIPE_WEBHOOK_SECRET`.
+3. Stripe → Settings → Billing → **Customer portal** → "Activate" (iptal ve kart değişimi müşteride).
+4. `pm2 restart calscan-api`. Ürünler ve fiyatlar Stripe'ta ilk satın almada kendiliğinden oluşur (`config/products.json`).
+
+Test için önce `sk_test_` anahtarıyla dene; Stripe test kartı `4242 4242 4242 4242`.
+
+## 8. Giriş e-postaları (5 dk)
+
+Şifre yok; kullanıcı e-postasına tek kullanımlık link gider. resend.com'da hesap aç → Domains → `calscanai.app` ekle →
+verdiği DNS kayıtlarını Cloudflare'e gir → API key al → `.env` içine `RESEND_API_KEY`. Boşsa linkler sadece loga yazılır.

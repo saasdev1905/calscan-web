@@ -1,0 +1,11 @@
+{
+  "_readme": "The Pro catalogue. Prices are in USD cents. The server creates matching Stripe products and prices on first use (by lookup_key), so nothing has to be made by hand in the Stripe dashboard. Changing a price here creates a new Stripe price; existing subscribers keep theirs.",
+  "currency": "usd",
+  "products": {
+    "scan": { "name": "CalScan Photo Scan", "weekly": 500, "monthly": 1500, "credits": [{ "n": 50, "price": 999 }, { "n": 100, "price": 1499 }, { "n": 250, "price": 2999 }] },
+    "planner": { "name": "CalScan Meal Planner", "weekly": 500, "monthly": 1500 },
+    "coach": { "name": "CalScan Adaptive Coach", "weekly": 500, "monthly": 1500 },
+    "recipes": { "name": "CalScan Recipe Pro", "weekly": 500, "monthly": 1500, "credits": [{ "n": 10, "price": 499 }] },
+    "report": { "name": "CalScan Weekly Report", "weekly": 500, "monthly": 1500, "credits": [{ "n": 1, "price": 299 }] }
+  }
+}

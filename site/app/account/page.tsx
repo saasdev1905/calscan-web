@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-export const metadata: Metadata = { title: "Account", robots: { index: false } };
-export default function Account() {
+import { Account } from "@/components/Account";
+export const metadata: Metadata = { title: "Your account", robots: { index: false } };
+export default function AccountPage() {
   return (
-    <div className="gutter page"><div className="wrap legal">
-      <h1 style={{ fontSize: 36, margin: "28px 0 10px" }}>Your account</h1>
-      <p style={{ color: "var(--fg-2)" }}>Sign-in, subscriptions and credits appear here once billing is connected.</p>
-      <Link className="btn gold" href="/pro" style={{ marginTop: 16 }}>See Pro products</Link>
+    <div className="gutter page"><div className="wrap">
+      <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Account</span></nav>
+      <div className="shead" style={{ marginTop: 18 }}><div><div className="eyebrow">account</div><h1 style={{ fontSize: "clamp(30px,4.5vw,44px)" }}>Your account</h1><p>Subscriptions, credits and sign-in. One account for the site and the apps.</p></div></div>
+      <Account />
     </div></div>
   );
 }

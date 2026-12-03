@@ -6,6 +6,9 @@ import { callStats } from "./lib/http.js";
 import { Engine } from "./engine.js";
 import { NUTRIENTS } from "./lib/types.js";
 import * as briefMod from "./providers/brief.js";
+import { UserStore } from "./lib/users.js";
+import { Billing } from "./lib/billing.js";
+import { billingRoutes } from "./routes/billing.js";
 
 function bearerIs(req: FastifyRequest, token: string): boolean {
   if (!token) return false;
@@ -45,7 +48,13 @@ const slugOk = (s: string) => /^[a-z0-9][a-z0-9-]{0,99}$/.test(s);
 export async function buildApp(engine: Engine, opts: { logger?: boolean } = {}) {
   const app = Fastify({ logger: opts.logger === false ? false : { level: process.env.NODE_ENV === "production" ? "warn" : "info" }, trustProxy: true });
   const devOrigins = process.env.NODE_ENV === "production" ? [] : [/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/];
-  await app.register(cors, { origin: [env.siteOrigin, ...devOrigins] });
+  await app.register(cors, { origin: [env.siteOrigin, ...devOrigins], credentials: true });
+
+  // Accounts and Stripe billing
+  const users = new UserStore(env.dataDir, env.sessionSecret || "dev-only-secret-change-me");
+  const billing = new Billing(env.stripeSecret, env.stripeWebhookSecret, env.siteOrigin, app.log);
+  await app.register(billingRoutes, { users, billing });
+  app.addHook("onClose", async () => users.flush());
 
   // Product lookups and searches can reach upstream: cap each visitor.
   const readLimit = new Limiter(120, 60_000);
@@ -64,6 +73,7 @@ export async function buildApp(engine: Engine, opts: { logger?: boolean } = {}) 
       ok: true, dataMode: env.dataMode, foods: foods.data?.length ?? 0, foodsUpdatedAt: foods.updatedAt ? new Date(foods.updatedAt).toISOString() : null,
       recipes: engine.recipes().length, products: engine.productIndex().length, restaurants: engine.restaurantList().length,
       briefs: { ...engine.briefStats(), note: briefMod.lastNote || undefined },
+      billing: { stripe: billing.enabled, webhook: !!env.stripeWebhookSecret, mail: !!env.resendKey, users: users.count() },
       ...(admin ? { layers: engine.cache.status(), upstream: callStats() } : {}),
     };
   });

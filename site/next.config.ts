@@ -5,7 +5,7 @@ const config: NextConfig = {
   // deploy.sh builds into a separate folder and swaps it in, so the live site never serves a half-built folder
   distDir: process.env.NEXT_DIST_DIR || ".next",
   async redirects() {
-    // One canonical host for Google: www.calscanai.app -> blockdeck.app
+    // One canonical host for Google: www.calscanai.app -> calscanai.app
     return [{ source: "/:path*", has: [{ type: "host", value: "www.calscanai.app" }], destination: "https://calscanai.app/:path*", permanent: true }];
   },
   async rewrites() {
@@ -13,7 +13,7 @@ const config: NextConfig = {
     const api = process.env.INTERNAL_API ?? "http://127.0.0.1:8788";
     return [
       { source: "/api/:path*", destination: `${api}/:path*` },
-      // Coin and sector logos are served from our own domain (the API downloads and resizes them once)
+      // Product and recipe photos are served from our own domain (the API downloads and resizes them once)
       { source: "/img/:file", destination: `${api}/v1/img/:file` },
     ];
   },

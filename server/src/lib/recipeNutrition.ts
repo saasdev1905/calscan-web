@@ -14,7 +14,7 @@ const UNITS: Record<string, number> = {
 const FRACTIONS: Record<string, number> = { "½": 0.5, "¼": 0.25, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "1/2": 0.5, "1/4": 0.25, "3/4": 0.75, "1/3": 1 / 3, "2/3": 2 / 3, "1/8": 0.125 };
 
 export function parseMeasure(m: string): { qty: number; unit: string | null } {
-  let s = m.toLowerCase().replace(/\(.*?\)/g, " ").trim();
+  let s = m.toLowerCase().replace(/\(.*?\)/g, " ").replace(/(\d)([a-z])/g, "$1 $2").trim();
   for (const [f, v] of Object.entries(FRACTIONS)) s = s.replace(f, ` ${v} `);
   const nums = s.match(/\d+(\.\d+)?/g)?.map(Number) ?? [];
   const qty = nums.length === 2 && nums[1] < 1 ? nums[0] + nums[1] : nums[0] ?? 1;
