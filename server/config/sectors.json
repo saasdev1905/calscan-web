@@ -1,0 +1,18 @@
+[
+  { "id": "fruits", "name": "Fruits", "blurb": "Fresh and dried fruit: natural sugars, fiber, vitamin C and potassium." },
+  { "id": "vegetables", "name": "Vegetables", "blurb": "Leafy greens, roots and everything in between. Low in calories, high in fiber and micronutrients." },
+  { "id": "meat", "name": "Meat", "blurb": "Beef, pork and lamb: complete protein, iron, zinc and B12, with fat that varies a lot by cut." },
+  { "id": "poultry", "name": "Poultry", "blurb": "Chicken and turkey, the leanest everyday protein when the skin comes off." },
+  { "id": "seafood", "name": "Fish & seafood", "blurb": "Omega-3 fats, iodine and lean protein. Fatty fish carry more calories, white fish fewer." },
+  { "id": "eggs", "name": "Eggs", "blurb": "Whole eggs, whites and yolks in every cooking style." },
+  { "id": "dairy", "name": "Dairy", "blurb": "Milk, yogurt and cheese: calcium, protein and a wide range of fat levels." },
+  { "id": "grains", "name": "Grains & bread", "blurb": "Rice, oats, pasta and bread: the main carbohydrate sources in most diets." },
+  { "id": "legumes", "name": "Beans & legumes", "blurb": "Beans, lentils, chickpeas and soy: plant protein with plenty of fiber." },
+  { "id": "nuts-seeds", "name": "Nuts & seeds", "blurb": "Energy dense, rich in unsaturated fat, protein and minerals. Portions matter." },
+  { "id": "fats-oils", "name": "Fats & oils", "blurb": "Oils, butter and spreads: the most calorie-dense foods there are, about 9 kcal per gram." },
+  { "id": "sweets", "name": "Sweets & desserts", "blurb": "Chocolate, cookies, ice cream and sugars." },
+  { "id": "drinks", "name": "Drinks", "blurb": "Coffee, tea, juice, soda, alcohol and plant milks." },
+  { "id": "fast-food", "name": "Fast food", "blurb": "Burgers, pizza, fries and fried chicken as typically served." },
+  { "id": "snacks", "name": "Snacks", "blurb": "Chips, crackers, popcorn, bars and jerky." },
+  { "id": "prepared", "name": "Prepared meals & sauces", "blurb": "Common dishes, salads, soups and condiments." }
+]

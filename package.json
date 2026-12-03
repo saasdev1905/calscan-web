@@ -1,0 +1,15 @@
+{
+  "name": "calscan",
+  "private": true,
+  "description": "CalScan: food calories, nutrition facts, recipes and AI meal scanning. Server and website in one repo.",
+  "workspaces": ["server", "site"],
+  "scripts": {
+    "dev:server": "npm run dev -w server",
+    "dev:site": "npm run dev -w site",
+    "build": "npm run build -w server && npm run build -w site",
+    "start:server": "npm run start -w server",
+    "start:site": "npm run start -w site",
+    "test": "npm test -w server"
+  },
+  "engines": { "node": ">=22" }
+}

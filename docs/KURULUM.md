@@ -1,0 +1,112 @@
+# CalScan kurulum rehberi
+
+Bu rehber siteyi ve API'yi Contabo sunucuna kurar, Cloudflare'i önüne koyar ve
+GitHub'a her gönderimde sunucunun kendini otomatik güncellemesini sağlar.
+Toplam süre: yaklaşık 30-45 dakika. Bir kere yapılıyor.
+
+Düzen: **Ziyaretçi → Cloudflare → Apache/cPanel (Contabo) → site (3000) ve API (8788)**
+
+---
+
+## 1. Kodu GitHub'a koy (5 dk)
+
+Tamamlandı: kod `saasdev1905/calscan` (private) reposunda.
+
+## 2. WHM: calscan.app hesabını aç (3 dk)
+
+Sunucu cPanel (AlmaLinux + Apache) olduğu için CalScan, diğer siteler gibi cPanel'de bir hesap olarak durur.
+nginx **kurulmaz**; Apache, calscan.app isteklerini CalScan'e yönlendirir.
+
+1. WHM → **Account Functions → Create a New Account**
+   - Domain: `calscan.app` · Username: `calscan` · güçlü bir şifre · Package: varsayılan
+2. **Create**.
+
+## 3. SSL: Cloudflare sertifikasını WHM'e kur (5 dk)
+
+1. Cloudflare → **calscan.app → SSL/TLS → Origin Server → Create Certificate**
+   → varsayılanlar (calscan.app ve *.calscan.app, 15 yıl) → **Create**.
+   Ekranda **Origin Certificate** ve **Private Key** çıkar. Sayfayı kapatma; Private Key bir daha gösterilmez.
+2. WHM → **SSL/TLS → Install an SSL Certificate on a Domain**
+   - Domain: `calscan.app`
+   - Certificate kutusuna **Origin Certificate**, Private Key kutusuna **Private Key** metnini yapıştır
+   - **Install**.
+3. (Önerilen) WHM → **SSL/TLS → Manage AutoSSL → Manage Users** → `calscan` için **Disable AutoSSL**.
+   Böylece cPanel bu sertifikayı kendi sertifikasıyla değiştirmeye çalışmaz.
+
+Cloudflare tarafındaki DNS kaydını (A → sunucu IP'si, turuncu bulut açık), **Full (strict)** SSL modunu ve
+**Always Use HTTPS** ayarını Claude yapar.
+
+## 4. Sunucuyu kur (15 dk)
+
+Sunucuda root olarak:
+
+```bash
+# Sunucunun özel repoyu okuyabilmesi için bir "deploy key"
+ssh-keygen -t ed25519 -f ~/.ssh/calscan_repo -N ""
+cat ~/.ssh/calscan_repo.pub
+#   Çıkan satırı GitHub → saasdev1905/calscan → Settings → Deploy keys → Add deploy key
+#   (Allow write access KAPALI) → Add key
+# Ayrı takma ad: sunucudaki diğer GitHub ayarları etkilenmez
+printf "Host github-calscan\n  HostName github.com\n  IdentityFile ~/.ssh/calscan_repo\n  IdentitiesOnly yes\n" >> ~/.ssh/config
+
+git clone git@github-calscan:saasdev1905/calscan.git /var/www/calscan
+bash /var/www/calscan/deploy/setup-server.sh
+```
+
+Betik şunları yapar ve diğer sitelere **dokunmaz**:
+- Node.js 22'yi ayrı bir klasöre (`/opt/calscan-node`) kurar; sistemde Node varsa ona dokunmaz
+- PM2'yi kurar, API'yi (8788) ve siteyi (3000) derleyip başlatır, sunucu yeniden açılınca otomatik kalkmalarını sağlar
+- `server/.env` dosyasını oluşturur, gizli anahtarları rastgele üretir
+- Apache'ye sadece calscan.app için bir cPanel "userdata include" dosyası ekler
+  (`/etc/apache2/conf.d/userdata/.../calscan.app/calscan-proxy.conf`). cPanel güncellemelerinde kaybolmaz.
+  Apache testi geçmezse dosya geri alınır, diğer siteler etkilenmez.
+
+> 3000 veya 8788 portu başka bir program tarafından kullanılıyorsa betik durur
+> ve hiçbir şeyi değiştirmez. Bu durumda Claude'a söyle, portları değiştiririz.
+
+**CoinGecko anahtarını ekle:**
+```bash
+nano /var/www/calscan/server/.env
+# COINGECKO_API_KEY=buraya_anahtar
+# COINGECKO_PLAN=demo   (ücretsiz Demo key)  ya da  pro  (35$ Basic plan)
+pm2 restart calscan-api --update-env
+```
+Demo key ile yenileme hızları otomatik yavaşlar (ayda 10.000 çağrı sınırının altında kalmak için),
+elle bir şey değiştirmen gerekmez. Basic plana geçince `COINGECKO_PLAN=pro` yapman yeterli.
+
+**Kontrol:**
+```bash
+curl -s http://127.0.0.1:8788/v1/health | head -c 600
+pm2 status
+```
+Tarayıcıda https://calscan.app açılmalı.
+
+## 5. Otomatik güncelleme (1 dk)
+
+Sunucu her 2 dakikada GitHub'a bakar; yeni kod varsa kendini günceller. GitHub'a hiçbir anahtar veya şifre konmaz.
+
+```bash
+bash /var/www/calscan/deploy/enable-auto-update.sh
+```
+
+Kayıtlar: `tail -f /var/log/calscan-deploy.log`. Derleme başarısız olursa canlı site eskisi gibi çalışmaya devam eder.
+
+## 6. Google'a tanıt (5 dk)
+
+1. https://search.google.com/search-console → **Add property** → **Domain** → `calscan.app`
+2. Verdiği TXT kaydını Cloudflare DNS'e ekle (Type `TXT`, Name `@`).
+3. Doğrulandıktan sonra **Sitemaps** → `https://calscan.app/sitemap.xml` gönder.
+
+---
+
+## Sık kullanılan komutlar
+
+| İş | Komut |
+|---|---|
+| Durum | `pm2 status` |
+| API kayıtları | `pm2 logs calscan-api --lines 100` |
+| Site kayıtları | `pm2 logs calscan-site --lines 100` |
+| Elle güncelle | `bash /var/www/calscan/deploy/deploy.sh` |
+| API kullanım sayısı | `curl -s -H "Authorization: Bearer ADMIN_TOKEN" http://127.0.0.1:8788/v1/health` |
+
+`ADMIN_TOKEN` değeri `server/.env` içinde.

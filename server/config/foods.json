@@ -1,0 +1,4681 @@
+{
+ "_readme": "Tier 1 foods. slug = URL, query = what we ask USDA for (first Foundation/SR Legacy hit; set fdcId to pin one), aliases feed search, portions are shown on the page in this order. rank = order in lists and sitemap tiers. Add a line, restart the server, the page appears once USDA answers.",
+ "foods": [
+  {
+   "slug": "banana",
+   "name": "Banana",
+   "sector": "fruits",
+   "query": "Bananas, raw",
+   "aliases": [
+    "bananas"
+   ],
+   "portions": [
+    {
+     "label": "1 medium (7-8 in)",
+     "grams": 118.0
+    },
+    {
+     "label": "1 large",
+     "grams": 136.0
+    },
+    {
+     "label": "1 small",
+     "grams": 101.0
+    },
+    {
+     "label": "1 cup sliced",
+     "grams": 150.0
+    }
+   ],
+   "rank": 1
+  },
+  {
+   "slug": "apple",
+   "name": "Apple",
+   "sector": "fruits",
+   "query": "Apples, raw, with skin",
+   "aliases": [
+    "apples",
+    "red apple",
+    "green apple"
+   ],
+   "portions": [
+    {
+     "label": "1 medium (3 in)",
+     "grams": 182.0
+    },
+    {
+     "label": "1 small",
+     "grams": 149.0
+    },
+    {
+     "label": "1 large",
+     "grams": 223.0
+    },
+    {
+     "label": "1 cup sliced",
+     "grams": 109.0
+    }
+   ],
+   "rank": 2
+  },
+  {
+   "slug": "avocado",
+   "name": "Avocado",
+   "sector": "fruits",
+   "query": "Avocados, raw, all commercial varieties",
+   "aliases": [
+    "avocados",
+    "hass avocado"
+   ],
+   "portions": [
+    {
+     "label": "1 whole (medium)",
+     "grams": 150.0
+    },
+    {
+     "label": "half",
+     "grams": 75.0
+    },
+    {
+     "label": "1 cup sliced",
+     "grams": 146.0
+    },
+    {
+     "label": "1 tbsp mashed",
+     "grams": 14.0
+    }
+   ],
+   "rank": 3
+  },
+  {
+   "slug": "orange",
+   "name": "Orange",
+   "sector": "fruits",
+   "query": "Oranges, raw, all commercial varieties",
+   "aliases": [
+    "oranges",
+    "navel orange"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 131.0
+    },
+    {
+     "label": "1 large",
+     "grams": 184.0
+    },
+    {
+     "label": "1 cup sections",
+     "grams": 180.0
+    }
+   ],
+   "rank": 4
+  },
+  {
+   "slug": "strawberries",
+   "name": "Strawberries",
+   "sector": "fruits",
+   "query": "Strawberries, raw",
+   "aliases": [
+    "strawberry"
+   ],
+   "portions": [
+    {
+     "label": "1 cup whole",
+     "grams": 144.0
+    },
+    {
+     "label": "1 large berry",
+     "grams": 18.0
+    },
+    {
+     "label": "1 cup halves",
+     "grams": 152.0
+    }
+   ],
+   "rank": 5
+  },
+  {
+   "slug": "blueberries",
+   "name": "Blueberries",
+   "sector": "fruits",
+   "query": "Blueberries, raw",
+   "aliases": [
+    "blueberry"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 148.0
+    },
+    {
+     "label": "half cup",
+     "grams": 74.0
+    }
+   ],
+   "rank": 6
+  },
+  {
+   "slug": "grapes",
+   "name": "Grapes",
+   "sector": "fruits",
+   "query": "Grapes, red or green (European type), raw",
+   "aliases": [
+    "grape",
+    "red grapes",
+    "green grapes"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 151.0
+    },
+    {
+     "label": "10 grapes",
+     "grams": 49.0
+    }
+   ],
+   "rank": 7
+  },
+  {
+   "slug": "watermelon",
+   "name": "Watermelon",
+   "sector": "fruits",
+   "query": "Watermelon, raw",
+   "aliases": [
+    "watermelons"
+   ],
+   "portions": [
+    {
+     "label": "1 cup diced",
+     "grams": 152.0
+    },
+    {
+     "label": "1 wedge (1/16 melon)",
+     "grams": 286.0
+    }
+   ],
+   "rank": 8
+  },
+  {
+   "slug": "pineapple",
+   "name": "Pineapple",
+   "sector": "fruits",
+   "query": "Pineapple, raw, all varieties",
+   "aliases": [
+    "pineapples"
+   ],
+   "portions": [
+    {
+     "label": "1 cup chunks",
+     "grams": 165.0
+    },
+    {
+     "label": "1 slice",
+     "grams": 84.0
+    }
+   ],
+   "rank": 9
+  },
+  {
+   "slug": "mango",
+   "name": "Mango",
+   "sector": "fruits",
+   "query": "Mangos, raw",
+   "aliases": [
+    "mangoes",
+    "mangos"
+   ],
+   "portions": [
+    {
+     "label": "1 cup pieces",
+     "grams": 165.0
+    },
+    {
+     "label": "1 whole",
+     "grams": 336.0
+    }
+   ],
+   "rank": 10
+  },
+  {
+   "slug": "peach",
+   "name": "Peach",
+   "sector": "fruits",
+   "query": "Peaches, yellow, raw",
+   "aliases": [
+    "peaches"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 150.0
+    },
+    {
+     "label": "1 cup sliced",
+     "grams": 154.0
+    }
+   ],
+   "rank": 11
+  },
+  {
+   "slug": "pear",
+   "name": "Pear",
+   "sector": "fruits",
+   "query": "Pears, raw",
+   "aliases": [
+    "pears"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 178.0
+    },
+    {
+     "label": "1 cup sliced",
+     "grams": 140.0
+    }
+   ],
+   "rank": 12
+  },
+  {
+   "slug": "cherries",
+   "name": "Cherries",
+   "sector": "fruits",
+   "query": "Cherries, sweet, raw",
+   "aliases": [
+    "cherry",
+    "sweet cherries"
+   ],
+   "portions": [
+    {
+     "label": "1 cup with pits",
+     "grams": 138.0
+    },
+    {
+     "label": "10 cherries",
+     "grams": 68.0
+    }
+   ],
+   "rank": 13
+  },
+  {
+   "slug": "kiwi",
+   "name": "Kiwi",
+   "sector": "fruits",
+   "query": "Kiwifruit, green, raw",
+   "aliases": [
+    "kiwifruit",
+    "kiwis"
+   ],
+   "portions": [
+    {
+     "label": "1 fruit",
+     "grams": 69.0
+    },
+    {
+     "label": "1 cup sliced",
+     "grams": 180.0
+    }
+   ],
+   "rank": 14
+  },
+  {
+   "slug": "lemon",
+   "name": "Lemon",
+   "sector": "fruits",
+   "query": "Lemons, raw, without peel",
+   "aliases": [
+    "lemons"
+   ],
+   "portions": [
+    {
+     "label": "1 fruit",
+     "grams": 58.0
+    },
+    {
+     "label": "1 tbsp juice",
+     "grams": 15.0
+    }
+   ],
+   "rank": 15
+  },
+  {
+   "slug": "lime",
+   "name": "Lime",
+   "sector": "fruits",
+   "query": "Limes, raw",
+   "aliases": [
+    "limes"
+   ],
+   "portions": [
+    {
+     "label": "1 fruit",
+     "grams": 67.0
+    }
+   ],
+   "rank": 16
+  },
+  {
+   "slug": "raspberries",
+   "name": "Raspberries",
+   "sector": "fruits",
+   "query": "Raspberries, raw",
+   "aliases": [
+    "raspberry"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 123.0
+    }
+   ],
+   "rank": 17
+  },
+  {
+   "slug": "blackberries",
+   "name": "Blackberries",
+   "sector": "fruits",
+   "query": "Blackberries, raw",
+   "aliases": [
+    "blackberry"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 144.0
+    }
+   ],
+   "rank": 18
+  },
+  {
+   "slug": "cantaloupe",
+   "name": "Cantaloupe",
+   "sector": "fruits",
+   "query": "Melons, cantaloupe, raw",
+   "aliases": [
+    "melon",
+    "rockmelon"
+   ],
+   "portions": [
+    {
+     "label": "1 cup diced",
+     "grams": 156.0
+    },
+    {
+     "label": "1 wedge",
+     "grams": 69.0
+    }
+   ],
+   "rank": 19
+  },
+  {
+   "slug": "pomegranate",
+   "name": "Pomegranate",
+   "sector": "fruits",
+   "query": "Pomegranates, raw",
+   "aliases": [
+    "pomegranates",
+    "pomegranate seeds"
+   ],
+   "portions": [
+    {
+     "label": "1 cup arils",
+     "grams": 174.0
+    },
+    {
+     "label": "1 whole (4 in)",
+     "grams": 282.0
+    }
+   ],
+   "rank": 20
+  },
+  {
+   "slug": "dates",
+   "name": "Dates",
+   "sector": "fruits",
+   "query": "Dates, medjool",
+   "aliases": [
+    "medjool dates",
+    "date"
+   ],
+   "portions": [
+    {
+     "label": "1 date",
+     "grams": 24.0
+    },
+    {
+     "label": "1 cup pitted",
+     "grams": 147.0
+    }
+   ],
+   "rank": 21
+  },
+  {
+   "slug": "raisins",
+   "name": "Raisins",
+   "sector": "fruits",
+   "query": "Raisins, dark, seedless",
+   "aliases": [
+    "raisin"
+   ],
+   "portions": [
+    {
+     "label": "1 small box (1.5 oz)",
+     "grams": 43.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 145.0
+    }
+   ],
+   "rank": 22
+  },
+  {
+   "slug": "coconut",
+   "name": "Coconut",
+   "sector": "fruits",
+   "query": "Nuts, coconut meat, raw",
+   "aliases": [
+    "coconut meat"
+   ],
+   "portions": [
+    {
+     "label": "1 cup shredded",
+     "grams": 80.0
+    },
+    {
+     "label": "1 piece (2x2 in)",
+     "grams": 45.0
+    }
+   ],
+   "rank": 23
+  },
+  {
+   "slug": "dried-apricots",
+   "name": "Dried apricots",
+   "sector": "fruits",
+   "query": "Apricots, dried, sulfured, uncooked",
+   "aliases": [
+    "apricot dried"
+   ],
+   "portions": [
+    {
+     "label": "1 apricot half",
+     "grams": 4.0
+    },
+    {
+     "label": "1 cup halves",
+     "grams": 130.0
+    }
+   ],
+   "rank": 24
+  },
+  {
+   "slug": "plantain",
+   "name": "Plantain",
+   "sector": "fruits",
+   "query": "Plantains, yellow, raw",
+   "aliases": [
+    "plantains"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 179.0
+    },
+    {
+     "label": "1 cup sliced",
+     "grams": 148.0
+    }
+   ],
+   "rank": 25
+  },
+  {
+   "slug": "fig",
+   "name": "Fig",
+   "sector": "fruits",
+   "query": "Figs, raw",
+   "aliases": [
+    "figs"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 50.0
+    },
+    {
+     "label": "1 large",
+     "grams": 64.0
+    }
+   ],
+   "rank": 26
+  },
+  {
+   "slug": "grapefruit",
+   "name": "Grapefruit",
+   "sector": "fruits",
+   "query": "Grapefruit, raw, pink and red, all areas",
+   "aliases": [
+    "pink grapefruit"
+   ],
+   "portions": [
+    {
+     "label": "half fruit",
+     "grams": 123.0
+    },
+    {
+     "label": "1 cup sections",
+     "grams": 230.0
+    }
+   ],
+   "rank": 27
+  },
+  {
+   "slug": "cranberries",
+   "name": "Cranberries",
+   "sector": "fruits",
+   "query": "Cranberries, raw",
+   "aliases": [
+    "cranberry"
+   ],
+   "portions": [
+    {
+     "label": "1 cup whole",
+     "grams": 100.0
+    }
+   ],
+   "rank": 28
+  },
+  {
+   "slug": "papaya",
+   "name": "Papaya",
+   "sector": "fruits",
+   "query": "Papayas, raw",
+   "aliases": [
+    "papayas",
+    "pawpaw"
+   ],
+   "portions": [
+    {
+     "label": "1 cup pieces",
+     "grams": 145.0
+    },
+    {
+     "label": "1 small",
+     "grams": 157.0
+    }
+   ],
+   "rank": 29
+  },
+  {
+   "slug": "honeydew",
+   "name": "Honeydew melon",
+   "sector": "fruits",
+   "query": "Melons, honeydew, raw",
+   "aliases": [
+    "honeydew"
+   ],
+   "portions": [
+    {
+     "label": "1 cup diced",
+     "grams": 170.0
+    },
+    {
+     "label": "1 wedge",
+     "grams": 160.0
+    }
+   ],
+   "rank": 30
+  },
+  {
+   "slug": "broccoli",
+   "name": "Broccoli",
+   "sector": "vegetables",
+   "query": "Broccoli, raw",
+   "aliases": [
+    "broccoli florets"
+   ],
+   "portions": [
+    {
+     "label": "1 cup chopped",
+     "grams": 91.0
+    },
+    {
+     "label": "1 spear",
+     "grams": 31.0
+    }
+   ],
+   "rank": 31
+  },
+  {
+   "slug": "spinach",
+   "name": "Spinach",
+   "sector": "vegetables",
+   "query": "Spinach, raw",
+   "aliases": [
+    "baby spinach"
+   ],
+   "portions": [
+    {
+     "label": "1 cup raw",
+     "grams": 30.0
+    },
+    {
+     "label": "1 cup cooked",
+     "grams": 180.0
+    }
+   ],
+   "rank": 32
+  },
+  {
+   "slug": "carrot",
+   "name": "Carrot",
+   "sector": "vegetables",
+   "query": "Carrots, raw",
+   "aliases": [
+    "carrots",
+    "baby carrots"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 61.0
+    },
+    {
+     "label": "1 cup chopped",
+     "grams": 128.0
+    },
+    {
+     "label": "1 baby carrot",
+     "grams": 10.0
+    }
+   ],
+   "rank": 33
+  },
+  {
+   "slug": "tomato",
+   "name": "Tomato",
+   "sector": "vegetables",
+   "query": "Tomatoes, red, ripe, raw, year round average",
+   "aliases": [
+    "tomatoes"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 123.0
+    },
+    {
+     "label": "1 cup chopped",
+     "grams": 180.0
+    },
+    {
+     "label": "1 cherry tomato",
+     "grams": 17.0
+    }
+   ],
+   "rank": 34
+  },
+  {
+   "slug": "potato",
+   "name": "Potato",
+   "sector": "vegetables",
+   "query": "Potatoes, flesh and skin, raw",
+   "aliases": [
+    "potatoes",
+    "russet potato"
+   ],
+   "portions": [
+    {
+     "label": "1 medium (2.25-3.25 in)",
+     "grams": 213.0
+    },
+    {
+     "label": "1 large",
+     "grams": 369.0
+    },
+    {
+     "label": "1 small",
+     "grams": 170.0
+    }
+   ],
+   "rank": 35
+  },
+  {
+   "slug": "sweet-potato",
+   "name": "Sweet potato",
+   "sector": "vegetables",
+   "query": "Sweet potato, raw, unprepared",
+   "aliases": [
+    "sweet potatoes",
+    "yam"
+   ],
+   "portions": [
+    {
+     "label": "1 medium (5 in)",
+     "grams": 130.0
+    },
+    {
+     "label": "1 cup cubes",
+     "grams": 133.0
+    }
+   ],
+   "rank": 36
+  },
+  {
+   "slug": "cucumber",
+   "name": "Cucumber",
+   "sector": "vegetables",
+   "query": "Cucumber, with peel, raw",
+   "aliases": [
+    "cucumbers"
+   ],
+   "portions": [
+    {
+     "label": "1 cup sliced",
+     "grams": 104.0
+    },
+    {
+     "label": "half cucumber",
+     "grams": 150.0
+    }
+   ],
+   "rank": 37
+  },
+  {
+   "slug": "onion",
+   "name": "Onion",
+   "sector": "vegetables",
+   "query": "Onions, raw",
+   "aliases": [
+    "onions",
+    "yellow onion"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 110.0
+    },
+    {
+     "label": "1 cup chopped",
+     "grams": 160.0
+    },
+    {
+     "label": "1 slice",
+     "grams": 14.0
+    }
+   ],
+   "rank": 38
+  },
+  {
+   "slug": "garlic",
+   "name": "Garlic",
+   "sector": "vegetables",
+   "query": "Garlic, raw",
+   "aliases": [
+    "garlic clove"
+   ],
+   "portions": [
+    {
+     "label": "1 clove",
+     "grams": 3.0
+    },
+    {
+     "label": "1 tsp minced",
+     "grams": 3.0
+    }
+   ],
+   "rank": 39
+  },
+  {
+   "slug": "bell-pepper",
+   "name": "Bell pepper",
+   "sector": "vegetables",
+   "query": "Peppers, sweet, red, raw",
+   "aliases": [
+    "red pepper",
+    "capsicum",
+    "bell peppers"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 119.0
+    },
+    {
+     "label": "1 cup chopped",
+     "grams": 149.0
+    }
+   ],
+   "rank": 40
+  },
+  {
+   "slug": "lettuce",
+   "name": "Lettuce",
+   "sector": "vegetables",
+   "query": "Lettuce, iceberg (includes crisphead types), raw",
+   "aliases": [
+    "iceberg lettuce"
+   ],
+   "portions": [
+    {
+     "label": "1 cup shredded",
+     "grams": 72.0
+    },
+    {
+     "label": "1 leaf",
+     "grams": 8.0
+    }
+   ],
+   "rank": 41
+  },
+  {
+   "slug": "romaine-lettuce",
+   "name": "Romaine lettuce",
+   "sector": "vegetables",
+   "query": "Lettuce, cos or romaine, raw",
+   "aliases": [
+    "romaine",
+    "cos lettuce"
+   ],
+   "portions": [
+    {
+     "label": "1 cup shredded",
+     "grams": 47.0
+    },
+    {
+     "label": "1 leaf",
+     "grams": 28.0
+    }
+   ],
+   "rank": 42
+  },
+  {
+   "slug": "kale",
+   "name": "Kale",
+   "sector": "vegetables",
+   "query": "Kale, raw",
+   "aliases": [
+    "curly kale"
+   ],
+   "portions": [
+    {
+     "label": "1 cup chopped",
+     "grams": 21.0
+    },
+    {
+     "label": "1 cup cooked",
+     "grams": 130.0
+    }
+   ],
+   "rank": 43
+  },
+  {
+   "slug": "cauliflower",
+   "name": "Cauliflower",
+   "sector": "vegetables",
+   "query": "Cauliflower, raw",
+   "aliases": [
+    "cauliflower rice"
+   ],
+   "portions": [
+    {
+     "label": "1 cup chopped",
+     "grams": 107.0
+    },
+    {
+     "label": "1 floret",
+     "grams": 13.0
+    }
+   ],
+   "rank": 44
+  },
+  {
+   "slug": "zucchini",
+   "name": "Zucchini",
+   "sector": "vegetables",
+   "query": "Squash, summer, zucchini, includes skin, raw",
+   "aliases": [
+    "courgette"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 196.0
+    },
+    {
+     "label": "1 cup sliced",
+     "grams": 113.0
+    }
+   ],
+   "rank": 45
+  },
+  {
+   "slug": "mushrooms",
+   "name": "Mushrooms",
+   "sector": "vegetables",
+   "query": "Mushrooms, white, raw",
+   "aliases": [
+    "white mushrooms",
+    "button mushrooms"
+   ],
+   "portions": [
+    {
+     "label": "1 cup sliced",
+     "grams": 70.0
+    },
+    {
+     "label": "1 whole",
+     "grams": 18.0
+    }
+   ],
+   "rank": 46
+  },
+  {
+   "slug": "asparagus",
+   "name": "Asparagus",
+   "sector": "vegetables",
+   "query": "Asparagus, raw",
+   "aliases": [
+    "asparagus spears"
+   ],
+   "portions": [
+    {
+     "label": "1 spear",
+     "grams": 16.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 134.0
+    }
+   ],
+   "rank": 47
+  },
+  {
+   "slug": "green-beans",
+   "name": "Green beans",
+   "sector": "vegetables",
+   "query": "Beans, snap, green, raw",
+   "aliases": [
+    "string beans",
+    "snap beans"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 100.0
+    },
+    {
+     "label": "10 beans",
+     "grams": 55.0
+    }
+   ],
+   "rank": 48
+  },
+  {
+   "slug": "corn",
+   "name": "Corn",
+   "sector": "vegetables",
+   "query": "Corn, sweet, yellow, raw",
+   "aliases": [
+    "sweet corn",
+    "corn on the cob"
+   ],
+   "portions": [
+    {
+     "label": "1 ear (medium)",
+     "grams": 103.0
+    },
+    {
+     "label": "1 cup kernels",
+     "grams": 145.0
+    }
+   ],
+   "rank": 49
+  },
+  {
+   "slug": "peas",
+   "name": "Green peas",
+   "sector": "vegetables",
+   "query": "Peas, green, raw",
+   "aliases": [
+    "peas",
+    "garden peas"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 145.0
+    },
+    {
+     "label": "half cup",
+     "grams": 73.0
+    }
+   ],
+   "rank": 50
+  },
+  {
+   "slug": "celery",
+   "name": "Celery",
+   "sector": "vegetables",
+   "query": "Celery, raw",
+   "aliases": [
+    "celery stalk"
+   ],
+   "portions": [
+    {
+     "label": "1 stalk (medium)",
+     "grams": 40.0
+    },
+    {
+     "label": "1 cup chopped",
+     "grams": 101.0
+    }
+   ],
+   "rank": 51
+  },
+  {
+   "slug": "cabbage",
+   "name": "Cabbage",
+   "sector": "vegetables",
+   "query": "Cabbage, raw",
+   "aliases": [
+    "green cabbage"
+   ],
+   "portions": [
+    {
+     "label": "1 cup chopped",
+     "grams": 89.0
+    },
+    {
+     "label": "1 cup shredded",
+     "grams": 70.0
+    }
+   ],
+   "rank": 52
+  },
+  {
+   "slug": "eggplant",
+   "name": "Eggplant",
+   "sector": "vegetables",
+   "query": "Eggplant, raw",
+   "aliases": [
+    "aubergine"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cubes",
+     "grams": 82.0
+    },
+    {
+     "label": "1 whole",
+     "grams": 548.0
+    }
+   ],
+   "rank": 53
+  },
+  {
+   "slug": "brussels-sprouts",
+   "name": "Brussels sprouts",
+   "sector": "vegetables",
+   "query": "Brussels sprouts, raw",
+   "aliases": [
+    "brussel sprouts"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 88.0
+    },
+    {
+     "label": "1 sprout",
+     "grams": 19.0
+    }
+   ],
+   "rank": 54
+  },
+  {
+   "slug": "beets",
+   "name": "Beets",
+   "sector": "vegetables",
+   "query": "Beets, raw",
+   "aliases": [
+    "beetroot",
+    "beet"
+   ],
+   "portions": [
+    {
+     "label": "1 beet (2 in)",
+     "grams": 82.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 136.0
+    }
+   ],
+   "rank": 55
+  },
+  {
+   "slug": "butternut-squash",
+   "name": "Butternut squash",
+   "sector": "vegetables",
+   "query": "Squash, winter, butternut, raw",
+   "aliases": [
+    "butternut"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cubes",
+     "grams": 140.0
+    }
+   ],
+   "rank": 56
+  },
+  {
+   "slug": "pumpkin",
+   "name": "Pumpkin",
+   "sector": "vegetables",
+   "query": "Pumpkin, raw",
+   "aliases": [
+    "pumpkins"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cubes",
+     "grams": 116.0
+    }
+   ],
+   "rank": 57
+  },
+  {
+   "slug": "radish",
+   "name": "Radish",
+   "sector": "vegetables",
+   "query": "Radishes, raw",
+   "aliases": [
+    "radishes"
+   ],
+   "portions": [
+    {
+     "label": "1 radish",
+     "grams": 4.5
+    },
+    {
+     "label": "1 cup sliced",
+     "grams": 116.0
+    }
+   ],
+   "rank": 58
+  },
+  {
+   "slug": "arugula",
+   "name": "Arugula",
+   "sector": "vegetables",
+   "query": "Arugula, raw",
+   "aliases": [
+    "rocket",
+    "rucola"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 20.0
+    },
+    {
+     "label": "2 cups",
+     "grams": 40.0
+    }
+   ],
+   "rank": 59
+  },
+  {
+   "slug": "edamame",
+   "name": "Edamame",
+   "sector": "legumes",
+   "query": "Edamame, frozen, prepared",
+   "aliases": [
+    "soybeans green"
+   ],
+   "portions": [
+    {
+     "label": "1 cup shelled",
+     "grams": 155.0
+    },
+    {
+     "label": "half cup",
+     "grams": 78.0
+    }
+   ],
+   "rank": 60
+  },
+  {
+   "slug": "olives",
+   "name": "Olives",
+   "sector": "fats-oils",
+   "query": "Olives, ripe, canned (small-extra large)",
+   "aliases": [
+    "black olives",
+    "green olives"
+   ],
+   "portions": [
+    {
+     "label": "1 olive",
+     "grams": 3.2
+    },
+    {
+     "label": "10 olives",
+     "grams": 32.0
+    }
+   ],
+   "rank": 61
+  },
+  {
+   "slug": "chicken-breast",
+   "name": "Chicken breast",
+   "sector": "poultry",
+   "query": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+   "aliases": [
+    "grilled chicken breast",
+    "chicken breast cooked",
+    "skinless chicken breast"
+   ],
+   "portions": [
+    {
+     "label": "1 breast (cooked)",
+     "grams": 174.0
+    },
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "4 oz",
+     "grams": 113.0
+    },
+    {
+     "label": "6 oz",
+     "grams": 170.0
+    },
+    {
+     "label": "1 cup diced",
+     "grams": 140.0
+    }
+   ],
+   "rank": 62
+  },
+  {
+   "slug": "chicken-breast-raw",
+   "name": "Chicken breast (raw)",
+   "sector": "poultry",
+   "query": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+   "aliases": [
+    "raw chicken breast"
+   ],
+   "portions": [
+    {
+     "label": "1 breast",
+     "grams": 174.0
+    },
+    {
+     "label": "4 oz",
+     "grams": 113.0
+    },
+    {
+     "label": "8 oz",
+     "grams": 227.0
+    }
+   ],
+   "rank": 63
+  },
+  {
+   "slug": "chicken-thigh",
+   "name": "Chicken thigh",
+   "sector": "poultry",
+   "query": "Chicken, broilers or fryers, thigh, meat only, cooked, roasted",
+   "aliases": [
+    "chicken thighs",
+    "boneless chicken thigh"
+   ],
+   "portions": [
+    {
+     "label": "1 thigh (cooked)",
+     "grams": 71.0
+    },
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "4 oz",
+     "grams": 113.0
+    }
+   ],
+   "rank": 64
+  },
+  {
+   "slug": "chicken-wings",
+   "name": "Chicken wings",
+   "sector": "poultry",
+   "query": "Chicken, broilers or fryers, wing, meat and skin, cooked, roasted",
+   "aliases": [
+    "chicken wing",
+    "wings"
+   ],
+   "portions": [
+    {
+     "label": "1 wing",
+     "grams": 34.0
+    },
+    {
+     "label": "4 wings",
+     "grams": 136.0
+    },
+    {
+     "label": "10 wings",
+     "grams": 340.0
+    }
+   ],
+   "rank": 65
+  },
+  {
+   "slug": "chicken-drumstick",
+   "name": "Chicken drumstick",
+   "sector": "poultry",
+   "query": "Chicken, broilers or fryers, drumstick, meat and skin, cooked, roasted",
+   "aliases": [
+    "drumsticks",
+    "chicken leg"
+   ],
+   "portions": [
+    {
+     "label": "1 drumstick",
+     "grams": 73.0
+    },
+    {
+     "label": "2 drumsticks",
+     "grams": 146.0
+    }
+   ],
+   "rank": 66
+  },
+  {
+   "slug": "rotisserie-chicken",
+   "name": "Rotisserie chicken",
+   "sector": "poultry",
+   "query": "Chicken, broilers or fryers, meat and skin, cooked, roasted",
+   "aliases": [
+    "roast chicken",
+    "roasted chicken"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "1 cup diced",
+     "grams": 140.0
+    },
+    {
+     "label": "1 breast half",
+     "grams": 172.0
+    }
+   ],
+   "rank": 67
+  },
+  {
+   "slug": "ground-turkey",
+   "name": "Ground turkey",
+   "sector": "poultry",
+   "query": "Turkey, ground, 93% lean, 7% fat, pan-broiled crumbles",
+   "aliases": [
+    "turkey mince",
+    "lean ground turkey"
+   ],
+   "portions": [
+    {
+     "label": "3 oz cooked",
+     "grams": 85.0
+    },
+    {
+     "label": "4 oz",
+     "grams": 113.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 120.0
+    }
+   ],
+   "rank": 68
+  },
+  {
+   "slug": "turkey-breast",
+   "name": "Turkey breast",
+   "sector": "poultry",
+   "query": "Turkey, breast, meat only, cooked, roasted",
+   "aliases": [
+    "roast turkey",
+    "deli turkey"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "1 slice (deli)",
+     "grams": 28.0
+    },
+    {
+     "label": "1 cup diced",
+     "grams": 140.0
+    }
+   ],
+   "rank": 69
+  },
+  {
+   "slug": "ground-beef",
+   "name": "Ground beef (80/20)",
+   "sector": "meat",
+   "query": "Beef, ground, 80% lean meat / 20% fat, patty, cooked, pan-broiled",
+   "aliases": [
+    "hamburger meat",
+    "80/20 ground beef",
+    "beef mince"
+   ],
+   "portions": [
+    {
+     "label": "3 oz cooked",
+     "grams": 85.0
+    },
+    {
+     "label": "4 oz patty (cooked)",
+     "grams": 85.0
+    },
+    {
+     "label": "1 cup crumbles",
+     "grams": 150.0
+    }
+   ],
+   "rank": 70
+  },
+  {
+   "slug": "ground-beef-93",
+   "name": "Ground beef (93/7)",
+   "sector": "meat",
+   "query": "Beef, ground, 93% lean meat / 7% fat, patty, cooked, pan-broiled",
+   "aliases": [
+    "lean ground beef",
+    "93/7 ground beef"
+   ],
+   "portions": [
+    {
+     "label": "3 oz cooked",
+     "grams": 85.0
+    },
+    {
+     "label": "4 oz patty",
+     "grams": 113.0
+    }
+   ],
+   "rank": 71
+  },
+  {
+   "slug": "steak",
+   "name": "Steak (sirloin)",
+   "sector": "meat",
+   "query": "Beef, top sirloin, steak, separable lean only, trimmed to 0\" fat, choice, cooked, broiled",
+   "aliases": [
+    "sirloin steak",
+    "beef steak"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "6 oz",
+     "grams": 170.0
+    },
+    {
+     "label": "8 oz",
+     "grams": 227.0
+    }
+   ],
+   "rank": 72
+  },
+  {
+   "slug": "ribeye-steak",
+   "name": "Ribeye steak",
+   "sector": "meat",
+   "query": "Beef, rib eye steak, boneless, lip off, separable lean and fat, trimmed to 0\" fat, all grades, cooked, grilled",
+   "aliases": [
+    "ribeye",
+    "rib eye"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "8 oz",
+     "grams": 227.0
+    },
+    {
+     "label": "12 oz",
+     "grams": 340.0
+    }
+   ],
+   "rank": 73
+  },
+  {
+   "slug": "filet-mignon",
+   "name": "Filet mignon",
+   "sector": "meat",
+   "query": "Beef, tenderloin, steak, separable lean only, trimmed to 0\" fat, choice, cooked, broiled",
+   "aliases": [
+    "beef tenderloin"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "6 oz",
+     "grams": 170.0
+    },
+    {
+     "label": "8 oz",
+     "grams": 227.0
+    }
+   ],
+   "rank": 74
+  },
+  {
+   "slug": "pork-chop",
+   "name": "Pork chop",
+   "sector": "meat",
+   "query": "Pork, fresh, loin, center loin (chops), bone-in, separable lean only, cooked, broiled",
+   "aliases": [
+    "pork chops",
+    "pork loin chop"
+   ],
+   "portions": [
+    {
+     "label": "1 chop (cooked)",
+     "grams": 131.0
+    },
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    }
+   ],
+   "rank": 75
+  },
+  {
+   "slug": "pork-tenderloin",
+   "name": "Pork tenderloin",
+   "sector": "meat",
+   "query": "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",
+   "aliases": [
+    "pork loin"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "4 oz",
+     "grams": 113.0
+    }
+   ],
+   "rank": 76
+  },
+  {
+   "slug": "bacon",
+   "name": "Bacon",
+   "sector": "meat",
+   "query": "Pork, cured, bacon, cooked, pan-fried",
+   "aliases": [
+    "bacon strips",
+    "pork bacon"
+   ],
+   "portions": [
+    {
+     "label": "1 slice (cooked)",
+     "grams": 8.0
+    },
+    {
+     "label": "2 slices",
+     "grams": 16.0
+    },
+    {
+     "label": "3 slices",
+     "grams": 24.0
+    }
+   ],
+   "rank": 77
+  },
+  {
+   "slug": "ham",
+   "name": "Ham",
+   "sector": "meat",
+   "query": "Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",
+   "aliases": [
+    "deli ham",
+    "sliced ham"
+   ],
+   "portions": [
+    {
+     "label": "1 slice",
+     "grams": 28.0
+    },
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    }
+   ],
+   "rank": 78
+  },
+  {
+   "slug": "pork-sausage",
+   "name": "Pork sausage",
+   "sector": "meat",
+   "query": "Sausage, pork, fresh, cooked",
+   "aliases": [
+    "breakfast sausage",
+    "sausage link"
+   ],
+   "portions": [
+    {
+     "label": "1 link (cooked)",
+     "grams": 27.0
+    },
+    {
+     "label": "1 patty",
+     "grams": 35.0
+    }
+   ],
+   "rank": 79
+  },
+  {
+   "slug": "lamb-chop",
+   "name": "Lamb chop",
+   "sector": "meat",
+   "query": "Lamb, domestic, loin, separable lean only, trimmed to 1/4\" fat, choice, cooked, broiled",
+   "aliases": [
+    "lamb",
+    "lamb loin"
+   ],
+   "portions": [
+    {
+     "label": "1 chop (cooked)",
+     "grams": 64.0
+    },
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    }
+   ],
+   "rank": 80
+  },
+  {
+   "slug": "beef-liver",
+   "name": "Beef liver",
+   "sector": "meat",
+   "query": "Beef, variety meats and by-products, liver, cooked, braised",
+   "aliases": [
+    "liver"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "1 slice",
+     "grams": 68.0
+    }
+   ],
+   "rank": 81
+  },
+  {
+   "slug": "hot-dog",
+   "name": "Hot dog",
+   "sector": "meat",
+   "query": "Frankfurter, beef, heated",
+   "aliases": [
+    "frankfurter",
+    "beef hot dog"
+   ],
+   "portions": [
+    {
+     "label": "1 frank",
+     "grams": 52.0
+    },
+    {
+     "label": "2 franks",
+     "grams": 104.0
+    }
+   ],
+   "rank": 82
+  },
+  {
+   "slug": "pepperoni",
+   "name": "Pepperoni",
+   "sector": "meat",
+   "query": "Pepperoni, beef and pork",
+   "aliases": [
+    "pepperoni slices"
+   ],
+   "portions": [
+    {
+     "label": "1 slice",
+     "grams": 2.0
+    },
+    {
+     "label": "14 slices (1 oz)",
+     "grams": 28.0
+    }
+   ],
+   "rank": 83
+  },
+  {
+   "slug": "salmon",
+   "name": "Salmon",
+   "sector": "seafood",
+   "query": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+   "aliases": [
+    "salmon fillet",
+    "atlantic salmon"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "half fillet",
+     "grams": 154.0
+    },
+    {
+     "label": "6 oz",
+     "grams": 170.0
+    }
+   ],
+   "rank": 84
+  },
+  {
+   "slug": "tuna",
+   "name": "Tuna (canned, in water)",
+   "sector": "seafood",
+   "query": "Fish, tuna, light, canned in water, drained solids",
+   "aliases": [
+    "canned tuna",
+    "tuna fish"
+   ],
+   "portions": [
+    {
+     "label": "1 can (5 oz drained)",
+     "grams": 113.0
+    },
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 154.0
+    }
+   ],
+   "rank": 85
+  },
+  {
+   "slug": "shrimp",
+   "name": "Shrimp",
+   "sector": "seafood",
+   "query": "Crustaceans, shrimp, cooked",
+   "aliases": [
+    "prawns",
+    "cooked shrimp"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "1 large shrimp",
+     "grams": 7.0
+    },
+    {
+     "label": "10 shrimp",
+     "grams": 70.0
+    }
+   ],
+   "rank": 86
+  },
+  {
+   "slug": "cod",
+   "name": "Cod",
+   "sector": "seafood",
+   "query": "Fish, cod, Atlantic, cooked, dry heat",
+   "aliases": [
+    "cod fillet"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "1 fillet",
+     "grams": 180.0
+    }
+   ],
+   "rank": 87
+  },
+  {
+   "slug": "tilapia",
+   "name": "Tilapia",
+   "sector": "seafood",
+   "query": "Fish, tilapia, cooked, dry heat",
+   "aliases": [
+    "tilapia fillet"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "1 fillet",
+     "grams": 87.0
+    }
+   ],
+   "rank": 88
+  },
+  {
+   "slug": "sardines",
+   "name": "Sardines",
+   "sector": "seafood",
+   "query": "Fish, sardine, Atlantic, canned in oil, drained solids with bone",
+   "aliases": [
+    "canned sardines"
+   ],
+   "portions": [
+    {
+     "label": "1 can (3.75 oz)",
+     "grams": 92.0
+    },
+    {
+     "label": "1 sardine",
+     "grams": 12.0
+    }
+   ],
+   "rank": 89
+  },
+  {
+   "slug": "crab",
+   "name": "Crab",
+   "sector": "seafood",
+   "query": "Crustaceans, crab, blue, cooked, moist heat",
+   "aliases": [
+    "crab meat",
+    "blue crab"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 118.0
+    }
+   ],
+   "rank": 90
+  },
+  {
+   "slug": "lobster",
+   "name": "Lobster",
+   "sector": "seafood",
+   "query": "Crustaceans, lobster, northern, cooked, moist heat",
+   "aliases": [
+    "lobster meat"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 145.0
+    }
+   ],
+   "rank": 91
+  },
+  {
+   "slug": "scallops",
+   "name": "Scallops",
+   "sector": "seafood",
+   "query": "Mollusks, scallop, (bay and sea), cooked, steamed",
+   "aliases": [
+    "sea scallops"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "1 large scallop",
+     "grams": 30.0
+    }
+   ],
+   "rank": 92
+  },
+  {
+   "slug": "mackerel",
+   "name": "Mackerel",
+   "sector": "seafood",
+   "query": "Fish, mackerel, Atlantic, cooked, dry heat",
+   "aliases": [
+    "atlantic mackerel"
+   ],
+   "portions": [
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    },
+    {
+     "label": "1 fillet",
+     "grams": 88.0
+    }
+   ],
+   "rank": 93
+  },
+  {
+   "slug": "egg",
+   "name": "Egg",
+   "sector": "eggs",
+   "query": "Egg, whole, cooked, hard-boiled",
+   "aliases": [
+    "eggs",
+    "hard boiled egg",
+    "boiled egg",
+    "whole egg"
+   ],
+   "portions": [
+    {
+     "label": "1 large",
+     "grams": 50.0
+    },
+    {
+     "label": "1 medium",
+     "grams": 44.0
+    },
+    {
+     "label": "1 extra large",
+     "grams": 56.0
+    },
+    {
+     "label": "2 large",
+     "grams": 100.0
+    },
+    {
+     "label": "3 large",
+     "grams": 150.0
+    }
+   ],
+   "rank": 94
+  },
+  {
+   "slug": "egg-white",
+   "name": "Egg white",
+   "sector": "eggs",
+   "query": "Egg, white, raw, fresh",
+   "aliases": [
+    "egg whites",
+    "liquid egg whites"
+   ],
+   "portions": [
+    {
+     "label": "1 large egg white",
+     "grams": 33.0
+    },
+    {
+     "label": "3 egg whites",
+     "grams": 99.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 243.0
+    }
+   ],
+   "rank": 95
+  },
+  {
+   "slug": "egg-yolk",
+   "name": "Egg yolk",
+   "sector": "eggs",
+   "query": "Egg, yolk, raw, fresh",
+   "aliases": [
+    "egg yolks"
+   ],
+   "portions": [
+    {
+     "label": "1 large yolk",
+     "grams": 17.0
+    },
+    {
+     "label": "2 yolks",
+     "grams": 34.0
+    }
+   ],
+   "rank": 96
+  },
+  {
+   "slug": "scrambled-eggs",
+   "name": "Scrambled eggs",
+   "sector": "eggs",
+   "query": "Egg, whole, cooked, scrambled",
+   "aliases": [
+    "scrambled egg"
+   ],
+   "portions": [
+    {
+     "label": "1 large egg (scrambled)",
+     "grams": 61.0
+    },
+    {
+     "label": "2 eggs",
+     "grams": 122.0
+    }
+   ],
+   "rank": 97
+  },
+  {
+   "slug": "fried-egg",
+   "name": "Fried egg",
+   "sector": "eggs",
+   "query": "Egg, whole, cooked, fried",
+   "aliases": [
+    "fried eggs"
+   ],
+   "portions": [
+    {
+     "label": "1 large",
+     "grams": 46.0
+    },
+    {
+     "label": "2 large",
+     "grams": 92.0
+    }
+   ],
+   "rank": 98
+  },
+  {
+   "slug": "milk",
+   "name": "Whole milk",
+   "sector": "dairy",
+   "query": "Milk, whole, 3.25% milkfat, with added vitamin D",
+   "aliases": [
+    "milk",
+    "full fat milk"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 244.0
+    },
+    {
+     "label": "1 tbsp",
+     "grams": 15.0
+    },
+    {
+     "label": "1 glass (250 ml)",
+     "grams": 256.0
+    }
+   ],
+   "rank": 99
+  },
+  {
+   "slug": "skim-milk",
+   "name": "Skim milk",
+   "sector": "dairy",
+   "query": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+   "aliases": [
+    "nonfat milk",
+    "fat free milk"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 245.0
+    }
+   ],
+   "rank": 100
+  },
+  {
+   "slug": "milk-2-percent",
+   "name": "2% milk",
+   "sector": "dairy",
+   "query": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
+   "aliases": [
+    "reduced fat milk",
+    "2 percent milk"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 244.0
+    }
+   ],
+   "rank": 101
+  },
+  {
+   "slug": "greek-yogurt",
+   "name": "Greek yogurt",
+   "sector": "dairy",
+   "query": "Yogurt, Greek, plain, nonfat",
+   "aliases": [
+    "plain greek yogurt",
+    "nonfat greek yogurt"
+   ],
+   "portions": [
+    {
+     "label": "1 container (170 g)",
+     "grams": 170.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 245.0
+    },
+    {
+     "label": "half cup",
+     "grams": 120.0
+    }
+   ],
+   "rank": 102
+  },
+  {
+   "slug": "yogurt",
+   "name": "Yogurt (plain, whole milk)",
+   "sector": "dairy",
+   "query": "Yogurt, plain, whole milk",
+   "aliases": [
+    "plain yogurt",
+    "natural yogurt"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 245.0
+    },
+    {
+     "label": "1 container (6 oz)",
+     "grams": 170.0
+    }
+   ],
+   "rank": 103
+  },
+  {
+   "slug": "cheddar-cheese",
+   "name": "Cheddar cheese",
+   "sector": "dairy",
+   "query": "Cheese, cheddar",
+   "aliases": [
+    "cheddar",
+    "sharp cheddar"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "1 slice",
+     "grams": 21.0
+    },
+    {
+     "label": "1 cup shredded",
+     "grams": 113.0
+    }
+   ],
+   "rank": 104
+  },
+  {
+   "slug": "mozzarella",
+   "name": "Mozzarella",
+   "sector": "dairy",
+   "query": "Cheese, mozzarella, whole milk",
+   "aliases": [
+    "mozzarella cheese",
+    "fresh mozzarella"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "1 cup shredded",
+     "grams": 112.0
+    },
+    {
+     "label": "1 ball (4 oz)",
+     "grams": 113.0
+    }
+   ],
+   "rank": 105
+  },
+  {
+   "slug": "parmesan",
+   "name": "Parmesan",
+   "sector": "dairy",
+   "query": "Cheese, parmesan, grated",
+   "aliases": [
+    "parmesan cheese",
+    "parmigiano"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 5.0
+    },
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 20.0
+    }
+   ],
+   "rank": 106
+  },
+  {
+   "slug": "feta",
+   "name": "Feta cheese",
+   "sector": "dairy",
+   "query": "Cheese, feta",
+   "aliases": [
+    "feta"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "1 cup crumbled",
+     "grams": 150.0
+    }
+   ],
+   "rank": 107
+  },
+  {
+   "slug": "cottage-cheese",
+   "name": "Cottage cheese",
+   "sector": "dairy",
+   "query": "Cheese, cottage, lowfat, 2% milkfat",
+   "aliases": [
+    "low fat cottage cheese"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 226.0
+    },
+    {
+     "label": "half cup",
+     "grams": 113.0
+    }
+   ],
+   "rank": 108
+  },
+  {
+   "slug": "cream-cheese",
+   "name": "Cream cheese",
+   "sector": "dairy",
+   "query": "Cheese, cream",
+   "aliases": [
+    "philadelphia"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 14.5
+    },
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "2 tbsp",
+     "grams": 29.0
+    }
+   ],
+   "rank": 109
+  },
+  {
+   "slug": "swiss-cheese",
+   "name": "Swiss cheese",
+   "sector": "dairy",
+   "query": "Cheese, swiss",
+   "aliases": [
+    "emmental"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "1 slice",
+     "grams": 28.0
+    }
+   ],
+   "rank": 110
+  },
+  {
+   "slug": "american-cheese",
+   "name": "American cheese",
+   "sector": "dairy",
+   "query": "Cheese, pasteurized process, American, fortified with vitamin D",
+   "aliases": [
+    "american cheese slice",
+    "processed cheese"
+   ],
+   "portions": [
+    {
+     "label": "1 slice",
+     "grams": 21.0
+    },
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    }
+   ],
+   "rank": 111
+  },
+  {
+   "slug": "butter",
+   "name": "Butter",
+   "sector": "fats-oils",
+   "query": "Butter, salted",
+   "aliases": [
+    "salted butter"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 14.2
+    },
+    {
+     "label": "1 tsp",
+     "grams": 4.7
+    },
+    {
+     "label": "1 pat",
+     "grams": 5.0
+    },
+    {
+     "label": "1 stick",
+     "grams": 113.0
+    }
+   ],
+   "rank": 112
+  },
+  {
+   "slug": "olive-oil",
+   "name": "Olive oil",
+   "sector": "fats-oils",
+   "query": "Oil, olive, salad or cooking",
+   "aliases": [
+    "extra virgin olive oil",
+    "evoo"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 13.5
+    },
+    {
+     "label": "1 tsp",
+     "grams": 4.5
+    },
+    {
+     "label": "quarter cup",
+     "grams": 54.0
+    }
+   ],
+   "rank": 113
+  },
+  {
+   "slug": "coconut-oil",
+   "name": "Coconut oil",
+   "sector": "fats-oils",
+   "query": "Oil, coconut",
+   "aliases": [
+    "virgin coconut oil"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 13.6
+    },
+    {
+     "label": "1 tsp",
+     "grams": 4.5
+    }
+   ],
+   "rank": 114
+  },
+  {
+   "slug": "mayonnaise",
+   "name": "Mayonnaise",
+   "sector": "fats-oils",
+   "query": "Salad dressing, mayonnaise, regular",
+   "aliases": [
+    "mayo"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 13.8
+    },
+    {
+     "label": "1 tsp",
+     "grams": 4.6
+    }
+   ],
+   "rank": 115
+  },
+  {
+   "slug": "heavy-cream",
+   "name": "Heavy cream",
+   "sector": "dairy",
+   "query": "Cream, fluid, heavy whipping",
+   "aliases": [
+    "heavy whipping cream",
+    "double cream"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 15.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 238.0
+    }
+   ],
+   "rank": 116
+  },
+  {
+   "slug": "sour-cream",
+   "name": "Sour cream",
+   "sector": "dairy",
+   "query": "Cream, sour, cultured",
+   "aliases": [
+    "soured cream"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 12.0
+    },
+    {
+     "label": "2 tbsp",
+     "grams": 24.0
+    },
+    {
+     "label": "half cup",
+     "grams": 115.0
+    }
+   ],
+   "rank": 117
+  },
+  {
+   "slug": "whey-protein",
+   "name": "Whey protein powder",
+   "sector": "dairy",
+   "query": "Beverages, Protein powder whey based",
+   "aliases": [
+    "whey",
+    "protein powder",
+    "protein shake"
+   ],
+   "portions": [
+    {
+     "label": "1 scoop (30 g)",
+     "grams": 30.0
+    },
+    {
+     "label": "2 scoops",
+     "grams": 60.0
+    }
+   ],
+   "rank": 118
+  },
+  {
+   "slug": "white-rice",
+   "name": "White rice (cooked)",
+   "sector": "grains",
+   "query": "Rice, white, long-grain, regular, enriched, cooked",
+   "aliases": [
+    "rice",
+    "cooked rice",
+    "steamed rice"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 158.0
+    },
+    {
+     "label": "half cup",
+     "grams": 79.0
+    },
+    {
+     "label": "1 bowl",
+     "grams": 200.0
+    }
+   ],
+   "rank": 119
+  },
+  {
+   "slug": "brown-rice",
+   "name": "Brown rice (cooked)",
+   "sector": "grains",
+   "query": "Rice, brown, long-grain, cooked",
+   "aliases": [
+    "cooked brown rice"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 195.0
+    },
+    {
+     "label": "half cup",
+     "grams": 98.0
+    }
+   ],
+   "rank": 120
+  },
+  {
+   "slug": "jasmine-rice",
+   "name": "Jasmine rice (cooked)",
+   "sector": "grains",
+   "query": "Rice, white, long-grain, regular, cooked, unenriched, with salt",
+   "aliases": [
+    "thai jasmine rice"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 158.0
+    }
+   ],
+   "rank": 121
+  },
+  {
+   "slug": "basmati-rice",
+   "name": "Basmati rice (cooked)",
+   "sector": "grains",
+   "query": "Rice, white, long-grain, parboiled, enriched, cooked",
+   "aliases": [
+    "basmati"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 158.0
+    }
+   ],
+   "rank": 122
+  },
+  {
+   "slug": "oats",
+   "name": "Oats (dry)",
+   "sector": "grains",
+   "query": "Cereals, oats, regular and quick, not fortified, dry",
+   "aliases": [
+    "rolled oats",
+    "oatmeal dry",
+    "porridge oats"
+   ],
+   "portions": [
+    {
+     "label": "half cup dry",
+     "grams": 40.0
+    },
+    {
+     "label": "1 cup dry",
+     "grams": 81.0
+    },
+    {
+     "label": "1 serving (40 g)",
+     "grams": 40.0
+    }
+   ],
+   "rank": 123
+  },
+  {
+   "slug": "oatmeal",
+   "name": "Oatmeal (cooked)",
+   "sector": "grains",
+   "query": "Cereals, oats, regular and quick, unenriched, cooked with water, without salt",
+   "aliases": [
+    "porridge",
+    "cooked oats"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 234.0
+    },
+    {
+     "label": "1 bowl",
+     "grams": 240.0
+    }
+   ],
+   "rank": 124
+  },
+  {
+   "slug": "quinoa",
+   "name": "Quinoa (cooked)",
+   "sector": "grains",
+   "query": "Quinoa, cooked",
+   "aliases": [
+    "cooked quinoa"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 185.0
+    },
+    {
+     "label": "half cup",
+     "grams": 93.0
+    }
+   ],
+   "rank": 125
+  },
+  {
+   "slug": "pasta",
+   "name": "Pasta (cooked)",
+   "sector": "grains",
+   "query": "Pasta, cooked, enriched, without added salt",
+   "aliases": [
+    "spaghetti",
+    "cooked pasta",
+    "penne"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 140.0
+    },
+    {
+     "label": "2 oz dry (cooked)",
+     "grams": 126.0
+    }
+   ],
+   "rank": 126
+  },
+  {
+   "slug": "whole-wheat-pasta",
+   "name": "Whole wheat pasta (cooked)",
+   "sector": "grains",
+   "query": "Pasta, whole-wheat, cooked",
+   "aliases": [
+    "wholemeal pasta"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 140.0
+    }
+   ],
+   "rank": 127
+  },
+  {
+   "slug": "white-bread",
+   "name": "White bread",
+   "sector": "grains",
+   "query": "Bread, white, commercially prepared",
+   "aliases": [
+    "bread",
+    "sliced bread"
+   ],
+   "portions": [
+    {
+     "label": "1 slice",
+     "grams": 27.0
+    },
+    {
+     "label": "2 slices",
+     "grams": 54.0
+    }
+   ],
+   "rank": 128
+  },
+  {
+   "slug": "whole-wheat-bread",
+   "name": "Whole wheat bread",
+   "sector": "grains",
+   "query": "Bread, whole-wheat, commercially prepared",
+   "aliases": [
+    "wholemeal bread",
+    "brown bread"
+   ],
+   "portions": [
+    {
+     "label": "1 slice",
+     "grams": 32.0
+    },
+    {
+     "label": "2 slices",
+     "grams": 64.0
+    }
+   ],
+   "rank": 129
+  },
+  {
+   "slug": "sourdough-bread",
+   "name": "Sourdough bread",
+   "sector": "grains",
+   "query": "Bread, French or Vienna (includes sourdough)",
+   "aliases": [
+    "sourdough"
+   ],
+   "portions": [
+    {
+     "label": "1 slice",
+     "grams": 32.0
+    },
+    {
+     "label": "1 medium slice (64 g)",
+     "grams": 64.0
+    }
+   ],
+   "rank": 130
+  },
+  {
+   "slug": "bagel",
+   "name": "Bagel",
+   "sector": "grains",
+   "query": "Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)",
+   "aliases": [
+    "plain bagel"
+   ],
+   "portions": [
+    {
+     "label": "1 medium (3.5-4 in)",
+     "grams": 105.0
+    },
+    {
+     "label": "1 large",
+     "grams": 131.0
+    }
+   ],
+   "rank": 131
+  },
+  {
+   "slug": "tortilla",
+   "name": "Flour tortilla",
+   "sector": "grains",
+   "query": "Tortillas, ready-to-bake or -fry, flour, refrigerated",
+   "aliases": [
+    "wrap",
+    "flour tortillas"
+   ],
+   "portions": [
+    {
+     "label": "1 medium (8 in)",
+     "grams": 49.0
+    },
+    {
+     "label": "1 large (10 in)",
+     "grams": 72.0
+    },
+    {
+     "label": "1 small (6 in)",
+     "grams": 30.0
+    }
+   ],
+   "rank": 132
+  },
+  {
+   "slug": "corn-tortilla",
+   "name": "Corn tortilla",
+   "sector": "grains",
+   "query": "Tortillas, ready-to-bake or -fry, corn",
+   "aliases": [
+    "corn tortillas"
+   ],
+   "portions": [
+    {
+     "label": "1 tortilla (6 in)",
+     "grams": 26.0
+    },
+    {
+     "label": "2 tortillas",
+     "grams": 52.0
+    }
+   ],
+   "rank": 133
+  },
+  {
+   "slug": "pita-bread",
+   "name": "Pita bread",
+   "sector": "grains",
+   "query": "Bread, pita, white, enriched",
+   "aliases": [
+    "pita",
+    "pitta"
+   ],
+   "portions": [
+    {
+     "label": "1 large (6.5 in)",
+     "grams": 60.0
+    },
+    {
+     "label": "1 small (4 in)",
+     "grams": 28.0
+    }
+   ],
+   "rank": 134
+  },
+  {
+   "slug": "naan",
+   "name": "Naan",
+   "sector": "grains",
+   "query": "Bread, naan, plain, commercially prepared, refrigerated",
+   "aliases": [
+    "naan bread"
+   ],
+   "portions": [
+    {
+     "label": "1 piece",
+     "grams": 90.0
+    }
+   ],
+   "rank": 135
+  },
+  {
+   "slug": "croissant",
+   "name": "Croissant",
+   "sector": "grains",
+   "query": "Croissants, butter",
+   "aliases": [
+    "butter croissant"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 57.0
+    },
+    {
+     "label": "1 large",
+     "grams": 67.0
+    }
+   ],
+   "rank": 136
+  },
+  {
+   "slug": "pancakes",
+   "name": "Pancakes",
+   "sector": "grains",
+   "query": "Pancakes, plain, prepared from recipe",
+   "aliases": [
+    "pancake"
+   ],
+   "portions": [
+    {
+     "label": "1 pancake (4 in)",
+     "grams": 38.0
+    },
+    {
+     "label": "3 pancakes",
+     "grams": 114.0
+    }
+   ],
+   "rank": 137
+  },
+  {
+   "slug": "waffle",
+   "name": "Waffle",
+   "sector": "grains",
+   "query": "Waffles, plain, prepared from recipe",
+   "aliases": [
+    "waffles"
+   ],
+   "portions": [
+    {
+     "label": "1 waffle (7 in round)",
+     "grams": 75.0
+    }
+   ],
+   "rank": 138
+  },
+  {
+   "slug": "couscous",
+   "name": "Couscous (cooked)",
+   "sector": "grains",
+   "query": "Couscous, cooked",
+   "aliases": [
+    "cooked couscous"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 157.0
+    }
+   ],
+   "rank": 139
+  },
+  {
+   "slug": "granola",
+   "name": "Granola",
+   "sector": "grains",
+   "query": "Cereals ready-to-eat, granola, homemade",
+   "aliases": [
+    "granola cereal"
+   ],
+   "portions": [
+    {
+     "label": "half cup",
+     "grams": 61.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 30.0
+    }
+   ],
+   "rank": 140
+  },
+  {
+   "slug": "cornflakes",
+   "name": "Corn flakes",
+   "sector": "grains",
+   "query": "Cereals ready-to-eat, KELLOGG, KELLOGG'S Corn Flakes",
+   "aliases": [
+    "cornflakes"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 28.0
+    },
+    {
+     "label": "1.5 cups",
+     "grams": 42.0
+    }
+   ],
+   "rank": 141
+  },
+  {
+   "slug": "popcorn",
+   "name": "Popcorn (air-popped)",
+   "sector": "snacks",
+   "query": "Snacks, popcorn, air-popped",
+   "aliases": [
+    "air popped popcorn"
+   ],
+   "portions": [
+    {
+     "label": "1 cup popped",
+     "grams": 8.0
+    },
+    {
+     "label": "3 cups",
+     "grams": 24.0
+    }
+   ],
+   "rank": 142
+  },
+  {
+   "slug": "rice-cake",
+   "name": "Rice cake",
+   "sector": "snacks",
+   "query": "Snacks, rice cakes, brown rice, plain",
+   "aliases": [
+    "rice cakes"
+   ],
+   "portions": [
+    {
+     "label": "1 cake",
+     "grams": 9.0
+    },
+    {
+     "label": "2 cakes",
+     "grams": 18.0
+    }
+   ],
+   "rank": 143
+  },
+  {
+   "slug": "crackers",
+   "name": "Saltine crackers",
+   "sector": "snacks",
+   "query": "Crackers, saltines (includes oyster, soda, soup)",
+   "aliases": [
+    "saltines",
+    "soda crackers"
+   ],
+   "portions": [
+    {
+     "label": "5 crackers",
+     "grams": 15.0
+    },
+    {
+     "label": "10 crackers",
+     "grams": 30.0
+    }
+   ],
+   "rank": 144
+  },
+  {
+   "slug": "tortilla-chips",
+   "name": "Tortilla chips",
+   "sector": "snacks",
+   "query": "Snacks, tortilla chips, plain, white corn, salted",
+   "aliases": [
+    "corn chips"
+   ],
+   "portions": [
+    {
+     "label": "1 oz (about 10 chips)",
+     "grams": 28.0
+    },
+    {
+     "label": "1 bag (2 oz)",
+     "grams": 57.0
+    }
+   ],
+   "rank": 145
+  },
+  {
+   "slug": "potato-chips",
+   "name": "Potato chips",
+   "sector": "snacks",
+   "query": "Snacks, potato chips, plain, salted",
+   "aliases": [
+    "crisps",
+    "chips"
+   ],
+   "portions": [
+    {
+     "label": "1 oz (about 15 chips)",
+     "grams": 28.0
+    },
+    {
+     "label": "1 small bag (1.5 oz)",
+     "grams": 43.0
+    }
+   ],
+   "rank": 146
+  },
+  {
+   "slug": "pretzels",
+   "name": "Pretzels",
+   "sector": "snacks",
+   "query": "Snacks, pretzels, hard, plain, salted",
+   "aliases": [
+    "pretzel"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "10 twists",
+     "grams": 60.0
+    }
+   ],
+   "rank": 147
+  },
+  {
+   "slug": "black-beans",
+   "name": "Black beans (cooked)",
+   "sector": "legumes",
+   "query": "Beans, black, mature seeds, cooked, boiled, without salt",
+   "aliases": [
+    "black bean"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 172.0
+    },
+    {
+     "label": "half cup",
+     "grams": 86.0
+    },
+    {
+     "label": "1 can drained (15 oz)",
+     "grams": 260.0
+    }
+   ],
+   "rank": 148
+  },
+  {
+   "slug": "chickpeas",
+   "name": "Chickpeas (cooked)",
+   "sector": "legumes",
+   "query": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+   "aliases": [
+    "garbanzo beans",
+    "chick peas"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 164.0
+    },
+    {
+     "label": "half cup",
+     "grams": 82.0
+    },
+    {
+     "label": "1 can drained",
+     "grams": 240.0
+    }
+   ],
+   "rank": 149
+  },
+  {
+   "slug": "lentils",
+   "name": "Lentils (cooked)",
+   "sector": "legumes",
+   "query": "Lentils, mature seeds, cooked, boiled, without salt",
+   "aliases": [
+    "red lentils",
+    "green lentils",
+    "dal"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 198.0
+    },
+    {
+     "label": "half cup",
+     "grams": 99.0
+    }
+   ],
+   "rank": 150
+  },
+  {
+   "slug": "kidney-beans",
+   "name": "Kidney beans (cooked)",
+   "sector": "legumes",
+   "query": "Beans, kidney, all types, mature seeds, cooked, boiled, without salt",
+   "aliases": [
+    "red kidney beans"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 177.0
+    },
+    {
+     "label": "half cup",
+     "grams": 89.0
+    }
+   ],
+   "rank": 151
+  },
+  {
+   "slug": "pinto-beans",
+   "name": "Pinto beans (cooked)",
+   "sector": "legumes",
+   "query": "Beans, pinto, mature seeds, cooked, boiled, without salt",
+   "aliases": [
+    "pinto bean"
+   ],
+   "portions": [
+    {
+     "label": "1 cup cooked",
+     "grams": 171.0
+    },
+    {
+     "label": "half cup",
+     "grams": 86.0
+    }
+   ],
+   "rank": 152
+  },
+  {
+   "slug": "tofu",
+   "name": "Tofu (firm)",
+   "sector": "legumes",
+   "query": "Tofu, raw, firm, prepared with calcium sulfate",
+   "aliases": [
+    "firm tofu",
+    "bean curd"
+   ],
+   "portions": [
+    {
+     "label": "half cup",
+     "grams": 126.0
+    },
+    {
+     "label": "1 block (14 oz)",
+     "grams": 397.0
+    },
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    }
+   ],
+   "rank": 153
+  },
+  {
+   "slug": "tempeh",
+   "name": "Tempeh",
+   "sector": "legumes",
+   "query": "Tempeh",
+   "aliases": [
+    "fermented soybean cake"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 166.0
+    },
+    {
+     "label": "3 oz",
+     "grams": 85.0
+    }
+   ],
+   "rank": 154
+  },
+  {
+   "slug": "hummus",
+   "name": "Hummus",
+   "sector": "legumes",
+   "query": "Hummus, commercial",
+   "aliases": [
+    "houmous"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 15.0
+    },
+    {
+     "label": "2 tbsp",
+     "grams": 30.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 60.0
+    }
+   ],
+   "rank": 155
+  },
+  {
+   "slug": "peanut-butter",
+   "name": "Peanut butter",
+   "sector": "nuts-seeds",
+   "query": "Peanut butter, smooth style, with salt",
+   "aliases": [
+    "pb",
+    "smooth peanut butter"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 16.0
+    },
+    {
+     "label": "2 tbsp",
+     "grams": 32.0
+    }
+   ],
+   "rank": 156
+  },
+  {
+   "slug": "almonds",
+   "name": "Almonds",
+   "sector": "nuts-seeds",
+   "query": "Nuts, almonds",
+   "aliases": [
+    "almond",
+    "raw almonds"
+   ],
+   "portions": [
+    {
+     "label": "1 oz (23 nuts)",
+     "grams": 28.0
+    },
+    {
+     "label": "10 almonds",
+     "grams": 12.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 36.0
+    }
+   ],
+   "rank": 157
+  },
+  {
+   "slug": "walnuts",
+   "name": "Walnuts",
+   "sector": "nuts-seeds",
+   "query": "Nuts, walnuts, English",
+   "aliases": [
+    "walnut halves"
+   ],
+   "portions": [
+    {
+     "label": "1 oz (14 halves)",
+     "grams": 28.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 30.0
+    }
+   ],
+   "rank": 158
+  },
+  {
+   "slug": "cashews",
+   "name": "Cashews",
+   "sector": "nuts-seeds",
+   "query": "Nuts, cashew nuts, raw",
+   "aliases": [
+    "cashew"
+   ],
+   "portions": [
+    {
+     "label": "1 oz (18 nuts)",
+     "grams": 28.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 32.0
+    }
+   ],
+   "rank": 159
+  },
+  {
+   "slug": "peanuts",
+   "name": "Peanuts",
+   "sector": "nuts-seeds",
+   "query": "Peanuts, all types, raw",
+   "aliases": [
+    "peanut",
+    "roasted peanuts"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 36.0
+    },
+    {
+     "label": "1 handful",
+     "grams": 30.0
+    }
+   ],
+   "rank": 160
+  },
+  {
+   "slug": "pistachios",
+   "name": "Pistachios",
+   "sector": "nuts-seeds",
+   "query": "Nuts, pistachio nuts, raw",
+   "aliases": [
+    "pistachio"
+   ],
+   "portions": [
+    {
+     "label": "1 oz (49 kernels)",
+     "grams": 28.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 31.0
+    }
+   ],
+   "rank": 161
+  },
+  {
+   "slug": "pecans",
+   "name": "Pecans",
+   "sector": "nuts-seeds",
+   "query": "Nuts, pecans",
+   "aliases": [
+    "pecan halves"
+   ],
+   "portions": [
+    {
+     "label": "1 oz (19 halves)",
+     "grams": 28.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 27.0
+    }
+   ],
+   "rank": 162
+  },
+  {
+   "slug": "chia-seeds",
+   "name": "Chia seeds",
+   "sector": "nuts-seeds",
+   "query": "Seeds, chia seeds, dried",
+   "aliases": [
+    "chia"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 12.0
+    },
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    }
+   ],
+   "rank": 163
+  },
+  {
+   "slug": "flaxseed",
+   "name": "Flaxseed",
+   "sector": "nuts-seeds",
+   "query": "Seeds, flaxseed",
+   "aliases": [
+    "flax seeds",
+    "ground flaxseed"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp whole",
+     "grams": 10.0
+    },
+    {
+     "label": "1 tbsp ground",
+     "grams": 7.0
+    }
+   ],
+   "rank": 164
+  },
+  {
+   "slug": "sunflower-seeds",
+   "name": "Sunflower seeds",
+   "sector": "nuts-seeds",
+   "query": "Seeds, sunflower seed kernels, dried",
+   "aliases": [
+    "sunflower kernels"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 35.0
+    }
+   ],
+   "rank": 165
+  },
+  {
+   "slug": "pumpkin-seeds",
+   "name": "Pumpkin seeds",
+   "sector": "nuts-seeds",
+   "query": "Seeds, pumpkin and squash seed kernels, dried",
+   "aliases": [
+    "pepitas"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 32.0
+    }
+   ],
+   "rank": 166
+  },
+  {
+   "slug": "almond-butter",
+   "name": "Almond butter",
+   "sector": "nuts-seeds",
+   "query": "Nuts, almond butter, plain, without salt added",
+   "aliases": [
+    "almond spread"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 16.0
+    },
+    {
+     "label": "2 tbsp",
+     "grams": 32.0
+    }
+   ],
+   "rank": 167
+  },
+  {
+   "slug": "honey",
+   "name": "Honey",
+   "sector": "sweets",
+   "query": "Honey",
+   "aliases": [
+    "raw honey"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 21.0
+    },
+    {
+     "label": "1 tsp",
+     "grams": 7.0
+    }
+   ],
+   "rank": 168
+  },
+  {
+   "slug": "sugar",
+   "name": "Sugar",
+   "sector": "sweets",
+   "query": "Sugars, granulated",
+   "aliases": [
+    "white sugar",
+    "table sugar"
+   ],
+   "portions": [
+    {
+     "label": "1 tsp",
+     "grams": 4.2
+    },
+    {
+     "label": "1 tbsp",
+     "grams": 12.6
+    },
+    {
+     "label": "1 cup",
+     "grams": 200.0
+    }
+   ],
+   "rank": 169
+  },
+  {
+   "slug": "maple-syrup",
+   "name": "Maple syrup",
+   "sector": "sweets",
+   "query": "Syrups, maple",
+   "aliases": [
+    "pure maple syrup"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 20.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 80.0
+    }
+   ],
+   "rank": 170
+  },
+  {
+   "slug": "dark-chocolate",
+   "name": "Dark chocolate",
+   "sector": "sweets",
+   "query": "Chocolate, dark, 70-85% cacao solids",
+   "aliases": [
+    "85% dark chocolate",
+    "70% chocolate"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "1 square (10 g)",
+     "grams": 10.0
+    },
+    {
+     "label": "1 bar (100 g)",
+     "grams": 100.0
+    }
+   ],
+   "rank": 171
+  },
+  {
+   "slug": "milk-chocolate",
+   "name": "Milk chocolate",
+   "sector": "sweets",
+   "query": "Candies, milk chocolate",
+   "aliases": [
+    "chocolate bar"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "1 bar (1.55 oz)",
+     "grams": 44.0
+    }
+   ],
+   "rank": 172
+  },
+  {
+   "slug": "ice-cream",
+   "name": "Ice cream (vanilla)",
+   "sector": "sweets",
+   "query": "Ice creams, vanilla",
+   "aliases": [
+    "vanilla ice cream"
+   ],
+   "portions": [
+    {
+     "label": "half cup",
+     "grams": 66.0
+    },
+    {
+     "label": "1 scoop",
+     "grams": 72.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 132.0
+    }
+   ],
+   "rank": 173
+  },
+  {
+   "slug": "chocolate-chip-cookie",
+   "name": "Chocolate chip cookie",
+   "sector": "sweets",
+   "query": "Cookies, chocolate chip, commercially prepared, regular, higher fat, enriched",
+   "aliases": [
+    "cookies",
+    "choc chip cookie"
+   ],
+   "portions": [
+    {
+     "label": "1 cookie (medium)",
+     "grams": 16.0
+    },
+    {
+     "label": "1 large (3 in)",
+     "grams": 30.0
+    }
+   ],
+   "rank": 174
+  },
+  {
+   "slug": "glazed-donut",
+   "name": "Glazed donut",
+   "sector": "sweets",
+   "query": "Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)",
+   "aliases": [
+    "doughnut",
+    "donut"
+   ],
+   "portions": [
+    {
+     "label": "1 medium",
+     "grams": 60.0
+    },
+    {
+     "label": "1 large",
+     "grams": 75.0
+    }
+   ],
+   "rank": 175
+  },
+  {
+   "slug": "brownie",
+   "name": "Brownie",
+   "sector": "sweets",
+   "query": "Cookies, brownies, commercially prepared",
+   "aliases": [
+    "brownies"
+   ],
+   "portions": [
+    {
+     "label": "1 square (2 in)",
+     "grams": 34.0
+    },
+    {
+     "label": "1 large",
+     "grams": 56.0
+    }
+   ],
+   "rank": 176
+  },
+  {
+   "slug": "jam",
+   "name": "Jam",
+   "sector": "sweets",
+   "query": "Jams and preserves",
+   "aliases": [
+    "jelly",
+    "preserves",
+    "strawberry jam"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 20.0
+    },
+    {
+     "label": "1 tsp",
+     "grams": 7.0
+    }
+   ],
+   "rank": 177
+  },
+  {
+   "slug": "nutella",
+   "name": "Hazelnut spread",
+   "sector": "sweets",
+   "query": "Nutella",
+   "aliases": [
+    "nutella",
+    "chocolate hazelnut spread"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 19.0
+    },
+    {
+     "label": "2 tbsp",
+     "grams": 37.0
+    }
+   ],
+   "rank": 178
+  },
+  {
+   "slug": "coffee",
+   "name": "Coffee (black)",
+   "sector": "drinks",
+   "query": "Beverages, coffee, brewed, prepared with tap water",
+   "aliases": [
+    "black coffee",
+    "brewed coffee"
+   ],
+   "portions": [
+    {
+     "label": "1 cup (8 fl oz)",
+     "grams": 237.0
+    },
+    {
+     "label": "1 mug (12 fl oz)",
+     "grams": 355.0
+    }
+   ],
+   "rank": 179
+  },
+  {
+   "slug": "espresso",
+   "name": "Espresso",
+   "sector": "drinks",
+   "query": "Beverages, coffee, brewed, espresso, restaurant-prepared",
+   "aliases": [
+    "shot of espresso"
+   ],
+   "portions": [
+    {
+     "label": "1 shot (1 fl oz)",
+     "grams": 30.0
+    },
+    {
+     "label": "double shot",
+     "grams": 60.0
+    }
+   ],
+   "rank": 180
+  },
+  {
+   "slug": "green-tea",
+   "name": "Green tea",
+   "sector": "drinks",
+   "query": "Beverages, tea, green, brewed, regular",
+   "aliases": [
+    "matcha tea"
+   ],
+   "portions": [
+    {
+     "label": "1 cup (8 fl oz)",
+     "grams": 245.0
+    }
+   ],
+   "rank": 181
+  },
+  {
+   "slug": "orange-juice",
+   "name": "Orange juice",
+   "sector": "drinks",
+   "query": "Orange juice, raw",
+   "aliases": [
+    "oj",
+    "fresh orange juice"
+   ],
+   "portions": [
+    {
+     "label": "1 cup (8 fl oz)",
+     "grams": 248.0
+    },
+    {
+     "label": "1 glass (250 ml)",
+     "grams": 258.0
+    }
+   ],
+   "rank": 182
+  },
+  {
+   "slug": "apple-juice",
+   "name": "Apple juice",
+   "sector": "drinks",
+   "query": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid",
+   "aliases": [
+    "apple juice"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 248.0
+    },
+    {
+     "label": "1 juice box (200 ml)",
+     "grams": 206.0
+    }
+   ],
+   "rank": 183
+  },
+  {
+   "slug": "coconut-water",
+   "name": "Coconut water",
+   "sector": "drinks",
+   "query": "Nuts, coconut water (liquid from coconuts)",
+   "aliases": [
+    "coconut water"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 240.0
+    },
+    {
+     "label": "1 carton (330 ml)",
+     "grams": 330.0
+    }
+   ],
+   "rank": 184
+  },
+  {
+   "slug": "almond-milk",
+   "name": "Almond milk (unsweetened)",
+   "sector": "drinks",
+   "query": "Beverages, almond milk, unsweetened, shelf stable",
+   "aliases": [
+    "unsweetened almond milk"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 240.0
+    }
+   ],
+   "rank": 185
+  },
+  {
+   "slug": "oat-milk",
+   "name": "Oat milk",
+   "sector": "drinks",
+   "query": "Beverages, oat milk, unsweetened",
+   "aliases": [
+    "oatmilk",
+    "oat drink"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 240.0
+    }
+   ],
+   "rank": 186
+  },
+  {
+   "slug": "soy-milk",
+   "name": "Soy milk",
+   "sector": "drinks",
+   "query": "Beverages, soy milk, unsweetened",
+   "aliases": [
+    "soya milk"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 243.0
+    }
+   ],
+   "rank": 187
+  },
+  {
+   "slug": "cola",
+   "name": "Cola",
+   "sector": "drinks",
+   "query": "Beverages, carbonated, cola, regular",
+   "aliases": [
+    "coke",
+    "soda",
+    "coca cola"
+   ],
+   "portions": [
+    {
+     "label": "1 can (12 fl oz)",
+     "grams": 368.0
+    },
+    {
+     "label": "1 bottle (20 fl oz)",
+     "grams": 613.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 245.0
+    }
+   ],
+   "rank": 188
+  },
+  {
+   "slug": "beer",
+   "name": "Beer",
+   "sector": "drinks",
+   "query": "Alcoholic beverage, beer, regular, all",
+   "aliases": [
+    "lager",
+    "pint of beer"
+   ],
+   "portions": [
+    {
+     "label": "1 can/bottle (12 fl oz)",
+     "grams": 356.0
+    },
+    {
+     "label": "1 pint (16 fl oz)",
+     "grams": 473.0
+    }
+   ],
+   "rank": 189
+  },
+  {
+   "slug": "red-wine",
+   "name": "Red wine",
+   "sector": "drinks",
+   "query": "Alcoholic beverage, wine, table, red",
+   "aliases": [
+    "wine",
+    "glass of red wine"
+   ],
+   "portions": [
+    {
+     "label": "1 glass (5 fl oz)",
+     "grams": 147.0
+    },
+    {
+     "label": "1 bottle (750 ml)",
+     "grams": 750.0
+    }
+   ],
+   "rank": 190
+  },
+  {
+   "slug": "white-wine",
+   "name": "White wine",
+   "sector": "drinks",
+   "query": "Alcoholic beverage, wine, table, white",
+   "aliases": [
+    "glass of white wine"
+   ],
+   "portions": [
+    {
+     "label": "1 glass (5 fl oz)",
+     "grams": 147.0
+    }
+   ],
+   "rank": 191
+  },
+  {
+   "slug": "vodka",
+   "name": "Vodka",
+   "sector": "drinks",
+   "query": "Alcoholic beverage, distilled, vodka, 80 proof",
+   "aliases": [
+    "vodka shot",
+    "spirits"
+   ],
+   "portions": [
+    {
+     "label": "1 shot (1.5 fl oz)",
+     "grams": 42.0
+    }
+   ],
+   "rank": 192
+  },
+  {
+   "slug": "whiskey",
+   "name": "Whiskey",
+   "sector": "drinks",
+   "query": "Alcoholic beverage, distilled, whiskey, 86 proof",
+   "aliases": [
+    "whisky",
+    "bourbon",
+    "scotch"
+   ],
+   "portions": [
+    {
+     "label": "1 shot (1.5 fl oz)",
+     "grams": 42.0
+    }
+   ],
+   "rank": 193
+  },
+  {
+   "slug": "energy-drink",
+   "name": "Energy drink",
+   "sector": "drinks",
+   "query": "Beverages, Energy drink, RED BULL",
+   "aliases": [
+    "red bull",
+    "monster energy"
+   ],
+   "portions": [
+    {
+     "label": "1 can (8.4 fl oz)",
+     "grams": 250.0
+    },
+    {
+     "label": "1 can (16 fl oz)",
+     "grams": 480.0
+    }
+   ],
+   "rank": 194
+  },
+  {
+   "slug": "sports-drink",
+   "name": "Sports drink",
+   "sector": "drinks",
+   "query": "Beverages, Sports drink, GATORADE, lemon-lime",
+   "aliases": [
+    "gatorade",
+    "powerade"
+   ],
+   "portions": [
+    {
+     "label": "1 bottle (20 fl oz)",
+     "grams": 600.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 240.0
+    }
+   ],
+   "rank": 195
+  },
+  {
+   "slug": "pizza",
+   "name": "Pizza (cheese)",
+   "sector": "fast-food",
+   "query": "Fast foods, pizza, cheese topping, regular crust",
+   "aliases": [
+    "cheese pizza",
+    "pizza slice"
+   ],
+   "portions": [
+    {
+     "label": "1 slice (1/8 of 14 in)",
+     "grams": 107.0
+    },
+    {
+     "label": "2 slices",
+     "grams": 214.0
+    }
+   ],
+   "rank": 196
+  },
+  {
+   "slug": "pepperoni-pizza",
+   "name": "Pepperoni pizza",
+   "sector": "fast-food",
+   "query": "Fast foods, pizza, pepperoni topping, regular crust",
+   "aliases": [
+    "pizza pepperoni"
+   ],
+   "portions": [
+    {
+     "label": "1 slice (1/8 of 14 in)",
+     "grams": 111.0
+    },
+    {
+     "label": "2 slices",
+     "grams": 222.0
+    }
+   ],
+   "rank": 197
+  },
+  {
+   "slug": "cheeseburger",
+   "name": "Cheeseburger",
+   "sector": "fast-food",
+   "query": "Fast foods, cheeseburger; single, regular patty; plain",
+   "aliases": [
+    "burger",
+    "hamburger with cheese"
+   ],
+   "portions": [
+    {
+     "label": "1 sandwich",
+     "grams": 112.0
+    }
+   ],
+   "rank": 198
+  },
+  {
+   "slug": "hamburger",
+   "name": "Hamburger",
+   "sector": "fast-food",
+   "query": "Fast foods, hamburger; single, regular patty; plain",
+   "aliases": [
+    "burger plain"
+   ],
+   "portions": [
+    {
+     "label": "1 sandwich",
+     "grams": 90.0
+    }
+   ],
+   "rank": 199
+  },
+  {
+   "slug": "french-fries",
+   "name": "French fries",
+   "sector": "fast-food",
+   "query": "Fast foods, potato, french fried in vegetable oil",
+   "aliases": [
+    "fries",
+    "chips (uk)"
+   ],
+   "portions": [
+    {
+     "label": "1 small serving",
+     "grams": 71.0
+    },
+    {
+     "label": "1 medium",
+     "grams": 117.0
+    },
+    {
+     "label": "1 large",
+     "grams": 154.0
+    }
+   ],
+   "rank": 200
+  },
+  {
+   "slug": "fried-chicken",
+   "name": "Fried chicken",
+   "sector": "fast-food",
+   "query": "Fast foods, fried chicken, breast, meat and skin and breading",
+   "aliases": [
+    "fried chicken breast",
+    "kfc chicken"
+   ],
+   "portions": [
+    {
+     "label": "1 breast",
+     "grams": 140.0
+    },
+    {
+     "label": "1 thigh",
+     "grams": 86.0
+    },
+    {
+     "label": "1 drumstick",
+     "grams": 54.0
+    }
+   ],
+   "rank": 201
+  },
+  {
+   "slug": "chicken-nuggets",
+   "name": "Chicken nuggets",
+   "sector": "fast-food",
+   "query": "Fast foods, chicken, nuggets",
+   "aliases": [
+    "nuggets",
+    "chicken mcnuggets"
+   ],
+   "portions": [
+    {
+     "label": "4 nuggets",
+     "grams": 64.0
+    },
+    {
+     "label": "6 nuggets",
+     "grams": 96.0
+    },
+    {
+     "label": "10 nuggets",
+     "grams": 160.0
+    }
+   ],
+   "rank": 202
+  },
+  {
+   "slug": "burrito",
+   "name": "Burrito (beans and cheese)",
+   "sector": "fast-food",
+   "query": "Fast foods, burrito, with beans and cheese",
+   "aliases": [
+    "bean burrito"
+   ],
+   "portions": [
+    {
+     "label": "1 burrito",
+     "grams": 186.0
+    }
+   ],
+   "rank": 203
+  },
+  {
+   "slug": "taco",
+   "name": "Taco (beef)",
+   "sector": "fast-food",
+   "query": "Fast Foods, taco with beef, cheese and lettuce, hard shell",
+   "aliases": [
+    "hard shell taco",
+    "beef taco"
+   ],
+   "portions": [
+    {
+     "label": "1 small taco",
+     "grams": 78.0
+    },
+    {
+     "label": "1 large taco",
+     "grams": 171.0
+    }
+   ],
+   "rank": 204
+  },
+  {
+   "slug": "hot-dog-with-bun",
+   "name": "Hot dog with bun",
+   "sector": "fast-food",
+   "query": "Fast foods, hotdog, with bun, plain",
+   "aliases": [
+    "hot dog sandwich"
+   ],
+   "portions": [
+    {
+     "label": "1 hot dog",
+     "grams": 98.0
+    }
+   ],
+   "rank": 205
+  },
+  {
+   "slug": "sushi",
+   "name": "Sushi (salmon roll)",
+   "sector": "prepared",
+   "query": "Sushi, roll, with vegetables and fish (salmon)",
+   "aliases": [
+    "sushi roll",
+    "salmon sushi"
+   ],
+   "portions": [
+    {
+     "label": "1 piece",
+     "grams": 30.0
+    },
+    {
+     "label": "6 pieces",
+     "grams": 180.0
+    },
+    {
+     "label": "8 pieces",
+     "grams": 240.0
+    }
+   ],
+   "rank": 206
+  },
+  {
+   "slug": "california-roll",
+   "name": "California roll",
+   "sector": "prepared",
+   "query": "Sushi, roll, California, with avocado and crab",
+   "aliases": [
+    "california sushi"
+   ],
+   "portions": [
+    {
+     "label": "1 piece",
+     "grams": 29.0
+    },
+    {
+     "label": "8 pieces",
+     "grams": 232.0
+    }
+   ],
+   "rank": 207
+  },
+  {
+   "slug": "caesar-salad",
+   "name": "Caesar salad",
+   "sector": "prepared",
+   "query": "Fast foods, salad, caesar, with chicken",
+   "aliases": [
+    "chicken caesar salad"
+   ],
+   "portions": [
+    {
+     "label": "1 salad (entree)",
+     "grams": 331.0
+    },
+    {
+     "label": "1 side salad",
+     "grams": 150.0
+    }
+   ],
+   "rank": 208
+  },
+  {
+   "slug": "mac-and-cheese",
+   "name": "Mac and cheese",
+   "sector": "prepared",
+   "query": "Macaroni and cheese, box mix with cheese sauce, prepared",
+   "aliases": [
+    "macaroni and cheese",
+    "kraft mac and cheese"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 198.0
+    },
+    {
+     "label": "1 box prepared",
+     "grams": 396.0
+    }
+   ],
+   "rank": 209
+  },
+  {
+   "slug": "lasagna",
+   "name": "Lasagna",
+   "sector": "prepared",
+   "query": "Lasagna with meat sauce, frozen, prepared",
+   "aliases": [
+    "lasagne"
+   ],
+   "portions": [
+    {
+     "label": "1 piece (1/8 of 9x13)",
+     "grams": 215.0
+    },
+    {
+     "label": "1 cup",
+     "grams": 245.0
+    }
+   ],
+   "rank": 210
+  },
+  {
+   "slug": "spaghetti-bolognese",
+   "name": "Spaghetti with meat sauce",
+   "sector": "prepared",
+   "query": "Spaghetti with meat sauce, frozen entree",
+   "aliases": [
+    "spaghetti bolognese"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 250.0
+    },
+    {
+     "label": "1 plate",
+     "grams": 350.0
+    }
+   ],
+   "rank": 211
+  },
+  {
+   "slug": "fried-rice",
+   "name": "Fried rice",
+   "sector": "prepared",
+   "query": "Rice, fried, with chicken",
+   "aliases": [
+    "chicken fried rice"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 198.0
+    },
+    {
+     "label": "1 takeout container",
+     "grams": 390.0
+    }
+   ],
+   "rank": 212
+  },
+  {
+   "slug": "chicken-soup",
+   "name": "Chicken noodle soup",
+   "sector": "prepared",
+   "query": "Soup, chicken noodle, canned, prepared with water",
+   "aliases": [
+    "chicken soup"
+   ],
+   "portions": [
+    {
+     "label": "1 cup",
+     "grams": 241.0
+    },
+    {
+     "label": "1 bowl (1.5 cups)",
+     "grams": 362.0
+    }
+   ],
+   "rank": 213
+  },
+  {
+   "slug": "guacamole",
+   "name": "Guacamole",
+   "sector": "prepared",
+   "query": "Guacamole, NFS",
+   "aliases": [
+    "guac"
+   ],
+   "portions": [
+    {
+     "label": "2 tbsp",
+     "grams": 30.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 58.0
+    }
+   ],
+   "rank": 214
+  },
+  {
+   "slug": "salsa",
+   "name": "Salsa",
+   "sector": "prepared",
+   "query": "Sauce, salsa, ready-to-serve",
+   "aliases": [
+    "tomato salsa"
+   ],
+   "portions": [
+    {
+     "label": "2 tbsp",
+     "grams": 36.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 65.0
+    }
+   ],
+   "rank": 215
+  },
+  {
+   "slug": "ketchup",
+   "name": "Ketchup",
+   "sector": "prepared",
+   "query": "Catsup",
+   "aliases": [
+    "tomato ketchup"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 17.0
+    },
+    {
+     "label": "1 packet",
+     "grams": 9.0
+    }
+   ],
+   "rank": 216
+  },
+  {
+   "slug": "soy-sauce",
+   "name": "Soy sauce",
+   "sector": "prepared",
+   "query": "Soy sauce made from soy and wheat (shoyu)",
+   "aliases": [
+    "soya sauce"
+   ],
+   "portions": [
+    {
+     "label": "1 tbsp",
+     "grams": 16.0
+    },
+    {
+     "label": "1 tsp",
+     "grams": 5.0
+    }
+   ],
+   "rank": 217
+  },
+  {
+   "slug": "ranch-dressing",
+   "name": "Ranch dressing",
+   "sector": "prepared",
+   "query": "Salad dressing, ranch dressing, regular",
+   "aliases": [
+    "ranch"
+   ],
+   "portions": [
+    {
+     "label": "2 tbsp",
+     "grams": 30.0
+    },
+    {
+     "label": "1 tbsp",
+     "grams": 15.0
+    }
+   ],
+   "rank": 218
+  },
+  {
+   "slug": "protein-bar",
+   "name": "Protein bar",
+   "sector": "snacks",
+   "query": "Snacks, protein bar",
+   "aliases": [
+    "protein bars",
+    "quest bar"
+   ],
+   "portions": [
+    {
+     "label": "1 bar (60 g)",
+     "grams": 60.0
+    },
+    {
+     "label": "1 bar (45 g)",
+     "grams": 45.0
+    }
+   ],
+   "rank": 219
+  },
+  {
+   "slug": "beef-jerky",
+   "name": "Beef jerky",
+   "sector": "snacks",
+   "query": "Snacks, beef jerky, chopped and formed",
+   "aliases": [
+    "jerky"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "1 piece (large)",
+     "grams": 20.0
+    }
+   ],
+   "rank": 220
+  },
+  {
+   "slug": "trail-mix",
+   "name": "Trail mix",
+   "sector": "snacks",
+   "query": "Snacks, trail mix, regular",
+   "aliases": [
+    "nut mix"
+   ],
+   "portions": [
+    {
+     "label": "1 oz",
+     "grams": 28.0
+    },
+    {
+     "label": "quarter cup",
+     "grams": 38.0
+    }
+   ],
+   "rank": 221
+  }
+ ]
+}

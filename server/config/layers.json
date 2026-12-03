@@ -1,0 +1,51 @@
+{
+  "_readme": "The switchboard. Change a provider or a tier here and restart the server; the site and the apps pick it up with no app update. Keys for paid providers go in .env, never here.",
+  "foods": {
+    "tier": "free",
+    "enabled": true,
+    "provider": "usda",
+    "refreshSec": 604800,
+    "options": { "pauseMs": 1200, "dataTypes": ["Foundation", "SR Legacy"] },
+    "_alternatives": ["usda", "demo"],
+    "_note": "Tier 1: the curated whole foods in config/foods.json. Each is looked up once on USDA FoodData Central (free, 1,000 calls an hour per key), nutrients per 100 g and USDA portions are stored, then refreshed weekly. Visitors never trigger a USDA call."
+  },
+  "products": {
+    "tier": "free",
+    "enabled": true,
+    "provider": "openfoodfacts",
+    "cacheSec": { "product": 2592000, "search": 86400 },
+    "options": { "minNutrients": 8, "minScans": 50, "maxAgeDays": 730, "seedBarcodes": "config/products-seed.json" },
+    "_alternatives": ["openfoodfacts", "demo"],
+    "_note": "Tier 3: packaged products from Open Food Facts (free). A product gets a page only when it has a photo, at least minNutrients values, was edited within maxAgeDays and has minScans scans. Seeds are fetched at start; anything else is fetched on first visit and kept for 30 days."
+  },
+  "recipes": {
+    "tier": "free",
+    "enabled": true,
+    "provider": "mealdb",
+    "refreshSec": 86400,
+    "options": { "pauseMs": 400 },
+    "_alternatives": ["mealdb", "spoonacular", "demo"],
+    "_upgrade": "Paid: set provider to spoonacular and SPOONACULAR_API_KEY in .env for a larger catalogue with nutrition per recipe."
+  },
+  "restaurants": {
+    "tier": "free",
+    "enabled": true,
+    "provider": "config",
+    "_note": "Tier 2: our own database built from the chains' official nutrition PDFs, one JSON per chain in config/restaurants/. Add a file, restart, the pages appear."
+  },
+  "brief": {
+    "tier": "free",
+    "enabled": true,
+    "provider": "anthropic",
+    "_note": "Two sentences per food page in our own words from its numbers, written once and stored. Off when ANTHROPIC_API_KEY is empty. Daily cap BRIEFS_PER_DAY."
+  },
+  "scan": {
+    "tier": "pro",
+    "enabled": false,
+    "provider": "none",
+    "_alternatives": ["anthropic", "none"],
+    "_note": "Pro: photo of a meal -> foods, portions, calories and macros. Phase 4, after Stripe."
+  },
+  "planner": { "tier": "pro", "enabled": false, "provider": "internal", "_note": "Pro: weekly meal plan + grocery list from the recipes and foods layers. Phase 4." },
+  "coach": { "tier": "pro", "enabled": false, "provider": "internal", "_note": "Pro: adaptive calorie target from the diary's weight trend. Phase 4." }
+}
