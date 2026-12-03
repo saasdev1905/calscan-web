@@ -11,13 +11,25 @@ say() { printf "\n\033[1;33m==> %s\033[0m\n" "$*"; }
 [ -d /usr/local/cpanel ] || { echo "This is not a cPanel server; run deploy/setup-server.sh instead."; exit 1; }
 
 say "cPanel account for $DOMAIN"
-if [ -n "$(/usr/local/cpanel/scripts/whoowns "$DOMAIN" 2>/dev/null || true)" ]; then
-  echo "Already exists (owner: $(/usr/local/cpanel/scripts/whoowns "$DOMAIN"))"
+owner="$(/usr/local/cpanel/scripts/whoowns "$DOMAIN" 2>/dev/null || true)"
+if [ -n "$owner" ]; then
+  echo "Already exists (owner: $owner)"; USER_NAME="$owner"
 else
   # Random password, never printed. Change it in WHM if you ever need to log in to this account.
   pw="$(openssl rand -base64 24 | tr -d '/+=' | cut -c1-24)Aa1!"
   out="$(whmapi1 --output=json createacct username="$USER_NAME" domain="$DOMAIN" password="$pw" 2>&1 || true)"
-  if grep -q '"result":1' <<<"$out"; then echo "Created account $USER_NAME"; else echo "$out" | grep -o '"reason":"[^"]*"' | head -1; echo "Account could not be created. Nothing else was changed."; exit 1; fi
+  if grep -q '"result":1' <<<"$out"; then
+    echo "Created account $USER_NAME"
+  else
+    echo "$out" | grep -o '"reason":"[^"]*"' | head -1
+    # No free account on the cPanel licence: hang the domain under an existing account instead
+    # (default: the one that owns blockdeck.app). Apache, SSL and the proxy work the same way.
+    under="${ADDON_UNDER:-$(/usr/local/cpanel/scripts/whoowns blockdeck.app 2>/dev/null || true)}"
+    [ -n "$under" ] || { echo "No account to attach $DOMAIN to. Set ADDON_UNDER=<cpanel user> and run again."; exit 1; }
+    echo "Adding $DOMAIN as an addon domain of account '$under' instead"
+    out="$(cpapi2 --output=json --user="$under" AddonDomain addaddondomain dir="public_html/$DOMAIN" newdomain="$DOMAIN" subdomain="calscan" 2>&1 || true)"
+    if grep -q '"result":1' <<<"$out" || /usr/local/cpanel/scripts/whoowns "$DOMAIN" >/dev/null 2>&1; then echo "Added"; USER_NAME="$under"; else echo "$out" | grep -o '"reason":"[^"]*"' | head -1; echo "Could not add the domain. Nothing else was changed."; exit 1; fi
+  fi
 fi
 
 say "SSL certificate (Cloudflare origin)"
@@ -35,8 +47,8 @@ if [ -s /etc/ssl/calscan/origin.pem ] && [ -s /etc/ssl/calscan/origin.key ]; the
   }
   out="$(whmapi1 --output=json installssl domain="$DOMAIN" crt="$(enc /etc/ssl/calscan/origin.pem)" key="$(enc /etc/ssl/calscan/origin.key)" 2>&1 || true)"
   if grep -q '"result":1' <<<"$out"; then echo "Installed for $DOMAIN"; else echo "$out" | grep -o '"reason":"[^"]*"' | head -1; echo "Certificate not installed; the site will still be set up."; fi
-  # Keep cPanel's AutoSSL from swapping it for its own certificate
-  whmapi1 --output=json disable_autossl_for_user user="$USER_NAME" >/dev/null 2>&1 || true
+  # Keep cPanel's AutoSSL from swapping it for its own certificate (only when the account is ours alone)
+  [ "$USER_NAME" = calscan ] && whmapi1 --output=json disable_autossl_for_user user="$USER_NAME" >/dev/null 2>&1 || true
 else
   echo "No certificate in /etc/ssl/calscan yet, skipping."
 fi
