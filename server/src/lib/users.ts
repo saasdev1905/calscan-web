@@ -15,10 +15,23 @@ export interface User {
   id: string; email: string; createdAt: number; stripeCustomerId: string | null;
   subscriptions: Record<string, Subscription>;
   credits: Partial<Record<ProductId, number>>;
+  /** subscription usage within the current fair-use window */
+  usage?: Partial<Record<ProductId, { n: number; resetAt: number }>>;
   /** processed Stripe event ids (idempotency) */
   events: string[];
 }
-export interface Entitlements { products: Record<ProductId, { active: boolean; until: number | null; plan: string | null; cancelAtPeriodEnd: boolean; credits: number }> }
+export interface Entitlements { products: Record<ProductId, { active: boolean; until: number | null; plan: string | null; cancelAtPeriodEnd: boolean; credits: number; quota: number | null; used: number; resetAt: number | null }> }
+
+/**
+ * Fair-use allowance per subscription period. A subscription is not unlimited:
+ * each plan carries a quota that resets `periodDays` after first use. When the
+ * quota is spent, one-off credits (if any) are used, otherwise the call is refused.
+ */
+export const QUOTAS: Partial<Record<ProductId, { weekly: number; monthly: number }>> = {
+  scan: { weekly: 100, monthly: 400 },
+  recipes: { weekly: 100, monthly: 400 },
+};
+const PERIOD_DAYS = { weekly: 7, monthly: 30 } as const;
 
 export class UserStore {
   private users = new Map<string, User>();
@@ -61,13 +74,33 @@ export class UserStore {
     return false;
   }
   addCredits(u: User, product: ProductId, n: number) { u.credits[product] = (u.credits[product] ?? 0) + n; this.save(u); }
-  /** false when there is no subscription and no credit left. */
-  spendCredit(u: User, product: ProductId): boolean {
-    if (this.entitlements(u).products[product].active) return true;
+  /**
+   * Consume one use. Order: subscription quota → one-off credits → refuse.
+   * Returns false when nothing is left (no subscription quota and no credit).
+   */
+  spendCredit(u: User, product: ProductId, now = Date.now()): boolean {
+    const e = this.entitlements(u, now).products[product];
+    if (e.active) {
+      if (e.quota === null) return true; // product without a quota
+      if (e.used < e.quota) {
+        const cur = u.usage?.[product];
+        const fresh = !cur || cur.resetAt <= now;
+        const days = PERIOD_DAYS[(e.plan as "weekly" | "monthly") ?? "monthly"];
+        u.usage = { ...(u.usage ?? {}), [product]: fresh ? { n: 1, resetAt: now + days * 86_400_000 } : { n: cur.n + 1, resetAt: cur.resetAt } };
+        this.save(u);
+        return true;
+      }
+    }
     const c = u.credits[product] ?? 0;
     if (c <= 0) return false;
     u.credits[product] = c - 1; this.save(u);
     return true;
+  }
+  /** Refund one use (failed call): the quota count first, then a credit. */
+  refund(u: User, product: ProductId, now = Date.now()) {
+    const cur = u.usage?.[product];
+    if (cur && cur.resetAt > now && cur.n > 0) { cur.n -= 1; this.save(u); return; }
+    this.addCredits(u, product, 1);
   }
 
   entitlements(u: User, now = Date.now()): Entitlements {
@@ -75,7 +108,10 @@ export class UserStore {
     for (const p of PRODUCT_IDS) {
       const subs = Object.values(u.subscriptions).filter((s) => s.product === p && ["active", "trialing", "past_due"].includes(s.status) && s.currentPeriodEnd * 1000 > now - 3 * 86_400_000);
       const best = subs.sort((a, b) => b.currentPeriodEnd - a.currentPeriodEnd)[0];
-      products[p] = { active: !!best, until: best ? best.currentPeriodEnd * 1000 : null, plan: best?.plan ?? null, cancelAtPeriodEnd: best?.cancelAtPeriodEnd ?? false, credits: u.credits[p] ?? 0 };
+      const q = best ? QUOTAS[p]?.[best.plan] ?? null : null;
+      const cur = u.usage?.[p];
+      const live = cur && cur.resetAt > now ? cur : null;
+      products[p] = { active: !!best, until: best ? best.currentPeriodEnd * 1000 : null, plan: best?.plan ?? null, cancelAtPeriodEnd: best?.cancelAtPeriodEnd ?? false, credits: u.credits[p] ?? 0, quota: q, used: live?.n ?? 0, resetAt: live?.resetAt ?? null };
     }
     return { products };
   }

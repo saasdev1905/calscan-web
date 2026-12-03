@@ -154,7 +154,7 @@ export function RecipeCalc({ foods }: { foods: FoodLite[] }) {
         <label className="cf">Ingredients, one per line<textarea value={text} onChange={(e) => setText(e.target.value)} rows={9} style={{ borderRadius: 11, border: 0, background: "var(--ink)", boxShadow: "inset 0 0 0 1px var(--line-2)", color: "var(--fg)", font: "500 14px var(--mono)", padding: 12, resize: "vertical" }} /></label>
         <label className="cf">Servings<input type="number" min={1} max={50} value={servings} onChange={(e) => setServings(Number(e.target.value))} /></label>
         <button type="button" className="btn gold" onClick={run} disabled={used >= FREE} style={{ justifyContent: "center" }}>{used >= FREE ? "Daily free limit reached" : `Calculate (${FREE - used} of ${FREE} free today)`}</button>
-        {used >= FREE && <Link className="btn pit" href="/pro/recipes" style={{ justifyContent: "center" }}>Unlimited with Recipe Pro →</Link>}
+        {used >= FREE && <Link className="btn pit" href="/pro/recipes" style={{ justifyContent: "center" }}>Keep going with Recipe Pro →</Link>}
       </div>
       <div className="card calcres">
         {res ? <>

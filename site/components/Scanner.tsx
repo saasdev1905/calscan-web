@@ -5,7 +5,7 @@ import { fmt } from "@/lib/format";
 
 interface Item { name: string; grams: number; per100g: { kcal?: number; protein?: number; fat?: number; carbs?: number; fiber?: number; sugar?: number; sodium?: number }; confidence: number; slug: string | null; source: "usda" | "model" }
 interface Scan { id: string; createdAt: number; items: Item[]; totals: Record<string, number>; note: string; image: string | null }
-interface Status { signedIn: boolean; allowed: boolean; credits: number; subscribed: boolean; engine: "live" | "demo" }
+interface Status { signedIn: boolean; allowed: boolean; credits: number; subscribed: boolean; quota?: number | null; used?: number; resetAt?: number | null; engine: "live" | "demo" }
 
 /** Shrink the photo in the browser so uploads are fast (max 1280 px, JPEG). */
 async function shrink(file: File): Promise<string> {
@@ -45,7 +45,7 @@ export function Scanner() {
     try {
       const r = await fetch("/api/v1/scan", { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ image: data }) });
       const j = await r.json();
-      if (!r.ok) { setErr(j.error === "no_credits" ? "No scans left. Subscribe or buy credits below." : j.error === "sign_in" ? "Sign in first." : j.error === "slow_down" ? "Too fast. Wait a moment." : "The scan failed. Nothing was charged. Try another photo."); }
+      if (!r.ok) { setErr(j.error === "no_credits" ? "No scans left. Subscribe or buy credits below." : j.error === "quota_spent" ? "You have used this period's scan allowance. Buy credits to keep scanning, or wait for it to reset." : j.error === "sign_in" ? "Sign in first." : j.error === "slow_down" ? "Too fast. Wait a moment." : "The scan failed. Nothing was charged. Try another photo."); }
       else { setScan(j.data); setItems(j.data.items); load(); }
     } catch { setErr("Network problem. Try again."); }
     setBusy(false);
@@ -78,13 +78,13 @@ export function Scanner() {
   return (
     <div className="calc">
       <div className="card cform">
-        <div className="eyebrow">{status.subscribed ? "photo_scan · unlimited" : `photo_scan · ${status.credits} credit${status.credits === 1 ? "" : "s"} left`}{status.engine === "demo" ? " · demo engine" : ""}</div>
+        <div className="eyebrow">{status.subscribed ? `photo_scan · ${status.quota ? `${Math.max(0, status.quota - (status.used ?? 0))} of ${status.quota} left this period` : "subscribed"}${status.credits ? ` · +${status.credits} credits` : ""}` : `photo_scan · ${status.credits} credit${status.credits === 1 ? "" : "s"} left`}{status.engine === "demo" ? " · demo engine" : ""}</div>
         <input ref={input} type="file" accept="image/*" capture="environment" style={{ display: "none" }} onChange={(e) => pick(e.target.files?.[0])} />
         <button type="button" className="btn gold" disabled={busy || !status.allowed} onClick={() => input.current?.click()} style={{ justifyContent: "center", height: 52 }}>{busy ? "Analysing your plate…" : "Take or choose a photo"}</button>
         {!status.allowed && <Link className="btn pit" href="/pro/scan" style={{ justifyContent: "center" }}>Get scans · $5/week or 50 for $9.99</Link>}
         {preview && <img src={preview} alt="" style={{ width: "100%", borderRadius: 14, maxHeight: 360, objectFit: "cover" }} />}
         {err && <p className="fine" style={{ color: "var(--down)" }}>{err}</p>}
-        <p className="fine">Best results: top-down, whole plate visible, good light. One credit per photo{status.subscribed ? " (none while subscribed)" : ""}; editing afterwards is free.</p>
+        <p className="fine">Best results: top-down, whole plate visible, good light. One scan per photo; editing afterwards is free.</p>
       </div>
       <div className="card calcres">
         {scan ? <>

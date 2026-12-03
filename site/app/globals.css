@@ -537,7 +537,7 @@ body.noscroll{overflow:hidden}
 .ingr li:first-child{border-top:0}
 .ingr li span{color:var(--muted);font:500 13px var(--mono);white-space:nowrap}
 .ingr li a{color:var(--gold)}
-.steps{margin:0;padding:0 20px 8px 44px;counter-reset:s}
+.steps{list-style:none;margin:0;padding:0 20px 8px 44px;counter-reset:s}
 .steps li{position:relative;padding:10px 0;color:var(--fg-2);line-height:1.65}
 .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:-32px;top:12px;width:22px;height:22px;border-radius:7px;background:var(--gold-soft);color:var(--gold);font:600 11px var(--mono);display:grid;place-items:center}
 .prohero{position:relative;border-radius:28px;padding:44px;overflow:hidden;background:linear-gradient(160deg,var(--pit-soft),rgba(10,66,41,.4) 40%),var(--panel);box-shadow:inset 0 0 0 1px rgba(226,145,77,.35)}

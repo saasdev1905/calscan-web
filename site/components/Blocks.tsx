@@ -36,7 +36,7 @@ export function ProBand({ product = "scan", title, text }: { product?: "scan" | 
     scan: ["Scan your plate, get the numbers", "Upload a photo of any meal and CalScan Pro returns the foods, portions, calories and macros in seconds. Works on this site and in the apps with one account."],
     planner: ["A week of meals, planned for your targets", "Meal Planner builds a 7-day plan and a grocery list around your calories, macros and what you like to eat."],
     coach: ["Targets that adjust to your real progress", "Adaptive Coach reads your weight trend and nudges your calorie target every week, so a plateau never lasts."],
-    recipes: ["Nutrition for any recipe, unlimited", "Paste ingredients, get a full nutrition label per serving. Recipe Pro removes the daily limit and saves your recipes."],
+    recipes: ["Nutrition for any recipe, no daily cap", "Paste ingredients, get a full nutrition label per serving. Recipe Pro lifts the three-a-day limit and saves your recipes."],
     report: ["Your week, on one page", "Weekly Report turns your diary into a PDF with trends, averages and what changed, ready to share with a coach."],
   };
   const [h, p] = T[product];

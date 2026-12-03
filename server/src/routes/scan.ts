@@ -39,9 +39,10 @@ export async function scanRoutes(app: FastifyInstance, opts: { users: UserStore;
   app.get("/v1/scan/status", async (req, reply) => {
     noStore(reply);
     const u = currentUserOf(users, req);
-    if (!u) return { signedIn: false, allowed: false, credits: 0, subscribed: false, engine: scanner.enabled ? "live" : "demo" };
+    if (!u) return { signedIn: false, allowed: false, credits: 0, subscribed: false, quota: null, used: 0, resetAt: null, engine: scanner.enabled ? "live" : "demo" };
     const e = users.entitlements(u).products.scan;
-    return { signedIn: true, allowed: e.active || e.credits > 0, credits: e.credits, subscribed: e.active, engine: scanner.enabled ? "live" : "demo" };
+    const quotaLeft = e.active && (e.quota === null || e.used < e.quota);
+    return { signedIn: true, allowed: quotaLeft || e.credits > 0, credits: e.credits, subscribed: e.active, plan: e.plan, quota: e.quota, used: e.used, resetAt: e.resetAt, engine: scanner.enabled ? "live" : "demo" };
   });
 
   app.register(async (sub) => {
@@ -55,15 +56,18 @@ export async function scanRoutes(app: FastifyInstance, opts: { users: UserStore;
       if (b64.length < 1000 || b64.length > 7_500_000) return reply.code(400).send({ error: "bad_image" });
       let jpeg: Buffer;
       try { jpeg = await scanner.normalise(Buffer.from(b64, "base64")); } catch { return reply.code(400).send({ error: "bad_image" }); }
-      const e = users.entitlements(u).products.scan;
-      if (!e.active && !users.spendCredit(u, "scan")) return reply.code(402).send({ error: "no_credits" });
+      // subscription quota first, then one-off credits; 402 when both are spent
+      if (!users.spendCredit(u, "scan")) {
+        const e = users.entitlements(u).products.scan;
+        return reply.code(402).send({ error: e.active ? "quota_spent" : "no_credits", resetAt: e.resetAt });
+      }
       try {
         const { items, note } = await scanner.analyse(jpeg);
         const rec = scanner.save(u.id, jpeg, items, note);
         users.flush();
         return { data: rec, remaining: users.entitlements(u).products.scan };
       } catch (err) {
-        if (!e.active) users.addCredits(u, "scan", 1); // give the credit back
+        users.refund(u, "scan"); // the failed call must not count
         app.log.warn({ err: String(err) }, "scan failed");
         return reply.code(502).send({ error: "scan_failed" });
       }

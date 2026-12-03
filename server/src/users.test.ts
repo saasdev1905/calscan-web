@@ -51,3 +51,24 @@ test("tokens: signed, expiring, tamper-proof", () => {
   assert.equal(s.verify(s.sign({ uid: "abc" }, -1)), null);
   assert.equal(new UserStore(dir, "other").verify(t), null);
 });
+
+test("quota: a weekly scan subscription allows 100 scans per window, then credits, then refuses; refund restores the count; window resets", () => {
+  const s = new UserStore(dir, "secret");
+  const u = s.getOrCreate("q@example.com");
+  const t0 = Date.now();
+  u.subscriptions["w"] = { id: "w", product: "scan", plan: "weekly", status: "active", currentPeriodEnd: Math.floor(t0 / 1000) + 30 * 86400, cancelAtPeriodEnd: false };
+  for (let i = 0; i < 100; i++) assert.equal(s.spendCredit(u, "scan", t0 + i), true);
+  let e = s.entitlements(u, t0 + 100).products.scan;
+  assert.equal(e.quota, 100); assert.equal(e.used, 100);
+  assert.equal(s.spendCredit(u, "scan", t0 + 101), false, "quota spent and no credits");
+  s.addCredits(u, "scan", 1);
+  assert.equal(s.spendCredit(u, "scan", t0 + 102), true, "credit takes over");
+  assert.equal(s.entitlements(u, t0 + 102).products.scan.credits, 0);
+  s.refund(u, "scan", t0 + 103); // refund comes off the quota count first
+  assert.equal(s.entitlements(u, t0 + 103).products.scan.used, 99);
+  const later = t0 + 8 * 86_400_000;
+  e = s.entitlements(u, later).products.scan;
+  assert.equal(e.used, 0, "window expired");
+  assert.equal(s.spendCredit(u, "scan", later), true);
+  assert.equal(s.entitlements(u, later).products.scan.used, 1);
+});

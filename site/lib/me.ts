@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 export type ProductId = "scan" | "planner" | "coach" | "recipes" | "report";
-export interface Me { user: { email: string; since: number; hasBilling: boolean } | null; entitlements?: { products: Record<ProductId, { active: boolean; until: number | null; plan: string | null; cancelAtPeriodEnd: boolean; credits: number }> } }
+export interface Me { user: { email: string; since: number; hasBilling: boolean } | null; entitlements?: { products: Record<ProductId, { active: boolean; until: number | null; plan: string | null; cancelAtPeriodEnd: boolean; credits: number; quota?: number | null; used?: number; resetAt?: number | null }> } }
 
 /** Reads /api/v1/me once on the client. Same-origin, cookie session. */
 export function useMe() {
