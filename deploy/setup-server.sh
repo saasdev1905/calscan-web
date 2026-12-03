@@ -11,10 +11,10 @@ APP_DIR="${BLOCKDECK_DIR:-/var/www/calscan}"
 cd "$APP_DIR"
 say() { printf "\n\033[1;33m==> %s\033[0m\n" "$*"; }
 
-say "Checking ports 3000 and 8788 are free"
+say "Checking ports 3001 and 8788 are free (Blockdeck keeps 3000/8787)"
 listening() { local t; t="$( (ss -ltn 2>/dev/null || netstat -ltn 2>/dev/null) | awk '{print $4}' || true)"; grep -E "[:.]$1\$" <<<"$t" >/dev/null; }
 ours=""; command -v pm2 >/dev/null && ours="$(pm2 jlist 2>/dev/null || true)"
-for p in 3000 8788; do
+for p in 3001 8788; do
   if listening "$p" && ! grep -q "calscan-" <<<"$ours"; then
     echo "Port $p is used by another program. Nothing was changed. Tell Claude which ports are free."; exit 1
   fi
@@ -44,8 +44,9 @@ say "Server settings (.env)"
 if [ ! -f server/.env ]; then
   cp server/.env.example server/.env
   sed -i "s/^ADMIN_TOKEN=.*/ADMIN_TOKEN=$(openssl rand -hex 24)/" server/.env
-  sed -i "s/^VIP_DEV_TOKEN=.*/VIP_DEV_TOKEN=$(openssl rand -hex 24)/" server/.env
-  echo "Created server/.env. Add your CoinGecko key: nano $APP_DIR/server/.env"
+  sed -i "s/^SESSION_SECRET=.*/SESSION_SECRET=$(openssl rand -hex 32)/" server/.env
+  sed -i "s/^INDEXNOW_KEY=.*/INDEXNOW_KEY=$(openssl rand -hex 16)/" server/.env
+  echo "Created server/.env. Keys to add later (USDA, Anthropic, Stripe, Resend): see docs/KURULUM.md"
 fi
 mkdir -p server/data
 
@@ -54,7 +55,7 @@ npm ci --no-audit --no-fund
 npm run build -w server
 pm2 startOrReload deploy/ecosystem.config.cjs --only calscan-api --update-env
 
-say "Waiting for the API to load market data"
+say "Waiting for the API to load the first foods"
 wait_for_api
 
 say "Building and starting the website"

@@ -23,7 +23,7 @@ fi
 say "SSL certificate (Cloudflare origin)"
 # The certificate is public and lives in the repo; the private key never leaves this server.
 mkdir -p /etc/ssl/calscan
-[ -s /etc/ssl/calscan/origin.pem ] || cp deploy/certs/calscan-origin.pem /etc/ssl/calscan/origin.pem
+[ -s /etc/ssl/calscan/origin.pem ] || { [ -s deploy/certs/calscan-origin.pem ] && cp deploy/certs/calscan-origin.pem /etc/ssl/calscan/origin.pem; } || true
 if [ -s /etc/ssl/calscan/origin.key ] && ! diff <(openssl x509 -in /etc/ssl/calscan/origin.pem -noout -pubkey) <(openssl pkey -in /etc/ssl/calscan/origin.key -pubout) >/dev/null; then
   echo "Certificate and private key do not match. Tell Claude."; exit 1
 fi

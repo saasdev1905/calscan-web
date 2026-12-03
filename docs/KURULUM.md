@@ -4,37 +4,19 @@ Bu rehber siteyi ve API'yi Contabo sunucuna kurar, Cloudflare'i önüne koyar ve
 GitHub'a her gönderimde sunucunun kendini otomatik güncellemesini sağlar.
 Toplam süre: yaklaşık 30-45 dakika. Bir kere yapılıyor.
 
-Düzen: **Ziyaretçi → Cloudflare → Apache/cPanel (Contabo) → site (3000) ve API (8788)**
+Düzen: **Ziyaretçi → Cloudflare → Apache/cPanel (Contabo) → site (3001) ve API (8788)**
 
 ---
 
 ## 1. Kodu GitHub'a koy (5 dk)
 
-Tamamlandı: kod `saasdev1905/calscan` (private) reposunda.
+Tamamlandı: kod `saasdev1905/calscan-web` (private) reposunda. (`saasdev1905/calscan` Flutter uygulamasının reposudur.)
 
-## 2. WHM: calscanai.app hesabını aç (3 dk)
+## 2. cPanel hesabı ve SSL
 
-Sunucu cPanel (AlmaLinux + Apache) olduğu için CalScan, diğer siteler gibi cPanel'de bir hesap olarak durur.
-nginx **kurulmaz**; Apache, calscanai.app isteklerini CalScan'e yönlendirir.
-
-1. WHM → **Account Functions → Create a New Account**
-   - Domain: `calscanai.app` · Username: `calscan` · güçlü bir şifre · Package: varsayılan
-2. **Create**.
-
-## 3. SSL: Cloudflare sertifikasını WHM'e kur (5 dk)
-
-1. Cloudflare → **calscanai.app → SSL/TLS → Origin Server → Create Certificate**
-   → varsayılanlar (calscanai.app ve *.calscanai.app, 15 yıl) → **Create**.
-   Ekranda **Origin Certificate** ve **Private Key** çıkar. Sayfayı kapatma; Private Key bir daha gösterilmez.
-2. WHM → **SSL/TLS → Install an SSL Certificate on a Domain**
-   - Domain: `calscanai.app`
-   - Certificate kutusuna **Origin Certificate**, Private Key kutusuna **Private Key** metnini yapıştır
-   - **Install**.
-3. (Önerilen) WHM → **SSL/TLS → Manage AutoSSL → Manage Users** → `calscan` için **Disable AutoSSL**.
-   Böylece cPanel bu sertifikayı kendi sertifikasıyla değiştirmeye çalışmaz.
-
-Cloudflare tarafındaki DNS kaydını (A → sunucu IP'si, turuncu bulut açık), **Full (strict)** SSL modunu ve
-**Always Use HTTPS** ayarını Claude yapar.
+`deploy/cpanel-setup.sh` cPanel hesabını (`calscan`, domain `calscanai.app`) terminalden kendisi açar; WHM ekranı gerekmez.
+SSL için sunucu bir özel anahtar + CSR üretir, CSR Claude'a verilir, Claude Cloudflare'de Origin Certificate'ı o CSR ile
+oluşturup sertifikayı (herkese açık kısım) repoya koyar. Özel anahtar sunucudan hiç çıkmaz.
 
 ## 4. Sunucuyu kur (15 dk)
 
@@ -44,18 +26,18 @@ Sunucuda root olarak:
 # Sunucunun özel repoyu okuyabilmesi için bir "deploy key"
 ssh-keygen -t ed25519 -f ~/.ssh/calscan_repo -N ""
 cat ~/.ssh/calscan_repo.pub
-#   Çıkan satırı GitHub → saasdev1905/calscan → Settings → Deploy keys → Add deploy key
+#   Çıkan satırı GitHub → saasdev1905/calscan-web → Settings → Deploy keys → Add deploy key
 #   (Allow write access KAPALI) → Add key
 # Ayrı takma ad: sunucudaki diğer GitHub ayarları etkilenmez
 printf "Host github-calscan\n  HostName github.com\n  IdentityFile ~/.ssh/calscan_repo\n  IdentitiesOnly yes\n" >> ~/.ssh/config
 
-git clone git@github-calscan:saasdev1905/calscan.git /var/www/calscan
-bash /var/www/calscan/deploy/setup-server.sh
+git clone git@github-calscan:saasdev1905/calscan-web.git /var/www/calscan
+bash /var/www/calscan/deploy/cpanel-setup.sh
 ```
 
 Betik şunları yapar ve diğer sitelere **dokunmaz**:
 - Node.js 22'yi ayrı bir klasöre (`/opt/calscan-node`) kurar; sistemde Node varsa ona dokunmaz
-- PM2'yi kurar, API'yi (8788) ve siteyi (3000) derleyip başlatır, sunucu yeniden açılınca otomatik kalkmalarını sağlar
+- PM2'yi kurar, API'yi (8788) ve siteyi (3001) derleyip başlatır, sunucu yeniden açılınca otomatik kalkmalarını sağlar
 - `server/.env` dosyasını oluşturur, gizli anahtarları rastgele üretir
 - Apache'ye sadece calscanai.app için bir cPanel "userdata include" dosyası ekler
   (`/etc/apache2/conf.d/userdata/.../calscanai.app/calscan-proxy.conf`). cPanel güncellemelerinde kaybolmaz.

@@ -4,6 +4,8 @@
 # Sets BLOCKDECK_NODE (path to the node binary) and puts it first on PATH.
 
 BD_NODE_DIR=/opt/calscan-node
+# Blockdeck on the same server may already have a private Node 22: reuse it.
+if [ -x /opt/blockdeck-node/bin/node ] && [ "$(/opt/blockdeck-node/bin/node -p 'process.versions.node.split(".")[0]')" -ge 22 ]; then BD_NODE_DIR=/opt/blockdeck-node; fi
 
 _major() { "$1" -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0; }
 
@@ -26,14 +28,14 @@ else
 fi
 export BLOCKDECK_NODE
 
-# Wait until the API answers and has market data (or give up after ~2 minutes).
+# Wait until the API answers and has at least one food (or give up after ~2 minutes).
 wait_for_api() {
   for _ in $(seq 1 60); do
-    _out="$(curl -sf 'http://127.0.0.1:8788/v1/markets?limit=1' 2>/dev/null || true)"
-    if [[ "$_out" == *'"symbol"'* ]]; then return 0; fi
+    _out="$(curl -sf 'http://127.0.0.1:8788/v1/foods?limit=1' 2>/dev/null || true)"
+    if [[ "$_out" == *'"slug"'* ]]; then return 0; fi
     sleep 2
   done
-  echo "API is up but has no market data yet; the site will fill in on its next refresh."
+  echo "API is up but has no foods yet (USDA key missing or slow); the site fills in as foods arrive."
   curl -sf http://127.0.0.1:8788/v1/health >/dev/null
 }
 
