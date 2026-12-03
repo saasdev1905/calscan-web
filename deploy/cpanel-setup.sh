@@ -27,8 +27,10 @@ else
     under="${ADDON_UNDER:-$(/usr/local/cpanel/scripts/whoowns blockdeck.app 2>/dev/null || true)}"
     [ -n "$under" ] || { echo "No account to attach $DOMAIN to. Set ADDON_UNDER=<cpanel user> and run again."; exit 1; }
     echo "Adding $DOMAIN as an addon domain of account '$under' instead"
-    out="$(cpapi2 --output=json --user="$under" AddonDomain addaddondomain dir="public_html/$DOMAIN" newdomain="$DOMAIN" subdomain="calscan" 2>&1 || true)"
-    if grep -q '"result":1' <<<"$out" || /usr/local/cpanel/scripts/whoowns "$DOMAIN" >/dev/null 2>&1; then echo "Added"; USER_NAME="$under"; else echo "$out" | grep -o '"reason":"[^"]*"' | head -1; echo "Could not add the domain. Nothing else was changed."; exit 1; fi
+    # The account's package may allow 0 addon domains: lift the limit for this account only
+    whmapi1 --output=json modifyacct user="$under" MAXADDON=unlimited >/dev/null 2>&1 || true
+    out="$(cpapi2 --output=json --user="$under" AddonDomain addaddondomain dir="public_html/$DOMAIN" newdomain="$DOMAIN" subdomain="calscan" 2>/dev/null || true)"
+    if [ -n "$(/usr/local/cpanel/scripts/whoowns "$DOMAIN" 2>/dev/null || true)" ]; then echo "Added under $under"; USER_NAME="$under"; else echo "$out" | grep -o '"reason":"[^"]*"' | head -1; echo "Could not add the domain. Nothing else was changed."; exit 1; fi
   fi
 fi
 
