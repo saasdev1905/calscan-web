@@ -9,6 +9,8 @@ import * as briefMod from "./providers/brief.js";
 import { UserStore } from "./lib/users.js";
 import { Billing } from "./lib/billing.js";
 import { billingRoutes } from "./routes/billing.js";
+import { Scanner } from "./lib/scan.js";
+import { scanRoutes } from "./routes/scan.js";
 
 function bearerIs(req: FastifyRequest, token: string): boolean {
   if (!token) return false;
@@ -54,6 +56,8 @@ export async function buildApp(engine: Engine, opts: { logger?: boolean } = {}) 
   const users = new UserStore(env.dataDir, env.sessionSecret || "dev-only-secret-change-me");
   const billing = new Billing(env.stripeSecret, env.stripeWebhookSecret, env.siteOrigin, app.log);
   await app.register(billingRoutes, { users, billing });
+  const scanner = new Scanner(env.dataDir, engine.layers.scan?.enabled && engine.layers.scan.provider === "anthropic" ? env.anthropicKey : "", () => engine.foods(), app.log);
+  await app.register(scanRoutes, { users, scanner });
   app.addHook("onClose", async () => users.flush());
 
   // Product lookups and searches can reach upstream: cap each visitor.
@@ -74,6 +78,7 @@ export async function buildApp(engine: Engine, opts: { logger?: boolean } = {}) 
       recipes: engine.recipes().length, products: engine.productIndex().length, restaurants: engine.restaurantList().length,
       briefs: { ...engine.briefStats(), note: briefMod.lastNote || undefined },
       billing: { stripe: billing.enabled, webhook: !!env.stripeWebhookSecret, mail: !!env.resendKey, users: users.count() },
+      scan: { engine: scanner.enabled ? "live" : "demo" },
       ...(admin ? { layers: engine.cache.status(), upstream: callStats() } : {}),
     };
   });

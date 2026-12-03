@@ -41,10 +41,10 @@
   },
   "scan": {
     "tier": "pro",
-    "enabled": false,
-    "provider": "none",
-    "_alternatives": ["anthropic", "none"],
-    "_note": "Pro: photo of a meal -> foods, portions, calories and macros. Phase 4, after Stripe."
+    "enabled": true,
+    "provider": "anthropic",
+    "_alternatives": ["anthropic", "demo"],
+    "_note": "Pro: photo of a meal -> foods, portions, calories and macros, priced with the USDA foods. Needs ANTHROPIC_API_KEY (model SCAN_MODEL, default claude-sonnet-5-5); without a key it returns a demo plate. One credit per scan unless subscribed."
   },
   "planner": { "tier": "pro", "enabled": false, "provider": "internal", "_note": "Pro: weekly meal plan + grocery list from the recipes and foods layers. Phase 4." },
   "coach": { "tier": "pro", "enabled": false, "provider": "internal", "_note": "Pro: adaptive calorie target from the diary's weight trend. Phase 4." }
