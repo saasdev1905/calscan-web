@@ -5,8 +5,8 @@ const config: NextConfig = {
   // deploy.sh builds into a separate folder and swaps it in, so the live site never serves a half-built folder
   distDir: process.env.NEXT_DIST_DIR || ".next",
   async redirects() {
-    // One canonical host for Google: www.calscan.app -> blockdeck.app
-    return [{ source: "/:path*", has: [{ type: "host", value: "www.calscan.app" }], destination: "https://calscan.app/:path*", permanent: true }];
+    // One canonical host for Google: www.calscanai.app -> blockdeck.app
+    return [{ source: "/:path*", has: [{ type: "host", value: "www.calscanai.app" }], destination: "https://calscanai.app/:path*", permanent: true }];
   },
   async rewrites() {
     // In production Apache/nginx sends /api/* straight to the API; this rewrite is a safety net.

@@ -1,6 +1,6 @@
 # CalScan: calories, nutrition facts and AI meal scanning
 
-Website: https://calscan.app · iPhone and Android apps: CalScan Calorie Counter
+Website: https://calscanai.app · iPhone and Android apps: CalScan Calorie Counter
 
 ## Layout
 

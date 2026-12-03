@@ -44,11 +44,11 @@ install_proxy_conf() {
   if is_cpanel; then install_apache_conf; else install_nginx_conf; fi
 }
 
-# cPanel: add our proxy rules as a userdata include for the calscan.app vhost.
+# cPanel: add our proxy rules as a userdata include for the calscanai.app vhost.
 # Nothing is written into httpd.conf directly, and a failed config test rolls back,
 # so the other sites on this server keep running whatever happens here.
 install_apache_conf() {
-  local domain=calscan.app owner changed=0
+  local domain=calscanai.app owner changed=0
   owner="$(/usr/local/cpanel/scripts/whoowns "$domain" 2>/dev/null || true)"
   if [ -z "$owner" ]; then
     echo "Apache: $domain is not on this server yet. Create it in WHM (Create a New Account, domain $domain), then run this again. Other sites untouched."
@@ -102,7 +102,7 @@ install_nginx_conf() {
   $SUDO ln -sf "$dst" /etc/nginx/sites-enabled/calscan
   if $SUDO nginx -t >/dev/null 2>&1; then
     $SUDO systemctl reload nginx
-    echo "nginx: calscan.app enabled"
+    echo "nginx: calscanai.app enabled"
   else
     echo "nginx: new config failed the test, restoring the previous one:"
     $SUDO nginx -t 2>&1 | tail -3

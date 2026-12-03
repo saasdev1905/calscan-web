@@ -31,7 +31,7 @@ export const env = {
   host: process.env.HOST ?? "127.0.0.1",
   dataMode: (process.env.DATA_MODE ?? "live") as "live" | "demo",
   dataDir: process.env.DATA_DIR ?? resolve(process.cwd(), "data"),
-  siteOrigin: process.env.SITE_ORIGIN ?? "https://calscan.app",
+  siteOrigin: process.env.SITE_ORIGIN ?? "https://calscanai.app",
   /** USDA FoodData Central key (free, api.nal.usda.gov). DEMO_KEY works for a few calls an hour. */
   usdaKey: process.env.USDA_API_KEY || "DEMO_KEY",
   /** Spoonacular (optional, recipes layer upgrade) */

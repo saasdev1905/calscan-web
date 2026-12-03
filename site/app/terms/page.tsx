@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd, pageGraph } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Terms of Use", description: "Terms for using calscan.app and the CalScan apps, including Pro subscriptions and credits.", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = { title: "Terms of Use", description: "Terms for using calscanai.app and the CalScan apps, including Pro subscriptions and credits.", alternates: { canonical: "/terms" } };
 
 export default function Terms() {
   return (
@@ -12,7 +12,7 @@ export default function Terms() {
       <div className="prose">
         <h1 style={{ color: "var(--fg)", fontSize: 44, letterSpacing: "-.04em", margin: "18px 0 10px" }}>Terms of Use</h1>
         <p className="meta">Last updated 3 December 2026</p>
-        <p>These terms apply to calscan.app and the CalScan apps for iPhone, iPad and Android. By using them you agree to these terms.</p>
+        <p>These terms apply to calscanai.app and the CalScan apps for iPhone, iPad and Android. By using them you agree to these terms.</p>
         <h2>Information, not advice</h2>
         <p>CalScan shows nutrition data from public sources, estimates computed from that data and AI-generated estimates from photos. None of it is medical, dietary or health advice and nothing on the service diagnoses or treats any condition. Values are typical figures and can differ from the item you eat. Consult a qualified professional before changing your diet, especially if you are pregnant, under 18, have a medical condition or a history of disordered eating.</p>
         <h2>Pro subscriptions</h2>

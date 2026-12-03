@@ -3,7 +3,7 @@
  * other source itself; it only reads the CalScan API, exactly like the apps do.
  */
 export const INTERNAL_API = process.env.INTERNAL_API ?? "http://127.0.0.1:8788";
-export const SITE_URL = process.env.SITE_URL ?? "https://calscan.app";
+export const SITE_URL = process.env.SITE_URL ?? "https://calscanai.app";
 export const APP_STORE_URL = "https://apps.apple.com/app/calscan-calorie-counter/id6798120841";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.calscanai.app";
 

@@ -12,7 +12,7 @@ export default function Privacy() {
       <div className="prose">
         <h1 style={{ color: "var(--fg)", fontSize: 44, letterSpacing: "-.04em", margin: "18px 0 10px" }}>Privacy Policy</h1>
         <p className="meta">Last updated 3 December 2026</p>
-        <p>CalScan (&quot;we&quot;) runs the website calscan.app and the CalScan apps for iPhone, iPad and Android. This policy explains what we collect, why, and how to delete it.</p>
+        <p>CalScan (&quot;we&quot;) runs the website calscanai.app and the CalScan apps for iPhone, iPad and Android. This policy explains what we collect, why, and how to delete it.</p>
         <h2>Reading the site</h2>
         <p>You can read every page without an account. Our servers and Cloudflare keep standard access logs (IP address, user agent, page) for security, deleted within 30 days. Search terms typed into the site are counted in aggregate to rank popular foods; they are not linked to you.</p>
         <h2>Browser diary and calculators</h2>

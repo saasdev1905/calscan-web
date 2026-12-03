@@ -64,10 +64,10 @@ pm2 save
 pm2 startup systemd -u "$(whoami)" --hp "$HOME" >/dev/null 2>&1 || true
 
 if is_cpanel; then
-  say "Apache (cPanel): only calscan.app is changed"
+  say "Apache (cPanel): only calscanai.app is changed"
   install_apache_conf || true
 else
-  say "nginx (only calscan.app is added)"
+  say "nginx (only calscanai.app is added)"
   mkdir -p /etc/ssl/calscan /etc/nginx/snippets
   if [ ! -s /etc/nginx/snippets/cloudflare-ips.conf ]; then
     { for ip in $(curl -fsSL https://www.cloudflare.com/ips-v4) $(curl -fsSL https://www.cloudflare.com/ips-v6); do echo "set_real_ip_from $ip;"; done; } > /etc/nginx/snippets/cloudflare-ips.conf

@@ -29,7 +29,7 @@ async function request<T>(url: string, init: Init, read: (r: Response) => Promis
   const attempt = async (): Promise<{ status: number; value?: T }> => {
     const signal = AbortSignal.timeout(init.timeoutMs ?? 12_000); // covers the body read too
     try {
-      const res = await fetch(url, { ...init, signal, headers: { "user-agent": "CalScan/1.0 (+https://calscan.app)", ...(init.headers ?? {}) } });
+      const res = await fetch(url, { ...init, signal, headers: { "user-agent": "CalScan/1.0 (+https://calscanai.app)", ...(init.headers ?? {}) } });
       count(url, res.ok);
       if (!res.ok) { await res.body?.cancel().catch(() => {}); return { status: res.status }; }
       return { status: res.status, value: await read(res) };

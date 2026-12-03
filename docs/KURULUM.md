@@ -12,22 +12,22 @@ Düzen: **Ziyaretçi → Cloudflare → Apache/cPanel (Contabo) → site (3000) 
 
 Tamamlandı: kod `saasdev1905/calscan` (private) reposunda.
 
-## 2. WHM: calscan.app hesabını aç (3 dk)
+## 2. WHM: calscanai.app hesabını aç (3 dk)
 
 Sunucu cPanel (AlmaLinux + Apache) olduğu için CalScan, diğer siteler gibi cPanel'de bir hesap olarak durur.
-nginx **kurulmaz**; Apache, calscan.app isteklerini CalScan'e yönlendirir.
+nginx **kurulmaz**; Apache, calscanai.app isteklerini CalScan'e yönlendirir.
 
 1. WHM → **Account Functions → Create a New Account**
-   - Domain: `calscan.app` · Username: `calscan` · güçlü bir şifre · Package: varsayılan
+   - Domain: `calscanai.app` · Username: `calscan` · güçlü bir şifre · Package: varsayılan
 2. **Create**.
 
 ## 3. SSL: Cloudflare sertifikasını WHM'e kur (5 dk)
 
-1. Cloudflare → **calscan.app → SSL/TLS → Origin Server → Create Certificate**
-   → varsayılanlar (calscan.app ve *.calscan.app, 15 yıl) → **Create**.
+1. Cloudflare → **calscanai.app → SSL/TLS → Origin Server → Create Certificate**
+   → varsayılanlar (calscanai.app ve *.calscanai.app, 15 yıl) → **Create**.
    Ekranda **Origin Certificate** ve **Private Key** çıkar. Sayfayı kapatma; Private Key bir daha gösterilmez.
 2. WHM → **SSL/TLS → Install an SSL Certificate on a Domain**
-   - Domain: `calscan.app`
+   - Domain: `calscanai.app`
    - Certificate kutusuna **Origin Certificate**, Private Key kutusuna **Private Key** metnini yapıştır
    - **Install**.
 3. (Önerilen) WHM → **SSL/TLS → Manage AutoSSL → Manage Users** → `calscan` için **Disable AutoSSL**.
@@ -57,8 +57,8 @@ Betik şunları yapar ve diğer sitelere **dokunmaz**:
 - Node.js 22'yi ayrı bir klasöre (`/opt/calscan-node`) kurar; sistemde Node varsa ona dokunmaz
 - PM2'yi kurar, API'yi (8788) ve siteyi (3000) derleyip başlatır, sunucu yeniden açılınca otomatik kalkmalarını sağlar
 - `server/.env` dosyasını oluşturur, gizli anahtarları rastgele üretir
-- Apache'ye sadece calscan.app için bir cPanel "userdata include" dosyası ekler
-  (`/etc/apache2/conf.d/userdata/.../calscan.app/calscan-proxy.conf`). cPanel güncellemelerinde kaybolmaz.
+- Apache'ye sadece calscanai.app için bir cPanel "userdata include" dosyası ekler
+  (`/etc/apache2/conf.d/userdata/.../calscanai.app/calscan-proxy.conf`). cPanel güncellemelerinde kaybolmaz.
   Apache testi geçmezse dosya geri alınır, diğer siteler etkilenmez.
 
 > 3000 veya 8788 portu başka bir program tarafından kullanılıyorsa betik durur
@@ -79,7 +79,7 @@ elle bir şey değiştirmen gerekmez. Basic plana geçince `COINGECKO_PLAN=pro` 
 curl -s http://127.0.0.1:8788/v1/health | head -c 600
 pm2 status
 ```
-Tarayıcıda https://calscan.app açılmalı.
+Tarayıcıda https://calscanai.app açılmalı.
 
 ## 5. Otomatik güncelleme (1 dk)
 
@@ -93,9 +93,9 @@ Kayıtlar: `tail -f /var/log/calscan-deploy.log`. Derleme başarısız olursa ca
 
 ## 6. Google'a tanıt (5 dk)
 
-1. https://search.google.com/search-console → **Add property** → **Domain** → `calscan.app`
+1. https://search.google.com/search-console → **Add property** → **Domain** → `calscanai.app`
 2. Verdiği TXT kaydını Cloudflare DNS'e ekle (Type `TXT`, Name `@`).
-3. Doğrulandıktan sonra **Sitemaps** → `https://calscan.app/sitemap.xml` gönder.
+3. Doğrulandıktan sonra **Sitemaps** → `https://calscanai.app/sitemap.xml` gönder.
 
 ---
 

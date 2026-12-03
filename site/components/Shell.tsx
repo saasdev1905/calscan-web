@@ -101,7 +101,7 @@ function Sidebar({ foods, sectors, path, onNavigate }: { foods: FoodLite[]; sect
     <nav className="sidenav" aria-label="Site">
       <div className="sgrp">{MAIN.map(item)}</div>
       <div className="sgrp"><h2>Free tools</h2>{TOOLS.map(item)}</div>
-      <div className="sgrp"><h2>Pro <span className="chip pit">PAID</span></h2>{PRO.map(item)}</div>
+      <div className="sgrp"><h2>Premium</h2>{PRO.map(item)}</div>
       {foods.length > 0 && (
         <div className="sgrp"><h2>Most searched</h2>
           {foods.slice(0, 10).map((f) => (

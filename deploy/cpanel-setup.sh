@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # cPanel servers only. Everything from the terminal, no WHM screens needed:
-#   1. creates the cPanel account for calscan.app (skipped if it already exists)
+#   1. creates the cPanel account for calscanai.app (skipped if it already exists)
 #   2. installs the Cloudflare origin certificate (/etc/ssl/calscan/origin.pem + origin.key)
 #   3. runs the normal CalScan setup (Node 22, PM2, build, Apache proxy)
 # Other accounts and sites on the server are not touched.
 set -euo pipefail
 cd "${BLOCKDECK_DIR:-/var/www/calscan}"
-DOMAIN=calscan.app USER_NAME=calscan
+DOMAIN=calscanai.app USER_NAME=calscan
 say() { printf "\n\033[1;33m==> %s\033[0m\n" "$*"; }
 [ -d /usr/local/cpanel ] || { echo "This is not a cPanel server; run deploy/setup-server.sh instead."; exit 1; }
 

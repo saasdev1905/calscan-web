@@ -24,7 +24,7 @@ module.exports = {
       script: "../node_modules/next/dist/bin/next",
       args: "start -p 3000 -H 127.0.0.1",
       interpreter: NODE,
-      env: { NODE_ENV: "production", INTERNAL_API: "http://127.0.0.1:8788", SITE_URL: "https://calscan.app", NEXT_TELEMETRY_DISABLED: "1" },
+      env: { NODE_ENV: "production", INTERNAL_API: "http://127.0.0.1:8788", SITE_URL: "https://calscanai.app", NEXT_TELEMETRY_DISABLED: "1" },
       max_memory_restart: "800M",
       time: true,
     },

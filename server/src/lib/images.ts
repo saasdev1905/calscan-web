@@ -57,7 +57,7 @@ export class ImageStore {
     if (!p) {
       p = (async () => {
         try {
-          const r = await fetch(src, { signal: AbortSignal.timeout(10_000), headers: { "user-agent": "CalScan/1.0 (+https://calscan.app)" } });
+          const r = await fetch(src, { signal: AbortSignal.timeout(10_000), headers: { "user-agent": "CalScan/1.0 (+https://calscanai.app)" } });
           if (!r.ok) return null;
           const buf = Buffer.from(await r.arrayBuffer());
           if (buf.length > 5_000_000) return null;

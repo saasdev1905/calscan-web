@@ -10,7 +10,7 @@ import { qualityScore } from "./usda.js";
  * https://openfoodfacts.github.io/openfoodfacts-server/api/
  */
 const BASE = "https://world.openfoodfacts.org";
-const UA = "CalScan/1.0 (https://calscan.app; hello@calscan.app)";
+const UA = "CalScan/1.0 (https://calscanai.app; hello@calscanai.app)";
 
 const FIELDS = "code,product_name,product_name_en,brands,quantity,serving_size,serving_quantity,nutriments,ingredients_text_en,ingredients_text,nutriscore_grade,nova_group,image_front_url,image_front_small_url,categories_tags,countries_tags,last_modified_t,scans_n,unique_scans_n,completeness";
 

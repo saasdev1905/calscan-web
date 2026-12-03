@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd, pageGraph } from "@/lib/seo";
 
 export const metadata: Metadata = { title: "Contact CalScan", description: "Contact CalScan for support, data corrections, partnerships and press.", alternates: { canonical: "/contact" } };
-const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@calscan.app";
+const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@calscanai.app";
 
 export default function Contact() {
   return (
