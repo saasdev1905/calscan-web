@@ -1,6 +1,6 @@
 {
  "slug": "chipotle",
- "name": "Chipotle Mexican Grill",
+ "name": "Chipotle",
  "country": "US",
  "source": "Chipotle U.S. Nutrition Facts (March 2025)",
  "sourceUrl": "https://www.chipotle.com/nutrition-calculator",
@@ -404,9 +404,9 @@
   },
   {
    "slug": "carnitas-burrito-bowl-white-rice-pinto-beans-corn-salsa-sour-cream",
-   "name": "Carnitas Burrito Bowl (white rice, pinto beans, corn salsa, sour cream)",
+   "name": "Carnitas Burrito Bowl",
    "category": "Popular builds",
-   "serving": "1 bowl (509 g)",
+   "serving": "1 bowl with white rice, pinto beans, corn salsa, sour cream (509 g)",
    "nutrients": {
     "kcal": 740.0,
     "fat": 28.0,
@@ -422,9 +422,9 @@
   },
   {
    "slug": "chicken-burrito-white-rice-black-beans-tomato-salsa-cheese",
-   "name": "Chicken Burrito (white rice, black beans, tomato salsa, cheese)",
+   "name": "Chicken Burrito",
    "category": "Popular builds",
-   "serving": "1 burrito (593 g)",
+   "serving": "1 burrito with white rice, black beans, tomato salsa, cheese (593 g)",
    "nutrients": {
     "kcal": 975.0,
     "fat": 29.5,
@@ -440,9 +440,9 @@
   },
   {
    "slug": "chicken-burrito-bowl-white-rice-black-beans-tomato-salsa-cheese",
-   "name": "Chicken Burrito Bowl (white rice, black beans, tomato salsa, cheese)",
+   "name": "Chicken Burrito Bowl",
    "category": "Popular builds",
-   "serving": "1 bowl (480 g)",
+   "serving": "1 bowl with white rice, black beans, tomato salsa, cheese (480 g)",
    "nutrients": {
     "kcal": 655.0,
     "fat": 20.5,
@@ -458,9 +458,9 @@
   },
   {
    "slug": "chicken-salad-supergreens-black-beans-tomato-salsa-cheese-vinaigrette",
-   "name": "Chicken Salad (supergreens, black beans, tomato salsa, cheese, vinaigrette)",
+   "name": "Chicken Salad",
    "category": "Popular builds",
-   "serving": "1 salad (511 g)",
+   "serving": "1 salad with supergreens, black beans, tomato salsa, cheese, vinaigrette (511 g)",
    "nutrients": {
     "kcal": 680.0,
     "fat": 32.5,
@@ -512,9 +512,9 @@
   },
   {
    "slug": "steak-burrito-white-rice-black-beans-tomato-salsa-cheese",
-   "name": "Steak Burrito (white rice, black beans, tomato salsa, cheese)",
+   "name": "Steak Burrito",
    "category": "Popular builds",
-   "serving": "1 burrito (593 g)",
+   "serving": "1 burrito with white rice, black beans, tomato salsa, cheese (593 g)",
    "nutrients": {
     "kcal": 945.0,
     "fat": 28.5,
@@ -530,9 +530,9 @@
   },
   {
    "slug": "steak-burrito-bowl-white-rice-black-beans-tomato-salsa-cheese",
-   "name": "Steak Burrito Bowl (white rice, black beans, tomato salsa, cheese)",
+   "name": "Steak Burrito Bowl",
    "category": "Popular builds",
-   "serving": "1 bowl (480 g)",
+   "serving": "1 bowl with white rice, black beans, tomato salsa, cheese (480 g)",
    "nutrients": {
     "kcal": 625.0,
     "fat": 19.5,
@@ -548,9 +548,9 @@
   },
   {
    "slug": "veggie-burrito-bowl-fajita-veggies-brown-rice-pinto-beans-tomato-salsa",
-   "name": "Veggie Burrito Bowl (fajita veggies, brown rice, pinto beans, tomato salsa, guacamole)",
+   "name": "Veggie Burrito Bowl",
    "category": "Popular builds",
-   "serving": "1 bowl (509 g)",
+   "serving": "1 bowl with fajita veggies, brown rice, pinto beans, tomato salsa, guacamole (509 g)",
    "nutrients": {
     "kcal": 615.0,
     "fat": 29.5,
