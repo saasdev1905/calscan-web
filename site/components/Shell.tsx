@@ -101,8 +101,8 @@ function Sidebar({ foods, sectors, path, onNavigate }: { foods: FoodLite[]; sect
   return (
     <nav className="sidenav" aria-label="Site">
       <div className="sgrp">{MAIN.map(item)}</div>
-      <div className="sgrp"><h2>Free tools</h2>{TOOLS.map(item)}</div>
       <div className="sgrp"><h2>Premium</h2>{PRO.map(item)}</div>
+      <div className="sgrp"><h2>Free tools</h2>{TOOLS.map(item)}</div>
       {foods.length > 0 && (
         <div className="sgrp"><h2>Most searched</h2>
           {foods.slice(0, 10).map((f) => (
@@ -166,7 +166,7 @@ export function Shell({ foods, sectors, children }: { foods: FoodLite[]; sectors
           <Link className="brand" href="/" aria-label="CalScan home"><Logo /><span>CalScan<span className="cur" /></span></Link>
           <div className="topsearch"><Search compact hotkey placeholder="Search any food, product or recipe" /></div>
           <div className="navcta">
-            <Link className="btn ghost" href="/calculators/calorie-calculator"><Icon n="cal" />Calorie calculator</Link>
+            <Link className="btn pit" href="/pro"><Icon n="lock" />Premium</Link>
             <Link className="btn gold" href="/scan"><Icon n="camera" />Scan a meal</Link>
             <button type="button" className="menuright" aria-label={drawer ? "Close menu" : "Open menu"} aria-controls="sidebar" aria-expanded={drawer} onClick={() => setDrawer(!drawer)}>
               <Burger open={drawer} />

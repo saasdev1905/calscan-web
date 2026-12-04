@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { foodEmoji } from "@/lib/emoji";
 import Link from "next/link";
 import { Search } from "@/components/Search";
-import { AppBand, Faq, FoodRows, ProBand } from "@/components/Blocks";
+import { AppBand, Faq, FoodRows, ProBand, PremiumStrip } from "@/components/Blocks";
 import { getFoods, getRecipes, getSectors, getTrending, soft } from "@/lib/api";
 import { faqNode, JsonLd, pageGraph } from "@/lib/seo";
 
@@ -49,6 +49,7 @@ export default async function Home() {
         </div>
       </div></section>
 
+      <section className="blk gutter" style={{ paddingTop: 0 }}><div className="wrap"><PremiumStrip /></div></section>
       <section className="blk gutter" style={{ paddingTop: 0 }}><div className="wrap">
         <div className="shead"><div><div className="eyebrow">food_groups</div><h2>Browse by food group</h2></div><Link className="meta" href="/sectors">All groups →</Link></div>
         <div className="sectors">{sectors.filter((x) => (x.count ?? 0) > 0).slice(0, 8).map((x) => <Link key={x.id} className="sector" href={`/sectors/${x.id}`}><b>{x.name}</b><p>{x.blurb}</p><small>{x.count ?? 0} foods →</small></Link>)}</div>
@@ -59,7 +60,6 @@ export default async function Home() {
         <div><div className="shead"><div><div className="eyebrow">fewest_calories_per_100g</div><h2>Lowest-calorie foods</h2></div><Link className="meta" href="/calories?goal=low-calorie">See all →</Link></div><FoodRows foods={lowCal} /></div>
       </div></section>
 
-      <section className="blk gutter" style={{ paddingTop: 0 }}><div className="wrap"><ProBand product="scan" /></div></section>
 
       {recipes.length > 0 && (
         <section className="blk gutter" style={{ paddingTop: 0 }}><div className="wrap">

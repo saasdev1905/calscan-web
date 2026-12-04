@@ -81,3 +81,19 @@ export function FoodRows({ foods, showProtein = true }: { foods: FoodLite[]; sho
     </div>
   );
 }
+
+/** Four Premium products as one visual strip: emoji, name, one line, price. Shown high on the home page. */
+export function PremiumStrip() {
+  const P: [string, string, string, string][] = [
+    ["scan", "📸", "Photo Scan", "Take a photo. Get the calories."],
+    ["planner", "🗓️", "Meal Planner", "Your week, planned."],
+    ["coach", "🎯", "Adaptive Coach", "Stop guessing your calories."],
+    ["report", "📈", "Weekly Report", "Your week on one page."],
+  ];
+  return (
+    <div className="pstrip">
+      <div className="pstriphead"><span className="pw2prem">Premium</span><b>Pick one. $5 a week.</b><Link className="meta" href="/pro">All five →</Link></div>
+      <div className="pstripgrid">{P.map(([id, e, n, t]) => <Link key={id} href={`/pro/${id}`} className="pscard"><span className="pse">{e}</span><b>{n}</b><small>{t}</small><em>$5/wk · $15/mo</em></Link>)}</div>
+    </div>
+  );
+}

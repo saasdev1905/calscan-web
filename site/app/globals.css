@@ -721,3 +721,15 @@ body.noscroll{overflow:hidden}
 .pwjourney{padding:0;overflow:hidden;border-radius:26px}.pwjourney img{display:block;width:100%;height:auto;max-height:100%;object-fit:cover}
 
 .pw3pay{width:min(100%,420px);display:grid;gap:12px}.pw3pay .pwjourney{width:100%}.pw3pay .pw3plans{margin:0;width:100%}
+
+/* ---- premium strip ---- */
+.pstrip{border-radius:22px;padding:18px 20px 20px;background:linear-gradient(135deg,rgba(172,81,20,.18),rgba(208,223,67,.08)),var(--panel);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pstriphead{display:flex;align-items:center;gap:12px;margin-bottom:14px}.pstriphead b{font-size:18px;letter-spacing:-.01em}.pstriphead .meta{margin-left:auto}
+.pstripgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pscard{display:grid;gap:4px;padding:16px;border-radius:16px;background:var(--ink);box-shadow:inset 0 0 0 1px var(--line);color:var(--fg);transition:transform .15s,box-shadow .15s}
+.pscard:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--gold-line)}
+.pscard .pse{font-size:28px;line-height:1}.pscard b{font-size:15px;margin-top:4px}.pscard small{color:var(--muted);font-size:12.5px}.pscard em{font:600 11px var(--mono);color:var(--gold);font-style:normal;margin-top:6px}
+@media (max-width:900px){.pstripgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.pstriphead b{font-size:15px}}
+
+.srh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
