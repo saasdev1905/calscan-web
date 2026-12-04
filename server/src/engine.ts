@@ -275,7 +275,7 @@ export class Engine {
     const cfg = this.layers.restaurants;
     const chains = readJson<{ chains: Chain[] }>("chains.json").chains;
     const prev = new Map((this.cache.get<Restaurant[]>("restaurants").data ?? []).map((r) => [r.slug, r]));
-    const fresh = (r?: Restaurant) => r && Date.now() - Date.parse(r.updatedAt) < (cfg.refreshSec ?? 604800) * 1000;
+    const fresh = (r?: Restaurant) => r && Date.now() - Date.parse(r.updatedAt) < (cfg.refreshSec ?? 604800) * 1000 && !r.items.some((i) => /^(item|serving|sandwich|piece|slice)\b/.test(i.serving)); // old label format = rebuild
     const out: Restaurant[] = [];
     for (const c of chains) {
       const old = prev.get(c.slug);
