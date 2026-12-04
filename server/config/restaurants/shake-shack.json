@@ -1,0 +1,911 @@
+{
+ "slug": "shake-shack",
+ "name": "Shake Shack",
+ "country": "US",
+ "source": "Shake Shack Nutrition & Allergen Information (January 2026); item weights are typical estimates",
+ "sourceUrl": "https://shakeshack.com/nutritionandallergeninfo",
+ "updatedAt": "2026-12-04T07:31:46.734214Z",
+ "items": [
+  {
+   "slug": "shroom-burger",
+   "name": "'Shroom Burger",
+   "category": "Burgers",
+   "serving": "1 item (210 g)",
+   "nutrients": {
+    "kcal": 510.0,
+    "fat": 27.0,
+    "satFat": 10.0,
+    "cholesterol": 45.0,
+    "sodium": 670.0,
+    "carbs": 49.0,
+    "fiber": 0.0,
+    "sugar": 7.0,
+    "protein": 18.0
+   }
+  },
+  {
+   "slug": "avocado-bacon-burger-double",
+   "name": "Avocado Bacon Burger, Double",
+   "category": "Burgers",
+   "serving": "1 item (305 g)",
+   "nutrients": {
+    "kcal": 920.0,
+    "fat": 63.0,
+    "satFat": 24.0,
+    "cholesterol": 200.0,
+    "sodium": 2440.0,
+    "carbs": 31.0,
+    "fiber": 5.0,
+    "sugar": 6.0,
+    "protein": 59.0
+   }
+  },
+  {
+   "slug": "avocado-bacon-burger-single",
+   "name": "Avocado Bacon Burger, Single",
+   "category": "Burgers",
+   "serving": "1 item (225 g)",
+   "nutrients": {
+    "kcal": 670.0,
+    "fat": 45.0,
+    "satFat": 16.0,
+    "cholesterol": 120.0,
+    "sodium": 1410.0,
+    "carbs": 30.0,
+    "fiber": 5.0,
+    "sugar": 6.0,
+    "protein": 37.0
+   }
+  },
+  {
+   "slug": "blt",
+   "name": "BLT",
+   "category": "Burgers",
+   "serving": "1 item (170 g)",
+   "nutrients": {
+    "kcal": 500.0,
+    "fat": 34.0,
+    "satFat": 10.0,
+    "cholesterol": 65.0,
+    "sodium": 610.0,
+    "carbs": 28.0,
+    "fiber": 3.0,
+    "sugar": 7.0,
+    "protein": 20.0
+   }
+  },
+  {
+   "slug": "bacon-cheeseburger-double",
+   "name": "Bacon Cheeseburger, Double",
+   "category": "Burgers",
+   "serving": "1 item (265 g)",
+   "nutrients": {
+    "kcal": 790.0,
+    "fat": 50.0,
+    "satFat": 23.0,
+    "cholesterol": 195.0,
+    "sodium": 2380.0,
+    "carbs": 26.0,
+    "fiber": 2.0,
+    "sugar": 6.0,
+    "protein": 58.0
+   }
+  },
+  {
+   "slug": "bacon-cheeseburger-single",
+   "name": "Bacon Cheeseburger, Single",
+   "category": "Burgers",
+   "serving": "1 item (185 g)",
+   "nutrients": {
+    "kcal": 530.0,
+    "fat": 32.0,
+    "satFat": 14.0,
+    "cholesterol": 110.0,
+    "sodium": 1350.0,
+    "carbs": 25.0,
+    "fiber": 2.0,
+    "sugar": 5.0,
+    "protein": 35.0
+   }
+  },
+  {
+   "slug": "big-shack",
+   "name": "Big Shack",
+   "category": "Burgers",
+   "serving": "1 item (330 g)",
+   "nutrients": {
+    "kcal": 900.0,
+    "fat": 56.0,
+    "satFat": 22.0,
+    "cholesterol": 195.0,
+    "sodium": 2860.0,
+    "carbs": 42.0,
+    "fiber": 4.0,
+    "sugar": 9.0,
+    "protein": 56.0
+   }
+  },
+  {
+   "slug": "double-cheeseburger",
+   "name": "Double Cheeseburger",
+   "category": "Burgers",
+   "serving": "1 item (245 g)",
+   "nutrients": {
+    "kcal": 700.0,
+    "fat": 42.0,
+    "satFat": 20.0,
+    "cholesterol": 175.0,
+    "sodium": 2220.0,
+    "carbs": 25.0,
+    "fiber": 0.0,
+    "sugar": 5.0,
+    "protein": 51.0
+   }
+  },
+  {
+   "slug": "double-hamburger",
+   "name": "Double Hamburger",
+   "category": "Burgers",
+   "serving": "1 item (230 g)",
+   "nutrients": {
+    "kcal": 560.0,
+    "fat": 30.0,
+    "satFat": 12.0,
+    "cholesterol": 140.0,
+    "sodium": 1540.0,
+    "carbs": 24.0,
+    "fiber": 0.0,
+    "sugar": 5.0,
+    "protein": 44.0
+   }
+  },
+  {
+   "slug": "double-shackburger",
+   "name": "Double ShackBurger",
+   "category": "Burgers",
+   "serving": "1 item (260 g)",
+   "nutrients": {
+    "kcal": 760.0,
+    "fat": 48.0,
+    "satFat": 20.0,
+    "cholesterol": 185.0,
+    "sodium": 2280.0,
+    "carbs": 27.0,
+    "fiber": 0.0,
+    "sugar": 6.0,
+    "protein": 51.0
+   }
+  },
+  {
+   "slug": "double-smokeshack",
+   "name": "Double SmokeShack",
+   "category": "Burgers",
+   "serving": "1 item (290 g)",
+   "nutrients": {
+    "kcal": 860.0,
+    "fat": 56.0,
+    "satFat": 23.0,
+    "cholesterol": 205.0,
+    "sodium": 2910.0,
+    "carbs": 28.0,
+    "fiber": 2.0,
+    "sugar": 8.0,
+    "protein": 58.0
+   }
+  },
+  {
+   "slug": "grilled-cheese",
+   "name": "Grilled Cheese",
+   "category": "Burgers",
+   "serving": "1 item (110 g)",
+   "nutrients": {
+    "kcal": 320.0,
+    "fat": 18.0,
+    "satFat": 10.0,
+    "cholesterol": 45.0,
+    "sodium": 850.0,
+    "carbs": 25.0,
+    "fiber": 0.0,
+    "sugar": 5.0,
+    "protein": 14.0
+   }
+  },
+  {
+   "slug": "shack-stack",
+   "name": "Shack Stack",
+   "category": "Burgers",
+   "serving": "1 item (300 g)",
+   "nutrients": {
+    "kcal": 770.0,
+    "fat": 45.0,
+    "satFat": 18.0,
+    "cholesterol": 125.0,
+    "sodium": 1700.0,
+    "carbs": 50.0,
+    "fiber": 0.0,
+    "sugar": 7.0,
+    "protein": 40.0
+   }
+  },
+  {
+   "slug": "single-cheeseburger",
+   "name": "Single Cheeseburger",
+   "category": "Burgers",
+   "serving": "1 item (165 g)",
+   "nutrients": {
+    "kcal": 440.0,
+    "fat": 24.0,
+    "satFat": 11.0,
+    "cholesterol": 95.0,
+    "sodium": 1200.0,
+    "carbs": 25.0,
+    "fiber": 0.0,
+    "sugar": 5.0,
+    "protein": 29.0
+   }
+  },
+  {
+   "slug": "single-hamburger",
+   "name": "Single Hamburger",
+   "category": "Burgers",
+   "serving": "1 item (150 g)",
+   "nutrients": {
+    "kcal": 370.0,
+    "fat": 18.0,
+    "satFat": 8.0,
+    "cholesterol": 75.0,
+    "sodium": 850.0,
+    "carbs": 24.0,
+    "fiber": 0.0,
+    "sugar": 5.0,
+    "protein": 25.0
+   }
+  },
+  {
+   "slug": "single-shackburger",
+   "name": "Single ShackBurger",
+   "category": "Burgers",
+   "serving": "1 item (180 g)",
+   "nutrients": {
+    "kcal": 500.0,
+    "fat": 30.0,
+    "satFat": 12.0,
+    "cholesterol": 105.0,
+    "sodium": 1250.0,
+    "carbs": 26.0,
+    "fiber": 0.0,
+    "sugar": 6.0,
+    "protein": 29.0
+   }
+  },
+  {
+   "slug": "single-smokeshack",
+   "name": "Single SmokeShack",
+   "category": "Burgers",
+   "serving": "1 item (210 g)",
+   "nutrients": {
+    "kcal": 600.0,
+    "fat": 38.0,
+    "satFat": 15.0,
+    "cholesterol": 120.0,
+    "sodium": 1880.0,
+    "carbs": 28.0,
+    "fiber": 2.0,
+    "sugar": 7.0,
+    "protein": 36.0
+   }
+  },
+  {
+   "slug": "veggie-shack-single",
+   "name": "Veggie Shack, Single",
+   "category": "Burgers",
+   "serving": "1 item (220 g)",
+   "nutrients": {
+    "kcal": 630.0,
+    "fat": 31.0,
+    "satFat": 16.0,
+    "cholesterol": 40.0,
+    "sodium": 1630.0,
+    "carbs": 53.0,
+    "fiber": 2.0,
+    "sugar": 8.0,
+    "protein": 20.0
+   }
+  },
+  {
+   "slug": "avocado-bacon-chicken",
+   "name": "Avocado Bacon Chicken",
+   "category": "Chicken",
+   "serving": "1 item (270 g)",
+   "nutrients": {
+    "kcal": 670.0,
+    "fat": 41.0,
+    "satFat": 10.0,
+    "cholesterol": 130.0,
+    "sodium": 1350.0,
+    "carbs": 35.0,
+    "fiber": 3.0,
+    "sugar": 6.0,
+    "protein": 40.0
+   }
+  },
+  {
+   "slug": "chicken-bites-10-piece",
+   "name": "Chicken Bites (10 piece)",
+   "category": "Chicken",
+   "serving": "1 item (200 g)",
+   "nutrients": {
+    "kcal": 580.0,
+    "fat": 30.0,
+    "satFat": 6.0,
+    "cholesterol": 75.0,
+    "sodium": 1640.0,
+    "carbs": 47.0,
+    "fiber": 3.0,
+    "sugar": 2.0,
+    "protein": 31.0
+   }
+  },
+  {
+   "slug": "chicken-bites-6-piece",
+   "name": "Chicken Bites (6 piece)",
+   "category": "Chicken",
+   "serving": "1 item (120 g)",
+   "nutrients": {
+    "kcal": 350.0,
+    "fat": 18.0,
+    "satFat": 3.5,
+    "cholesterol": 45.0,
+    "sodium": 980.0,
+    "carbs": 28.0,
+    "fiber": 2.0,
+    "sugar": 1.0,
+    "protein": 18.0
+   }
+  },
+  {
+   "slug": "chicken-shack",
+   "name": "Chicken Shack",
+   "category": "Chicken",
+   "serving": "1 item (230 g)",
+   "nutrients": {
+    "kcal": 550.0,
+    "fat": 31.0,
+    "satFat": 7.0,
+    "cholesterol": 110.0,
+    "sodium": 1170.0,
+    "carbs": 34.0,
+    "fiber": 0.0,
+    "sugar": 6.0,
+    "protein": 33.0
+   }
+  },
+  {
+   "slug": "coke-small",
+   "name": "Coke (small)",
+   "category": "Drinks",
+   "serving": "1 item (470 g)",
+   "nutrients": {
+    "kcal": 140.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 45.0,
+    "carbs": 39.0,
+    "fiber": 0.0,
+    "sugar": 39.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "diet-coke-small",
+   "name": "Diet Coke (small)",
+   "category": "Drinks",
+   "serving": "1 item (470 g)",
+   "nutrients": {
+    "kcal": 0.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 40.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sugar": 0.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "fanta-orange-small",
+   "name": "Fanta Orange (small)",
+   "category": "Drinks",
+   "serving": "1 item (470 g)",
+   "nutrients": {
+    "kcal": 160.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 60.0,
+    "carbs": 45.0,
+    "fiber": 0.0,
+    "sugar": 44.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "fifty-fifty-small",
+   "name": "Fifty-Fifty (small)",
+   "category": "Drinks",
+   "serving": "1 item (470 g)",
+   "nutrients": {
+    "kcal": 80.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 10.0,
+    "carbs": 22.0,
+    "fiber": 0.0,
+    "sugar": 20.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "lemonade-large",
+   "name": "Lemonade (large)",
+   "category": "Drinks",
+   "serving": "1 item (770 g)",
+   "nutrients": {
+    "kcal": 270.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 15.0,
+    "carbs": 70.0,
+    "fiber": 0.0,
+    "sugar": 66.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "lemonade-small",
+   "name": "Lemonade (small)",
+   "category": "Drinks",
+   "serving": "1 item (470 g)",
+   "nutrients": {
+    "kcal": 160.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 10.0,
+    "carbs": 43.0,
+    "fiber": 0.0,
+    "sugar": 40.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "sprite-small",
+   "name": "Sprite (small)",
+   "category": "Drinks",
+   "serving": "1 item (470 g)",
+   "nutrients": {
+    "kcal": 140.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 30.0,
+    "carbs": 36.0,
+    "fiber": 0.0,
+    "sugar": 32.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "strawberry-lemonade-small",
+   "name": "Strawberry Lemonade (small)",
+   "category": "Drinks",
+   "serving": "1 item (470 g)",
+   "nutrients": {
+    "kcal": 140.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 20.0,
+    "carbs": 36.0,
+    "fiber": 0.0,
+    "sugar": 33.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "sweetened-iced-tea-small",
+   "name": "Sweetened Iced Tea (small)",
+   "category": "Drinks",
+   "serving": "1 item (470 g)",
+   "nutrients": {
+    "kcal": 110.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 10.0,
+    "carbs": 28.0,
+    "fiber": 0.0,
+    "sugar": 27.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "unsweetened-iced-tea-small",
+   "name": "Unsweetened Iced Tea (small)",
+   "category": "Drinks",
+   "serving": "1 item (470 g)",
+   "nutrients": {
+    "kcal": 5.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 10.0,
+    "carbs": 1.0,
+    "fiber": 0.0,
+    "sugar": 0.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "bacon-cheese-fries",
+   "name": "Bacon Cheese Fries",
+   "category": "Fries & sides",
+   "serving": "1 item (230 g)",
+   "nutrients": {
+    "kcal": 850.0,
+    "fat": 55.0,
+    "satFat": 23.0,
+    "cholesterol": 125.0,
+    "sodium": 1260.0,
+    "carbs": 65.0,
+    "fiber": 6.0,
+    "sugar": 1.0,
+    "protein": 21.0
+   }
+  },
+  {
+   "slug": "beer-battered-onion-rings",
+   "name": "Beer Battered Onion Rings",
+   "category": "Fries & sides",
+   "serving": "1 item (160 g)",
+   "nutrients": {
+    "kcal": 570.0,
+    "fat": 33.0,
+    "satFat": 6.0,
+    "cholesterol": 0.0,
+    "sodium": 670.0,
+    "carbs": 64.0,
+    "fiber": 4.0,
+    "sugar": 7.0,
+    "protein": 6.0
+   }
+  },
+  {
+   "slug": "cheese-fries",
+   "name": "Cheese Fries",
+   "category": "Fries & sides",
+   "serving": "1 item (210 g)",
+   "nutrients": {
+    "kcal": 710.0,
+    "fat": 44.0,
+    "satFat": 19.0,
+    "cholesterol": 95.0,
+    "sodium": 1020.0,
+    "carbs": 64.0,
+    "fiber": 7.0,
+    "sugar": 1.0,
+    "protein": 12.0
+   }
+  },
+  {
+   "slug": "regular-fries",
+   "name": "Regular Fries",
+   "category": "Fries & sides",
+   "serving": "1 item (150 g)",
+   "nutrients": {
+    "kcal": 470.0,
+    "fat": 22.0,
+    "satFat": 4.5,
+    "cholesterol": 15.0,
+    "sodium": 740.0,
+    "carbs": 63.0,
+    "fiber": 7.0,
+    "sugar": 1.0,
+    "protein": 6.0
+   }
+  },
+  {
+   "slug": "american-cheese",
+   "name": "American Cheese",
+   "category": "Sauces & toppings",
+   "serving": "1 serving (20 g)",
+   "nutrients": {
+    "kcal": 70.0,
+    "fat": 6.0,
+    "satFat": 3.5,
+    "cholesterol": 15.0,
+    "sodium": 340.0,
+    "carbs": 1.0,
+    "fiber": 0.0,
+    "sugar": 0.0,
+    "protein": 4.0
+   }
+  },
+  {
+   "slug": "bbq-sauce",
+   "name": "BBQ Sauce",
+   "category": "Sauces & toppings",
+   "serving": "1 serving (28 g)",
+   "nutrients": {
+    "kcal": 70.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 380.0,
+    "carbs": 16.0,
+    "fiber": 0.0,
+    "sugar": 14.0,
+    "protein": 1.0
+   }
+  },
+  {
+   "slug": "bacon-2-slices",
+   "name": "Bacon (2 Slices)",
+   "category": "Sauces & toppings",
+   "serving": "1 serving (16 g)",
+   "nutrients": {
+    "kcal": 90.0,
+    "fat": 7.0,
+    "satFat": 3.0,
+    "cholesterol": 20.0,
+    "sodium": 160.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sugar": 0.0,
+    "protein": 6.0
+   }
+  },
+  {
+   "slug": "burger-patty",
+   "name": "Burger Patty",
+   "category": "Sauces & toppings",
+   "serving": "1 serving (80 g)",
+   "nutrients": {
+    "kcal": 190.0,
+    "fat": 12.0,
+    "satFat": 4.5,
+    "cholesterol": 65.0,
+    "sodium": 690.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sugar": 0.0,
+    "protein": 19.0
+   }
+  },
+  {
+   "slug": "honey-mustard",
+   "name": "Honey Mustard",
+   "category": "Sauces & toppings",
+   "serving": "1 serving (28 g)",
+   "nutrients": {
+    "kcal": 180.0,
+    "fat": 19.0,
+    "satFat": 2.5,
+    "cholesterol": 15.0,
+    "sodium": 230.0,
+    "carbs": 4.0,
+    "fiber": 0.0,
+    "sugar": 4.0,
+    "protein": 1.0
+   }
+  },
+  {
+   "slug": "potato-roll",
+   "name": "Potato Roll",
+   "category": "Sauces & toppings",
+   "serving": "1 serving (55 g)",
+   "nutrients": {
+    "kcal": 180.0,
+    "fat": 6.0,
+    "satFat": 3.0,
+    "cholesterol": 10.0,
+    "sodium": 170.0,
+    "carbs": 24.0,
+    "fiber": 0.0,
+    "sugar": 5.0,
+    "protein": 7.0
+   }
+  },
+  {
+   "slug": "ranch",
+   "name": "Ranch",
+   "category": "Sauces & toppings",
+   "serving": "1 serving (28 g)",
+   "nutrients": {
+    "kcal": 140.0,
+    "fat": 14.0,
+    "satFat": 1.5,
+    "cholesterol": 5.0,
+    "sodium": 250.0,
+    "carbs": 1.0,
+    "fiber": 0.0,
+    "sugar": 1.0,
+    "protein": 1.0
+   }
+  },
+  {
+   "slug": "secret-sauce",
+   "name": "Secret Sauce",
+   "category": "Sauces & toppings",
+   "serving": "1 serving (28 g)",
+   "nutrients": {
+    "kcal": 120.0,
+    "fat": 12.0,
+    "satFat": 2.0,
+    "cholesterol": 20.0,
+    "sodium": 340.0,
+    "carbs": 2.0,
+    "fiber": 0.0,
+    "sugar": 1.0,
+    "protein": 1.0
+   }
+  },
+  {
+   "slug": "shack-sauce",
+   "name": "Shack Sauce",
+   "category": "Sauces & toppings",
+   "serving": "1 serving (14 g)",
+   "nutrients": {
+    "kcal": 60.0,
+    "fat": 6.0,
+    "satFat": 1.0,
+    "cholesterol": 10.0,
+    "sodium": 60.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sugar": 0.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "black-and-white-shake",
+   "name": "Black & White Shake",
+   "category": "Shakes & custard",
+   "serving": "1 item (420 g)",
+   "nutrients": {
+    "kcal": 770.0,
+    "fat": 42.0,
+    "satFat": 26.0,
+    "cholesterol": 245.0,
+    "sodium": 460.0,
+    "carbs": 80.0,
+    "fiber": 0.0,
+    "sugar": 76.0,
+    "protein": 19.0
+   }
+  },
+  {
+   "slug": "chocolate-shake",
+   "name": "Chocolate Shake",
+   "category": "Shakes & custard",
+   "serving": "1 item (420 g)",
+   "nutrients": {
+    "kcal": 750.0,
+    "fat": 45.0,
+    "satFat": 27.0,
+    "cholesterol": 255.0,
+    "sodium": 310.0,
+    "carbs": 76.0,
+    "fiber": 0.0,
+    "sugar": 69.0,
+    "protein": 16.0
+   }
+  },
+  {
+   "slug": "cookies-and-cream-shake",
+   "name": "Cookies & Cream Shake",
+   "category": "Shakes & custard",
+   "serving": "1 item (430 g)",
+   "nutrients": {
+    "kcal": 850.0,
+    "fat": 44.0,
+    "satFat": 24.0,
+    "cholesterol": 235.0,
+    "sodium": 580.0,
+    "carbs": 98.0,
+    "fiber": 0.0,
+    "sugar": 86.0,
+    "protein": 19.0
+   }
+  },
+  {
+   "slug": "root-beer-float",
+   "name": "Root Beer Float",
+   "category": "Shakes & custard",
+   "serving": "1 item (450 g)",
+   "nutrients": {
+    "kcal": 470.0,
+    "fat": 15.0,
+    "satFat": 9.0,
+    "cholesterol": 105.0,
+    "sodium": 250.0,
+    "carbs": 75.0,
+    "fiber": 0.0,
+    "sugar": 75.0,
+    "protein": 7.0
+   }
+  },
+  {
+   "slug": "single-chocolate-cup",
+   "name": "Single Chocolate Cup",
+   "category": "Shakes & custard",
+   "serving": "1 item (130 g)",
+   "nutrients": {
+    "kcal": 310.0,
+    "fat": 19.0,
+    "satFat": 11.0,
+    "cholesterol": 110.0,
+    "sodium": 120.0,
+    "carbs": 32.0,
+    "fiber": 0.0,
+    "sugar": 29.0,
+    "protein": 6.0
+   }
+  },
+  {
+   "slug": "single-vanilla-cup",
+   "name": "Single Vanilla Cup",
+   "category": "Shakes & custard",
+   "serving": "1 item (130 g)",
+   "nutrients": {
+    "kcal": 280.0,
+    "fat": 15.0,
+    "satFat": 9.0,
+    "cholesterol": 100.0,
+    "sodium": 180.0,
+    "carbs": 30.0,
+    "fiber": 0.0,
+    "sugar": 30.0,
+    "protein": 7.0
+   }
+  },
+  {
+   "slug": "strawberry-shake",
+   "name": "Strawberry Shake",
+   "category": "Shakes & custard",
+   "serving": "1 item (420 g)",
+   "nutrients": {
+    "kcal": 690.0,
+    "fat": 35.0,
+    "satFat": 21.0,
+    "cholesterol": 230.0,
+    "sodium": 430.0,
+    "carbs": 77.0,
+    "fiber": 0.0,
+    "sugar": 75.0,
+    "protein": 17.0
+   }
+  },
+  {
+   "slug": "vanilla-shake",
+   "name": "Vanilla Shake",
+   "category": "Shakes & custard",
+   "serving": "1 item (420 g)",
+   "nutrients": {
+    "kcal": 680.0,
+    "fat": 36.0,
+    "satFat": 22.0,
+    "cholesterol": 235.0,
+    "sodium": 430.0,
+    "carbs": 72.0,
+    "fiber": 0.0,
+    "sugar": 71.0,
+    "protein": 18.0
+   }
+  }
+ ]
+}

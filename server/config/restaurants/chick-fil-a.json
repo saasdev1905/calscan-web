@@ -1,0 +1,1432 @@
+{
+ "slug": "chick-fil-a",
+ "name": "Chick-fil-A",
+ "country": "US",
+ "source": "Chick-fil-A nutrition & allergens (chick-fil-a.com)",
+ "sourceUrl": "https://www.chick-fil-a.com/nutrition-allergens",
+ "updatedAt": "2026-12-04T07:24:15.142679Z",
+ "items": [
+  {
+   "slug": "bacon-egg-and-cheese-biscuit",
+   "name": "Bacon, Egg & Cheese Biscuit",
+   "category": "Breakfast",
+   "serving": "1 serving (145 g)",
+   "nutrients": {
+    "kcal": 420.0,
+    "fat": 23.0,
+    "satFat": 11.0,
+    "transFat": 0.0,
+    "cholesterol": 180.0,
+    "sodium": 1220.0,
+    "carbs": 38.0,
+    "fiber": 2.0,
+    "sugar": 4.0,
+    "protein": 15.0
+   }
+  },
+  {
+   "slug": "bacon-egg-and-cheese-muffin",
+   "name": "Bacon, Egg & Cheese Muffin",
+   "category": "Breakfast",
+   "serving": "1 serving (126 g)",
+   "nutrients": {
+    "kcal": 300.0,
+    "fat": 13.0,
+    "satFat": 6.0,
+    "transFat": 0.0,
+    "cholesterol": 180.0,
+    "sodium": 710.0,
+    "carbs": 28.0,
+    "fiber": 1.0,
+    "sugar": 2.0,
+    "protein": 16.0
+   }
+  },
+  {
+   "slug": "berry-parfait",
+   "name": "Berry Parfait",
+   "category": "Breakfast",
+   "serving": "1 serving (206 g)",
+   "nutrients": {
+    "kcal": 270.0,
+    "fat": 9.0,
+    "satFat": 3.5,
+    "transFat": 0.0,
+    "cholesterol": 20.0,
+    "sodium": 85.0,
+    "carbs": 35.0,
+    "fiber": 1.0,
+    "sugar": 26.0,
+    "protein": 13.0
+   }
+  },
+  {
+   "slug": "buttery-biscuit",
+   "name": "Buttery Biscuit",
+   "category": "Breakfast",
+   "serving": "1 serving (81 g)",
+   "nutrients": {
+    "kcal": 350.0,
+    "fat": 15.0,
+    "satFat": 6.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 760.0,
+    "carbs": 53.0,
+    "fiber": 2.0,
+    "sugar": 16.0,
+    "protein": 4.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-chick-n-minis-4-ct",
+   "name": "Chick-fil-A Chick-n-Minis (4 ct)",
+   "category": "Breakfast",
+   "serving": "1 serving (127 g)",
+   "nutrients": {
+    "kcal": 360.0,
+    "fat": 13.0,
+    "satFat": 4.0,
+    "transFat": 0.0,
+    "cholesterol": 60.0,
+    "sodium": 1060.0,
+    "carbs": 41.0,
+    "fiber": 2.0,
+    "sugar": 8.0,
+    "protein": 20.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-chicken-biscuit",
+   "name": "Chick-fil-A Chicken Biscuit",
+   "category": "Breakfast",
+   "serving": "1 serving (153 g)",
+   "nutrients": {
+    "kcal": 460.0,
+    "fat": 23.0,
+    "satFat": 8.0,
+    "transFat": 0.0,
+    "cholesterol": 45.0,
+    "sodium": 1510.0,
+    "carbs": 45.0,
+    "fiber": 2.0,
+    "sugar": 6.0,
+    "protein": 19.0
+   }
+  },
+  {
+   "slug": "chicken-egg-and-cheese-biscuit",
+   "name": "Chicken, Egg & Cheese Biscuit",
+   "category": "Breakfast",
+   "serving": "1 serving (211 g)",
+   "nutrients": {
+    "kcal": 550.0,
+    "fat": 28.0,
+    "satFat": 12.0,
+    "transFat": 0.0,
+    "cholesterol": 215.0,
+    "sodium": 1870.0,
+    "carbs": 48.0,
+    "fiber": 3.0,
+    "sugar": 7.0,
+    "protein": 27.0
+   }
+  },
+  {
+   "slug": "chicken-egg-and-cheese-muffin",
+   "name": "Chicken, Egg & Cheese Muffin",
+   "category": "Breakfast",
+   "serving": "1 serving (187 g)",
+   "nutrients": {
+    "kcal": 410.0,
+    "fat": 18.0,
+    "satFat": 6.0,
+    "transFat": 0.0,
+    "cholesterol": 215.0,
+    "sodium": 1320.0,
+    "carbs": 36.0,
+    "fiber": 1.0,
+    "sugar": 4.0,
+    "protein": 27.0
+   }
+  },
+  {
+   "slug": "egg-white-grill",
+   "name": "Egg White Grill",
+   "category": "Breakfast",
+   "serving": "1 serving (172 g)",
+   "nutrients": {
+    "kcal": 300.0,
+    "fat": 8.0,
+    "satFat": 4.0,
+    "transFat": 0.0,
+    "cholesterol": 65.0,
+    "sodium": 990.0,
+    "carbs": 29.0,
+    "fiber": 1.0,
+    "sugar": 2.0,
+    "protein": 27.0
+   }
+  },
+  {
+   "slug": "english-muffin",
+   "name": "English Muffin",
+   "category": "Breakfast",
+   "serving": "1 serving (58 g)",
+   "nutrients": {
+    "kcal": 200.0,
+    "fat": 1.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 190.0,
+    "carbs": 43.0,
+    "fiber": 1.0,
+    "sugar": 13.0,
+    "protein": 5.0
+   }
+  },
+  {
+   "slug": "fruit-cup",
+   "name": "Fruit Cup",
+   "category": "Breakfast",
+   "serving": "1 serving (125 g)",
+   "nutrients": {
+    "kcal": 70.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 0.0,
+    "carbs": 16.0,
+    "fiber": 2.0,
+    "sugar": 12.0,
+    "protein": 1.0
+   }
+  },
+  {
+   "slug": "hash-brown-scramble-bowl",
+   "name": "Hash Brown Scramble Bowl",
+   "category": "Breakfast",
+   "serving": "1 serving (233 g)",
+   "nutrients": {
+    "kcal": 470.0,
+    "fat": 30.0,
+    "satFat": 9.0,
+    "transFat": 0.0,
+    "cholesterol": 415.0,
+    "sodium": 1350.0,
+    "carbs": 19.0,
+    "fiber": 2.0,
+    "sugar": 2.0,
+    "protein": 29.0
+   }
+  },
+  {
+   "slug": "hash-brown-scramble-bowl-w-sausage",
+   "name": "Hash Brown Scramble Bowl w/ Sausage",
+   "category": "Breakfast",
+   "serving": "1 serving (212 g)",
+   "nutrients": {
+    "kcal": 480.0,
+    "fat": 37.0,
+    "satFat": 12.0,
+    "transFat": 0.0,
+    "cholesterol": 395.0,
+    "sodium": 1020.0,
+    "carbs": 15.0,
+    "fiber": 2.0,
+    "sugar": 1.0,
+    "protein": 23.0
+   }
+  },
+  {
+   "slug": "hash-brown-scramble-burrito",
+   "name": "Hash Brown Scramble Burrito",
+   "category": "Breakfast",
+   "serving": "1 serving (304 g)",
+   "nutrients": {
+    "kcal": 700.0,
+    "fat": 40.0,
+    "satFat": 12.0,
+    "transFat": 0.5,
+    "cholesterol": 415.0,
+    "sodium": 1770.0,
+    "carbs": 51.0,
+    "fiber": 3.0,
+    "sugar": 2.0,
+    "protein": 34.0
+   }
+  },
+  {
+   "slug": "hash-brown-scramble-burrito-w-grilled-filet",
+   "name": "Hash Brown Scramble Burrito w/ Grilled Filet",
+   "category": "Breakfast",
+   "serving": "1 serving (301 g)",
+   "nutrients": {
+    "kcal": 650.0,
+    "fat": 36.0,
+    "satFat": 12.0,
+    "transFat": 0.5,
+    "cholesterol": 420.0,
+    "sodium": 1630.0,
+    "carbs": 46.0,
+    "fiber": 3.0,
+    "sugar": 2.0,
+    "protein": 35.0
+   }
+  },
+  {
+   "slug": "hash-brown-scramble-burrito-w-sausage",
+   "name": "Hash Brown Scramble Burrito w/ Sausage",
+   "category": "Breakfast",
+   "serving": "1 serving (283 g)",
+   "nutrients": {
+    "kcal": 720.0,
+    "fat": 47.0,
+    "satFat": 16.0,
+    "transFat": 0.5,
+    "cholesterol": 395.0,
+    "sodium": 1450.0,
+    "carbs": 46.0,
+    "fiber": 3.0,
+    "sugar": 1.0,
+    "protein": 28.0
+   }
+  },
+  {
+   "slug": "hash-browns",
+   "name": "Hash Browns",
+   "category": "Breakfast",
+   "serving": "1 serving (77 g)",
+   "nutrients": {
+    "kcal": 270.0,
+    "fat": 18.0,
+    "satFat": 2.5,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 440.0,
+    "carbs": 23.0,
+    "fiber": 3.0,
+    "sugar": 0.0,
+    "protein": 3.0
+   }
+  },
+  {
+   "slug": "sausage-egg-and-cheese-biscuit",
+   "name": "Sausage, Egg & Cheese Biscuit",
+   "category": "Breakfast",
+   "serving": "1 serving (192 g)",
+   "nutrients": {
+    "kcal": 620.0,
+    "fat": 42.0,
+    "satFat": 18.0,
+    "transFat": 0.0,
+    "cholesterol": 205.0,
+    "sodium": 1510.0,
+    "carbs": 38.0,
+    "fiber": 2.0,
+    "sugar": 4.0,
+    "protein": 22.0
+   }
+  },
+  {
+   "slug": "sausage-egg-and-cheese-muffin",
+   "name": "Sausage, Egg & Cheese Muffin",
+   "category": "Breakfast",
+   "serving": "1 serving (173 g)",
+   "nutrients": {
+    "kcal": 490.0,
+    "fat": 32.0,
+    "satFat": 13.0,
+    "transFat": 0.0,
+    "cholesterol": 205.0,
+    "sodium": 1000.0,
+    "carbs": 29.0,
+    "fiber": 1.0,
+    "sugar": 1.0,
+    "protein": 23.0
+   }
+  },
+  {
+   "slug": "spicy-chicken-biscuit",
+   "name": "Spicy Chicken Biscuit",
+   "category": "Breakfast",
+   "serving": "1 serving (153 g)",
+   "nutrients": {
+    "kcal": 450.0,
+    "fat": 22.0,
+    "satFat": 8.0,
+    "transFat": 0.0,
+    "cholesterol": 40.0,
+    "sodium": 1570.0,
+    "carbs": 44.0,
+    "fiber": 3.0,
+    "sugar": 5.0,
+    "protein": 19.0
+   }
+  },
+  {
+   "slug": "caramel-cream-cold-brew",
+   "name": "Caramel Cream Cold Brew",
+   "category": "Coffee",
+   "serving": "1 serving (700 g)",
+   "nutrients": {
+    "kcal": 520.0,
+    "fat": 22.0,
+    "satFat": 14.0,
+    "transFat": 1.0,
+    "cholesterol": 80.0,
+    "sodium": 440.0,
+    "carbs": 75.0,
+    "fiber": 0.0,
+    "sugar": 71.0,
+    "protein": 9.0
+   }
+  },
+  {
+   "slug": "cream-cold-brew",
+   "name": "Cream Cold Brew",
+   "category": "Coffee",
+   "serving": "1 serving (652 g)",
+   "nutrients": {
+    "kcal": 370.0,
+    "fat": 17.0,
+    "satFat": 10.0,
+    "transFat": 0.5,
+    "cholesterol": 65.0,
+    "sodium": 360.0,
+    "carbs": 48.0,
+    "fiber": 0.0,
+    "sugar": 47.0,
+    "protein": 8.0
+   }
+  },
+  {
+   "slug": "iced-coffee",
+   "name": "Iced Coffee",
+   "category": "Coffee",
+   "serving": "1 serving (661 g)",
+   "nutrients": {
+    "kcal": 200.0,
+    "fat": 4.0,
+    "satFat": 3.0,
+    "transFat": 0.0,
+    "cholesterol": 15.0,
+    "sodium": 115.0,
+    "carbs": 34.0,
+    "fiber": 0.0,
+    "sugar": 34.0,
+    "protein": 7.0
+   }
+  },
+  {
+   "slug": "mocha-cream-cold-brew",
+   "name": "Mocha Cream Cold Brew",
+   "category": "Coffee",
+   "serving": "1 serving (689 g)",
+   "nutrients": {
+    "kcal": 460.0,
+    "fat": 17.0,
+    "satFat": 11.0,
+    "transFat": 0.5,
+    "cholesterol": 65.0,
+    "sodium": 370.0,
+    "carbs": 71.0,
+    "fiber": 1.0,
+    "sugar": 68.0,
+    "protein": 9.0
+   }
+  },
+  {
+   "slug": "vanilla-cream-cold-brew",
+   "name": "Vanilla Cream Cold Brew",
+   "category": "Coffee",
+   "serving": "1 serving (689 g)",
+   "nutrients": {
+    "kcal": 470.0,
+    "fat": 17.0,
+    "satFat": 10.0,
+    "transFat": 0.5,
+    "cholesterol": 65.0,
+    "sodium": 360.0,
+    "carbs": 72.0,
+    "fiber": 0.0,
+    "sugar": 69.0,
+    "protein": 8.0
+   }
+  },
+  {
+   "slug": "1-milk",
+   "name": "1% Milk",
+   "category": "Drinks",
+   "serving": "1 serving (213 g)",
+   "nutrients": {
+    "kcal": 90.0,
+    "fat": 2.0,
+    "satFat": 1.5,
+    "transFat": 0.0,
+    "cholesterol": 10.0,
+    "sodium": 105.0,
+    "carbs": 10.0,
+    "fiber": 0.0,
+    "sugar": 10.0,
+    "protein": 7.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-diet-lemonade",
+   "name": "Chick-fil-A Diet Lemonade",
+   "category": "Drinks",
+   "serving": "1 serving (612 g)",
+   "nutrients": {
+    "kcal": 60.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 10.0,
+    "carbs": 15.0,
+    "fiber": 0.0,
+    "sugar": 11.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-lemonade",
+   "name": "Chick-fil-A Lemonade",
+   "category": "Drinks",
+   "serving": "1 serving (612 g)",
+   "nutrients": {
+    "kcal": 260.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 0.0,
+    "carbs": 66.0,
+    "fiber": 0.0,
+    "sugar": 60.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "coca-cola",
+   "name": "Coca-Cola",
+   "category": "Drinks",
+   "serving": "1 serving (584 g)",
+   "nutrients": {
+    "kcal": 170.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 45.0,
+    "carbs": 46.0,
+    "fiber": 0.0,
+    "sugar": 46.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "dr-pepper",
+   "name": "Dr Pepper",
+   "category": "Drinks",
+   "serving": "1 serving (584 g)",
+   "nutrients": {
+    "kcal": 170.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 50.0,
+    "carbs": 44.0,
+    "fiber": 0.0,
+    "sugar": 44.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "freshly-brewed-sweetened-iced-tea",
+   "name": "Freshly-Brewed Sweetened Iced Tea",
+   "category": "Drinks",
+   "serving": "1 serving (604 g)",
+   "nutrients": {
+    "kcal": 120.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 0.0,
+    "carbs": 31.0,
+    "fiber": 0.0,
+    "sugar": 30.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "freshly-brewed-unsweetened-iced-tea",
+   "name": "Freshly-Brewed Unsweetened Iced Tea",
+   "category": "Drinks",
+   "serving": "1 serving (604 g)",
+   "nutrients": {
+    "kcal": 0.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 0.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sugar": 0.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "simply-orange",
+   "name": "Simply Orange",
+   "category": "Drinks",
+   "serving": "1 serving (326 g)",
+   "nutrients": {
+    "kcal": 160.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 10.0,
+    "carbs": 34.0,
+    "fiber": 0.0,
+    "sugar": 30.0,
+    "protein": 2.0
+   }
+  },
+  {
+   "slug": "sunjoy-1-2-sweet-tea-1-2-lemonade",
+   "name": "Sunjoy (1/2 Sweet Tea, 1/2 Lemonade)",
+   "category": "Drinks",
+   "serving": "1 serving (641 g)",
+   "nutrients": {
+    "kcal": 240.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 0.0,
+    "carbs": 60.0,
+    "fiber": 0.0,
+    "sugar": 57.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-chick-n-strips-3-ct",
+   "name": "Chick-fil-A Chick-n-Strips (3 ct)",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (136 g)",
+   "nutrients": {
+    "kcal": 310.0,
+    "fat": 14.0,
+    "satFat": 2.5,
+    "transFat": 0.0,
+    "cholesterol": 75.0,
+    "sodium": 870.0,
+    "carbs": 16.0,
+    "fiber": 0.0,
+    "sugar": 2.0,
+    "protein": 29.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-chick-n-strips-4-ct",
+   "name": "Chick-fil-A Chick-n-Strips (4 ct)",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (181 g)",
+   "nutrients": {
+    "kcal": 410.0,
+    "fat": 19.0,
+    "satFat": 3.5,
+    "transFat": 0.0,
+    "cholesterol": 100.0,
+    "sodium": 1150.0,
+    "carbs": 22.0,
+    "fiber": 0.0,
+    "sugar": 2.0,
+    "protein": 39.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-chicken-sandwich",
+   "name": "Chick-fil-A Chicken Sandwich",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (183 g)",
+   "nutrients": {
+    "kcal": 420.0,
+    "fat": 16.0,
+    "satFat": 3.5,
+    "transFat": 0.0,
+    "cholesterol": 70.0,
+    "sodium": 1470.0,
+    "carbs": 41.0,
+    "fiber": 1.0,
+    "sugar": 6.0,
+    "protein": 29.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-cool-wrap",
+   "name": "Chick-fil-A Cool Wrap",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (231 g)",
+   "nutrients": {
+    "kcal": 660.0,
+    "fat": 45.0,
+    "satFat": 9.0,
+    "transFat": 0.0,
+    "cholesterol": 110.0,
+    "sodium": 1420.0,
+    "carbs": 32.0,
+    "fiber": 14.0,
+    "sugar": 5.0,
+    "protein": 43.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-deluxe-sandwich",
+   "name": "Chick-fil-A Deluxe Sandwich",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (247 g)",
+   "nutrients": {
+    "kcal": 490.0,
+    "fat": 21.0,
+    "satFat": 6.0,
+    "transFat": 0.0,
+    "cholesterol": 85.0,
+    "sodium": 1710.0,
+    "carbs": 43.0,
+    "fiber": 1.0,
+    "sugar": 7.0,
+    "protein": 32.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-grilled-chicken-club-sandwich",
+   "name": "Chick-fil-A Grilled Chicken Club Sandwich",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (237 g)",
+   "nutrients": {
+    "kcal": 520.0,
+    "fat": 22.0,
+    "satFat": 8.0,
+    "transFat": 0.0,
+    "cholesterol": 105.0,
+    "sodium": 1055.0,
+    "carbs": 45.0,
+    "fiber": 3.0,
+    "sugar": 12.0,
+    "protein": 37.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-nuggets-12-ct",
+   "name": "Chick-fil-A Nuggets (12 ct)",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (170 g)",
+   "nutrients": {
+    "kcal": 380.0,
+    "fat": 17.0,
+    "satFat": 3.5,
+    "transFat": 0.0,
+    "cholesterol": 125.0,
+    "sodium": 1820.0,
+    "carbs": 16.0,
+    "fiber": 0.0,
+    "sugar": 1.0,
+    "protein": 40.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-nuggets-8-ct",
+   "name": "Chick-fil-A Nuggets (8 ct)",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (113 g)",
+   "nutrients": {
+    "kcal": 250.0,
+    "fat": 11.0,
+    "satFat": 2.5,
+    "transFat": 0.0,
+    "cholesterol": 85.0,
+    "sodium": 1210.0,
+    "carbs": 11.0,
+    "fiber": 0.0,
+    "sugar": 1.0,
+    "protein": 27.0
+   }
+  },
+  {
+   "slug": "grilled-chicken-sandwich",
+   "name": "Grilled Chicken Sandwich",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (206 g)",
+   "nutrients": {
+    "kcal": 390.0,
+    "fat": 11.0,
+    "satFat": 2.5,
+    "transFat": 0.0,
+    "cholesterol": 75.0,
+    "sodium": 765.0,
+    "carbs": 45.0,
+    "fiber": 3.0,
+    "sugar": 11.0,
+    "protein": 28.0
+   }
+  },
+  {
+   "slug": "grilled-nuggets-12-ct",
+   "name": "Grilled Nuggets (12 ct)",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (142 g)",
+   "nutrients": {
+    "kcal": 200.0,
+    "fat": 4.5,
+    "satFat": 1.0,
+    "transFat": 0.0,
+    "cholesterol": 130.0,
+    "sodium": 660.0,
+    "carbs": 2.0,
+    "fiber": 0.0,
+    "sugar": 1.0,
+    "protein": 38.0
+   }
+  },
+  {
+   "slug": "grilled-nuggets-8-ct",
+   "name": "Grilled Nuggets (8 ct)",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (95 g)",
+   "nutrients": {
+    "kcal": 130.0,
+    "fat": 3.0,
+    "satFat": 0.5,
+    "transFat": 0.0,
+    "cholesterol": 85.0,
+    "sodium": 440.0,
+    "carbs": 1.0,
+    "fiber": 0.0,
+    "sugar": 1.0,
+    "protein": 25.0
+   }
+  },
+  {
+   "slug": "spicy-chicken-sandwich",
+   "name": "Spicy Chicken Sandwich",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (188 g)",
+   "nutrients": {
+    "kcal": 450.0,
+    "fat": 18.0,
+    "satFat": 4.0,
+    "transFat": 0.0,
+    "cholesterol": 65.0,
+    "sodium": 1740.0,
+    "carbs": 44.0,
+    "fiber": 1.0,
+    "sugar": 6.0,
+    "protein": 28.0
+   }
+  },
+  {
+   "slug": "spicy-deluxe-sandwich",
+   "name": "Spicy Deluxe Sandwich",
+   "category": "Entr\u00e9es",
+   "serving": "1 serving (259 g)",
+   "nutrients": {
+    "kcal": 540.0,
+    "fat": 24.0,
+    "satFat": 8.0,
+    "transFat": 0.0,
+    "cholesterol": 85.0,
+    "sodium": 1890.0,
+    "carbs": 46.0,
+    "fiber": 2.0,
+    "sugar": 7.0,
+    "protein": 34.0
+   }
+  },
+  {
+   "slug": "cobb-salad",
+   "name": "Cobb Salad",
+   "category": "Salads",
+   "serving": "1 serving (411 g)",
+   "nutrients": {
+    "kcal": 830.0,
+    "fat": 60.0,
+    "satFat": 13.0,
+    "transFat": 0.0,
+    "cholesterol": 225.0,
+    "sodium": 2180.0,
+    "carbs": 31.0,
+    "fiber": 5.0,
+    "sugar": 8.0,
+    "protein": 41.0
+   }
+  },
+  {
+   "slug": "cobb-salad-w-grilled-nuggets",
+   "name": "Cobb Salad w/ Grilled Nuggets",
+   "category": "Salads",
+   "serving": "1 serving (378 g)",
+   "nutrients": {
+    "kcal": 630.0,
+    "fat": 45.0,
+    "satFat": 10.0,
+    "transFat": 0.0,
+    "cholesterol": 225.0,
+    "sodium": 1330.0,
+    "carbs": 16.0,
+    "fiber": 5.0,
+    "sugar": 8.0,
+    "protein": 39.0
+   }
+  },
+  {
+   "slug": "market-salad",
+   "name": "Market Salad",
+   "category": "Salads",
+   "serving": "1 serving (326 g)",
+   "nutrients": {
+    "kcal": 550.0,
+    "fat": 31.0,
+    "satFat": 6.0,
+    "transFat": 0.0,
+    "cholesterol": 80.0,
+    "sodium": 1010.0,
+    "carbs": 42.0,
+    "fiber": 5.0,
+    "sugar": 26.0,
+    "protein": 28.0
+   }
+  },
+  {
+   "slug": "spicy-southwest-salad",
+   "name": "Spicy Southwest Salad",
+   "category": "Salads",
+   "serving": "1 serving (424 g)",
+   "nutrients": {
+    "kcal": 680.0,
+    "fat": 49.0,
+    "satFat": 10.0,
+    "transFat": 0.0,
+    "cholesterol": 100.0,
+    "sodium": 1570.0,
+    "carbs": 27.0,
+    "fiber": 7.0,
+    "sugar": 7.0,
+    "protein": 33.0
+   }
+  },
+  {
+   "slug": "barbeque-sauce",
+   "name": "Barbeque Sauce",
+   "category": "Sauces",
+   "serving": "1 serving (28 g)",
+   "nutrients": {
+    "kcal": 45.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 200.0,
+    "carbs": 11.0,
+    "fiber": 0.0,
+    "sugar": 9.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-sauce",
+   "name": "Chick-fil-A Sauce",
+   "category": "Sauces",
+   "serving": "1 serving (28 g)",
+   "nutrients": {
+    "kcal": 140.0,
+    "fat": 13.0,
+    "satFat": 2.0,
+    "transFat": 0.0,
+    "cholesterol": 10.0,
+    "sodium": 170.0,
+    "carbs": 6.0,
+    "fiber": 0.0,
+    "sugar": 6.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "garden-herb-ranch-sauce",
+   "name": "Garden Herb Ranch Sauce",
+   "category": "Sauces",
+   "serving": "1 serving (21 g)",
+   "nutrients": {
+    "kcal": 100.0,
+    "fat": 11.0,
+    "satFat": 2.0,
+    "transFat": 0.0,
+    "cholesterol": 10.0,
+    "sodium": 170.0,
+    "carbs": 1.0,
+    "fiber": 0.0,
+    "sugar": 0.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "honey-mustard-sauce",
+   "name": "Honey Mustard Sauce",
+   "category": "Sauces",
+   "serving": "1 serving (28 g)",
+   "nutrients": {
+    "kcal": 50.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 160.0,
+    "carbs": 11.0,
+    "fiber": 0.0,
+    "sugar": 10.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "polynesian-sauce",
+   "name": "Polynesian Sauce",
+   "category": "Sauces",
+   "serving": "1 serving (28 g)",
+   "nutrients": {
+    "kcal": 110.0,
+    "fat": 6.0,
+    "satFat": 1.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 210.0,
+    "carbs": 14.0,
+    "fiber": 0.0,
+    "sugar": 13.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "spicy-chick-fil-a-sauce",
+   "name": "Spicy Chick-fil-A Sauce",
+   "category": "Sauces",
+   "serving": "1 serving (28 g)",
+   "nutrients": {
+    "kcal": 130.0,
+    "fat": 12.0,
+    "satFat": 2.0,
+    "transFat": 0.0,
+    "cholesterol": 10.0,
+    "sodium": 210.0,
+    "carbs": 6.0,
+    "fiber": 0.0,
+    "sugar": 6.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "sweet-and-spicy-sriracha-sauce",
+   "name": "Sweet & Spicy Sriracha Sauce",
+   "category": "Sauces",
+   "serving": "1 serving (28 g)",
+   "nutrients": {
+    "kcal": 45.0,
+    "fat": 0.0,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 380.0,
+    "carbs": 11.0,
+    "fiber": 0.0,
+    "sugar": 10.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "zesty-buffalo-sauce",
+   "name": "Zesty Buffalo Sauce",
+   "category": "Sauces",
+   "serving": "1 serving (21 g)",
+   "nutrients": {
+    "kcal": 25.0,
+    "fat": 2.5,
+    "satFat": 0.0,
+    "transFat": 0.0,
+    "cholesterol": 5.0,
+    "sodium": 570.0,
+    "carbs": 1.0,
+    "fiber": 0.0,
+    "sugar": 0.0,
+    "protein": 0.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-waffle-potato-fries",
+   "name": "Chick-fil-A Waffle Potato Fries",
+   "category": "Sides",
+   "serving": "1 serving (125 g)",
+   "nutrients": {
+    "kcal": 420.0,
+    "fat": 24.0,
+    "satFat": 4.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 240.0,
+    "carbs": 45.0,
+    "fiber": 5.0,
+    "sugar": 1.0,
+    "protein": 5.0
+   }
+  },
+  {
+   "slug": "chicken-noodle-soup",
+   "name": "Chicken Noodle Soup",
+   "category": "Sides",
+   "serving": "1 serving (252 g)",
+   "nutrients": {
+    "kcal": 190.0,
+    "fat": 4.5,
+    "satFat": 1.0,
+    "transFat": 0.0,
+    "cholesterol": 30.0,
+    "sodium": 1290.0,
+    "carbs": 27.0,
+    "fiber": 2.0,
+    "sugar": 2.0,
+    "protein": 11.0
+   }
+  },
+  {
+   "slug": "chicken-tortilla-soup",
+   "name": "Chicken Tortilla Soup",
+   "category": "Sides",
+   "serving": "1 serving (265 g)",
+   "nutrients": {
+    "kcal": 350.0,
+    "fat": 11.0,
+    "satFat": 2.5,
+    "transFat": 0.0,
+    "cholesterol": 50.0,
+    "sodium": 1115.0,
+    "carbs": 39.0,
+    "fiber": 18.0,
+    "sugar": 4.0,
+    "protein": 25.0
+   }
+  },
+  {
+   "slug": "kale-crunch-side",
+   "name": "Kale Crunch Side",
+   "category": "Sides",
+   "serving": "1 serving (112 g)",
+   "nutrients": {
+    "kcal": 170.0,
+    "fat": 12.0,
+    "satFat": 1.5,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 250.0,
+    "carbs": 13.0,
+    "fiber": 4.0,
+    "sugar": 8.0,
+    "protein": 4.0
+   }
+  },
+  {
+   "slug": "large-waffle-potato-fries",
+   "name": "Large Waffle Potato Fries",
+   "category": "Sides",
+   "serving": "1 serving (179 g)",
+   "nutrients": {
+    "kcal": 600.0,
+    "fat": 35.0,
+    "satFat": 5.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 340.0,
+    "carbs": 65.0,
+    "fiber": 7.0,
+    "sugar": 1.0,
+    "protein": 7.0
+   }
+  },
+  {
+   "slug": "mac-and-cheese",
+   "name": "Mac & Cheese",
+   "category": "Sides",
+   "serving": "1 serving (227 g)",
+   "nutrients": {
+    "kcal": 450.0,
+    "fat": 29.0,
+    "satFat": 16.0,
+    "transFat": 0.0,
+    "cholesterol": 70.0,
+    "sodium": 1190.0,
+    "carbs": 28.0,
+    "fiber": 3.0,
+    "sugar": 3.0,
+    "protein": 20.0
+   }
+  },
+  {
+   "slug": "original-flavor-waffle-potato-chips",
+   "name": "Original Flavor Waffle Potato Chips",
+   "category": "Sides",
+   "serving": "1 serving (43 g)",
+   "nutrients": {
+    "kcal": 220.0,
+    "fat": 13.0,
+    "satFat": 3.5,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 250.0,
+    "carbs": 25.0,
+    "fiber": 2.0,
+    "sugar": 0.0,
+    "protein": 3.0
+   }
+  },
+  {
+   "slug": "side-salad",
+   "name": "Side Salad",
+   "category": "Sides",
+   "serving": "1 serving (166 g)",
+   "nutrients": {
+    "kcal": 470.0,
+    "fat": 42.0,
+    "satFat": 8.0,
+    "transFat": 0.0,
+    "cholesterol": 35.0,
+    "sodium": 700.0,
+    "carbs": 14.0,
+    "fiber": 4.0,
+    "sugar": 5.0,
+    "protein": 6.0
+   }
+  },
+  {
+   "slug": "small-mac-and-cheese",
+   "name": "Small Mac & Cheese",
+   "category": "Sides",
+   "serving": "1 serving (136 g)",
+   "nutrients": {
+    "kcal": 270.0,
+    "fat": 17.0,
+    "satFat": 10.0,
+    "transFat": 0.0,
+    "cholesterol": 40.0,
+    "sodium": 710.0,
+    "carbs": 17.0,
+    "fiber": 2.0,
+    "sugar": 2.0,
+    "protein": 12.0
+   }
+  },
+  {
+   "slug": "small-waffle-potato-fries",
+   "name": "Small Waffle Potato Fries",
+   "category": "Sides",
+   "serving": "1 serving (96 g)",
+   "nutrients": {
+    "kcal": 320.0,
+    "fat": 19.0,
+    "satFat": 3.0,
+    "transFat": 0.0,
+    "cholesterol": 0.0,
+    "sodium": 190.0,
+    "carbs": 35.0,
+    "fiber": 4.0,
+    "sugar": 1.0,
+    "protein": 4.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-icedream-cone",
+   "name": "Chick-fil-A Icedream Cone",
+   "category": "Treats",
+   "serving": "1 serving (135 g)",
+   "nutrients": {
+    "kcal": 180.0,
+    "fat": 4.0,
+    "satFat": 2.5,
+    "transFat": 0.0,
+    "cholesterol": 15.0,
+    "sodium": 90.0,
+    "carbs": 32.0,
+    "fiber": 0.0,
+    "sugar": 25.0,
+    "protein": 4.0
+   }
+  },
+  {
+   "slug": "chick-fil-a-icedream-cup",
+   "name": "Chick-fil-A Icedream Cup",
+   "category": "Treats",
+   "serving": "1 serving (122 g)",
+   "nutrients": {
+    "kcal": 140.0,
+    "fat": 3.5,
+    "satFat": 2.5,
+    "transFat": 0.0,
+    "cholesterol": 15.0,
+    "sodium": 75.0,
+    "carbs": 24.0,
+    "fiber": 0.0,
+    "sugar": 24.0,
+    "protein": 4.0
+   }
+  },
+  {
+   "slug": "chocolate-chunk-cookie",
+   "name": "Chocolate Chunk Cookie",
+   "category": "Treats",
+   "serving": "1 serving (78 g)",
+   "nutrients": {
+    "kcal": 370.0,
+    "fat": 17.0,
+    "satFat": 9.0,
+    "transFat": 0.0,
+    "cholesterol": 15.0,
+    "sodium": 230.0,
+    "carbs": 49.0,
+    "fiber": 3.0,
+    "sugar": 26.0,
+    "protein": 5.0
+   }
+  },
+  {
+   "slug": "chocolate-fudge-brownie",
+   "name": "Chocolate Fudge Brownie",
+   "category": "Treats",
+   "serving": "1 serving (85 g)",
+   "nutrients": {
+    "kcal": 370.0,
+    "fat": 21.0,
+    "satFat": 8.0,
+    "transFat": 0.0,
+    "cholesterol": 65.0,
+    "sodium": 140.0,
+    "carbs": 47.0,
+    "fiber": 2.0,
+    "sugar": 35.0,
+    "protein": 4.0
+   }
+  },
+  {
+   "slug": "chocolate-milkshake",
+   "name": "Chocolate Milkshake",
+   "category": "Treats",
+   "serving": "1 serving (409 g)",
+   "nutrients": {
+    "kcal": 600.0,
+    "fat": 22.0,
+    "satFat": 14.0,
+    "transFat": 1.0,
+    "cholesterol": 85.0,
+    "sodium": 350.0,
+    "carbs": 93.0,
+    "fiber": 1.0,
+    "sugar": 90.0,
+    "protein": 12.0
+   }
+  },
+  {
+   "slug": "cookies-and-cream-milkshake",
+   "name": "Cookies & Cream Milkshake",
+   "category": "Treats",
+   "serving": "1 serving (409 g)",
+   "nutrients": {
+    "kcal": 630.0,
+    "fat": 25.0,
+    "satFat": 15.0,
+    "transFat": 1.0,
+    "cholesterol": 85.0,
+    "sodium": 430.0,
+    "carbs": 91.0,
+    "fiber": 1.0,
+    "sugar": 84.0,
+    "protein": 13.0
+   }
+  },
+  {
+   "slug": "frosted-coffee",
+   "name": "Frosted Coffee",
+   "category": "Treats",
+   "serving": "1 serving (374 g)",
+   "nutrients": {
+    "kcal": 260.0,
+    "fat": 7.0,
+    "satFat": 4.5,
+    "transFat": 0.0,
+    "cholesterol": 25.0,
+    "sodium": 140.0,
+    "carbs": 45.0,
+    "fiber": 0.0,
+    "sugar": 44.0,
+    "protein": 7.0
+   }
+  },
+  {
+   "slug": "frosted-lemonade",
+   "name": "Frosted Lemonade",
+   "category": "Treats",
+   "serving": "1 serving (383 g)",
+   "nutrients": {
+    "kcal": 350.0,
+    "fat": 7.0,
+    "satFat": 4.5,
+    "transFat": 0.0,
+    "cholesterol": 25.0,
+    "sodium": 135.0,
+    "carbs": 67.0,
+    "fiber": 0.0,
+    "sugar": 65.0,
+    "protein": 7.0
+   }
+  },
+  {
+   "slug": "strawberry-milkshake",
+   "name": "Strawberry Milkshake",
+   "category": "Treats",
+   "serving": "1 serving (409 g)",
+   "nutrients": {
+    "kcal": 560.0,
+    "fat": 18.0,
+    "satFat": 11.0,
+    "transFat": 0.5,
+    "cholesterol": 70.0,
+    "sodium": 370.0,
+    "carbs": 92.0,
+    "fiber": 1.0,
+    "sugar": 86.0,
+    "protein": 10.0
+   }
+  },
+  {
+   "slug": "vanilla-milkshake",
+   "name": "Vanilla Milkshake",
+   "category": "Treats",
+   "serving": "1 serving (409 g)",
+   "nutrients": {
+    "kcal": 580.0,
+    "fat": 23.0,
+    "satFat": 15.0,
+    "transFat": 1.0,
+    "cholesterol": 90.0,
+    "sodium": 390.0,
+    "carbs": 82.0,
+    "fiber": 1.0,
+    "sugar": 80.0,
+    "protein": 13.0
+   }
+  }
+ ]
+}
