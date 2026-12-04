@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Account } from "@/components/Account";
-export const metadata: Metadata = { title: "Your account", robots: { index: false } };
+export const metadata: Metadata = { title: "Your account", robots: { index: false }, alternates: { canonical: "/account" } };
 export default function AccountPage() {
   return (
     <div className="gutter page"><div className="wrap">

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface Status { signedIn: boolean; allowed: boolean; subscribed: boolean; credits: number; loggedDays?: number; generated?: number; coachEmail?: string }
 interface Week { weekStart: string; weekEnd: string; generated: boolean; loggedDays: number }
@@ -27,7 +27,8 @@ export function Report({ initialWeek }: { initialWeek?: string }) {
   const [msg, setMsg] = useState<string | null>(null);
   const [coachEmail, setCoachEmail] = useState("");
 
-  const load = () => api("/status").then((r) => r.json()).then((s: Status) => { setStatus(s); setCoachEmail(s.coachEmail ?? ""); if (s.signedIn) api("/weeks").then((r) => (r.ok ? r.json() : { data: [] })).then((j) => { setWeeks(j.data ?? []); const w = initialWeek && /^\d{4}-\d{2}-\d{2}$/.test(initialWeek) ? initialWeek : j.data?.[0]?.weekStart; if (w && !report) open(w); }); }).catch(() => setStatus({ signedIn: false, allowed: false, subscribed: false, credits: 0 }));
+  const opened = useRef(false);
+  const load = () => api("/status").then((r) => r.json()).then((s: Status) => { setStatus(s); setCoachEmail(s.coachEmail ?? ""); if (s.signedIn) api("/weeks").then((r) => (r.ok ? r.json() : { data: [] })).then((j) => { setWeeks(j.data ?? []); const w = initialWeek && /^\d{4}-\d{2}-\d{2}$/.test(initialWeek) ? initialWeek : j.data?.[0]?.weekStart; if (w && !opened.current) { opened.current = true; open(w); } }); }).catch(() => setStatus({ signedIn: false, allowed: false, subscribed: false, credits: 0 }));
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const open = async (week: string) => {

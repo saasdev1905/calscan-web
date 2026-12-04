@@ -80,11 +80,12 @@ export async function insightRoutes(app: FastifyInstance, opts: { users: UserSto
     if (!DiaryStore.isDay(weekStart) || mondayOf(weekStart) !== weekStart) return reply.code(400).send({ error: "bad_week" });
     const gen = reportsOf(u.id);
     const current = weekStart >= mondayOf(today());
-    if (gen[weekStart] && !current) return { data: gen[weekStart], cached: true };
+    // a week is paid for once: past weeks come back as stored, the current week is re-computed free after the first open
+    if (gen[weekStart]) { if (!current) return { data: gen[weekStart], cached: true }; const r = weeklyReport(diary.read(u.id), weekStart); saveReport(u.id, r); return { data: r, cached: true }; }
     if (!users.spendCredit(u, "report")) { const e = users.entitlements(u).products.report; return reply.code(402).send({ error: e.active ? "quota_spent" : "no_credits", product: "report" }); }
     users.flush();
     const r = weeklyReport(diary.read(u.id), weekStart);
-    if (!current) saveReport(u.id, r);
+    saveReport(u.id, r);
     return { data: r, cached: false };
   });
   app.post("/v1/report/:weekStart/email", async (req, reply) => {
