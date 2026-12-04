@@ -227,7 +227,7 @@ export class Engine {
     for (const slug of this.productIndex()) {
       const code = slug.match(/(\d{6,14})$/)?.[1];
       const p = code ? this.cache.get<Product>(`product:${code}`).data : null;
-      if (p) out.push(p);
+      if (p && englishMarket(p)) out.push(p);
     }
     return out.sort((a, b) => b.popularity - a.popularity).slice(0, limit);
   }
@@ -268,6 +268,9 @@ export class Engine {
         for (const raw of raws) {
           const prod = toProduct(raw, rules);
           if (!prod) continue;
+          // English-language site: seed only products sold in English-speaking markets or with an English name
+          if (!englishMarket(prod) && !raw.product_name_en) continue;
+          if (/[äöüßéèêàçñ]/i.test(prod.name)) continue;
           const key = `product:${prod.barcode}`;
           if (this.cache.get<Product>(key).data) continue;
           prod.image = this.images.ref(`product-${prod.barcode}`, prod.image) ?? prod.image;
@@ -389,5 +392,8 @@ function loadRestaurants(): Restaurant[] {
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
+
+/** Sold in an English-speaking market (Open Food Facts country tags are like "united-states"). */
+export const englishMarket = (p: Product) => /united[- ]states|united[- ]kingdom|canada|australia|ireland|new[- ]zealand/i.test(p.countries.join(" "));
 
 export type { Nutrients };
