@@ -303,7 +303,8 @@ export class Engine {
   private get restaurants(): Restaurant[] {
     const built = this.cache.get<Restaurant[]>("restaurants").data ?? [];
     const own = new Set(this.restaurantFiles.map((r) => r.slug));
-    return [...this.restaurantFiles, ...built.filter((r) => !own.has(r.slug))].sort((a, b) => a.name.localeCompare(b.name));
+    // a page with two items looks like a broken page: chains need at least 5 items to get one
+    return [...this.restaurantFiles, ...built.filter((r) => !own.has(r.slug))].filter((r) => r.items.length >= 5).sort((a, b) => a.name.localeCompare(b.name));
   }
   restaurantList(): (Omit<Restaurant, "items"> & { items: number })[] { return this.restaurants.map(({ items, ...r }) => ({ ...r, items: items.length })); }
   restaurant(slug: string): Restaurant | null { return this.restaurants.find((r) => r.slug === slug) ?? null; }
