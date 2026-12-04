@@ -58,7 +58,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div>
           <NutritionPanel per100g={p.per100g} portions={portions} name={p.name} />
           <div className="explain" style={{ marginTop: 28 }}>{sections.map((s) => <section key={s.h}><h2>{s.h}</h2>{s.p.map((t, i) => <p key={i}>{t}</p>)}</section>)}</div>
-          <p className="meta" style={{ marginTop: 16 }}>Data: <a href={`https://world.openfoodfacts.org/product/${p.barcode}`} target="_blank" rel="nofollow noopener" style={{ textDecoration: "underline" }}>Open Food Facts</a> (ODbL), {p.popularity.toLocaleString("en-US")} scans. Values are as printed on the pack and can change with recipe updates.</p>
+          <p className="meta" style={{ marginTop: 16 }}>Data: Open Food Facts (ODbL), record {p.barcode}, {p.popularity.toLocaleString("en-US")} scans. Values are as printed on the pack and can change with recipe updates.</p>
         </div>
         <aside className="side">
           <div className="card"><h4 className="panel_h panel-h">about_this_product</h4><dl className="statlist">
