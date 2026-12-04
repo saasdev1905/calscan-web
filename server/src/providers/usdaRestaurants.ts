@@ -58,7 +58,8 @@ export async function fetchChain(key: string, chain: Chain, pauseMs = 1200, log?
       seen.add(slug);
       const n: Nutrients = {};
       for (const k of KEEP) if (f.per100g[k] != null) n[k] = Math.round(f.per100g[k]! * portion.grams) / 100;
-      items.push({ slug, name, category: categoryOf(name), serving: `${portion.label} (${Math.round(portion.grams)} g)`, nutrients: n });
+      const label = portion.label.replace(/^(item|serving|sandwich|piece|slice|order|each|taco|burrito|salad)\b/, "1 $1").replace(/\s+\d+(\.\d+)?\s*oz$/, "");
+      items.push({ slug, name, category: categoryOf(name), serving: `${label} (${Math.round(portion.grams)} g)`, nutrients: n });
     } catch (e) { log?.warn({ chain: chain.slug, fdcId: h.fdcId, err: String(e) }, "restaurant item failed"); }
     await sleep(pauseMs);
   }
