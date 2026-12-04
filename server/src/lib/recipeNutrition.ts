@@ -80,13 +80,16 @@ export function gramsFor(measure: string, food: Food): number | null {
 
 const KEYS: NutrientKey[] = ["kcal", "protein", "fat", "carbs", "fiber", "sugar", "satFat", "sodium"];
 
+/** An unmatched ingredient that is calorie-dense would make the estimate badly wrong, so the recipe gets no label. */
+const DENSE = /\b(oil|butter|margarine|lard|ghee|sugar|flour|cream|cheese|nuts?|chocolate|syrup|honey|mayonnaise|pastry|dough|coconut milk|condensed milk|peanut|tahini|sesame paste|shortening|suet|dripping)\b/;
+
 export function estimateRecipe(r: Recipe, foods: Food[], servings = 4): Recipe["nutrition"] {
   const total: Nutrients = {};
   let matched = 0;
   for (const ing of r.ingredients) {
     if (NEGLIGIBLE.test(norm(ing.name))) { matched++; continue; }
     const f = matchFood(ing.name, foods);
-    if (!f) continue;
+    if (!f) { if (DENSE.test(norm(ing.name))) return null; continue; }
     const g = gramsFor(ing.measure, f);
     if (g == null || g > 5000) continue;
     matched++;

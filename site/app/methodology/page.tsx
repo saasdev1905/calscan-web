@@ -22,7 +22,7 @@ export default function Methodology() {
         <h2>Written explanations</h2>
         <p>The sections on a food page are generated from that food&apos;s numbers and from comparisons with the other foods in its group. The short “CalScan Brief” is written by an AI model from the same numbers, under instructions to add no claims. Neither is medical advice.</p>
         <h2>Photo Scan</h2>
-        <p>Photo Scan uses a vision model to recognise foods and estimate portions, then prices them with the database above. Typical error on simple plates is 15–25%; mixed dishes, hidden oils and sauces are harder. Every line can be corrected before saving.</p>
+        <p>Photo Scan uses a vision model to recognise foods and estimate portions, then takes the nutrition of each recognised food from the database above. Typical error on simple plates is 15–25%; mixed dishes, hidden oils and sauces are harder. Every line can be corrected before saving.</p>
         <h2>Known limits</h2>
         <p>Nutrient content varies with variety, ripeness, season, cooking and brand. A page shows typical values, not the item in your hand. Daily values follow the US FDA reference for a 2,000 kcal diet.</p>
       </div>

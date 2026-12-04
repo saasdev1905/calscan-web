@@ -5,13 +5,14 @@ import { getFoods, getSectors, soft } from "@/lib/api";
 import { itemListNode, JsonLd, pageGraph, Updated } from "@/lib/seo";
 
 export const revalidate = 600;
+/** Each goal needs a real threshold, not just a sort: a 1-kcal tea has a great protein-per-calorie ratio and no protein. */
 const GOALS: Record<string, { h1: string; desc: string; sort: (a: any, b: any) => number; filter?: (f: any) => boolean }> = {
-  "high-protein": { h1: "High-protein foods", desc: "Foods ranked by grams of protein per 100 calories, from USDA data.", sort: (a, b) => (b.protein / b.kcal) - (a.protein / a.kcal), filter: (f) => f.protein != null && f.kcal > 0 },
-  "low-calorie": { h1: "Low-calorie foods", desc: "Foods with the fewest calories per 100 g.", sort: (a, b) => a.kcal - b.kcal, filter: (f) => f.kcal != null },
-  "high-fiber": { h1: "High-fiber foods", desc: "Foods ranked by fiber per 100 g.", sort: (a, b) => (b.fiber ?? 0) - (a.fiber ?? 0) },
-  "low-carb": { h1: "Low-carb foods", desc: "Foods with the fewest carbohydrates per 100 g.", sort: (a, b) => (a.carbs ?? 0) - (b.carbs ?? 0) },
-  "low-fat": { h1: "Low-fat foods", desc: "Foods with the least fat per 100 g.", sort: (a, b) => (a.fat ?? 0) - (b.fat ?? 0) },
-  "low-sugar": { h1: "Low-sugar foods", desc: "Foods with the least sugar per 100 g.", sort: (a, b) => (a.sugar ?? 0) - (b.sugar ?? 0) },
+  "high-protein": { h1: "High-protein foods", desc: "Foods with at least 10 g protein per 100 g, ranked by protein per 100 calories, from USDA data.", sort: (a, b) => (b.protein / b.kcal) - (a.protein / a.kcal), filter: (f) => f.protein != null && f.protein >= 10 && f.kcal > 0 },
+  "low-calorie": { h1: "Low-calorie foods", desc: "Whole foods under 60 kcal per 100 g, lightest first.", sort: (a, b) => a.kcal - b.kcal || a.rank - b.rank, filter: (f) => f.kcal != null && f.kcal <= 60 && f.sector !== "drinks" },
+  "high-fiber": { h1: "High-fiber foods", desc: "Foods with at least 3 g fiber per 100 g, ranked by fiber.", sort: (a, b) => (b.fiber ?? 0) - (a.fiber ?? 0), filter: (f) => (f.fiber ?? 0) >= 3 },
+  "low-carb": { h1: "Low-carb foods", desc: "Foods with 10 g carbohydrate or less per 100 g (oils and drinks excluded), ranked by carbs then protein.", sort: (a, b) => (a.carbs ?? 0) - (b.carbs ?? 0) || (b.protein ?? 0) - (a.protein ?? 0), filter: (f) => f.carbs != null && f.carbs <= 10 && f.kcal >= 30 && f.sector !== "fats-oils" && f.sector !== "drinks" },
+  "low-fat": { h1: "Low-fat foods", desc: "Foods with 3 g fat or less per 100 g (drinks excluded), ranked by fat then protein.", sort: (a, b) => (a.fat ?? 0) - (b.fat ?? 0) || (b.protein ?? 0) - (a.protein ?? 0), filter: (f) => f.fat != null && f.fat <= 3 && f.kcal >= 30 && f.sector !== "drinks" },
+  "low-sugar": { h1: "Low-sugar foods", desc: "Foods with 2 g sugar or less per 100 g (drinks excluded), ranked by sugar then protein.", sort: (a, b) => (a.sugar ?? 0) - (b.sugar ?? 0) || (b.protein ?? 0) - (a.protein ?? 0), filter: (f) => f.sugar != null && f.sugar <= 2 && f.kcal >= 30 && f.sector !== "drinks" },
 };
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ goal?: string }> }): Promise<Metadata> {

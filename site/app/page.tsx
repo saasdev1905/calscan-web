@@ -15,13 +15,13 @@ export const revalidate = 300;
 const FAQ: [string, string][] = [
   ["Where does CalScan's nutrition data come from?", "Whole foods come from USDA FoodData Central (laboratory-analysed Foundation and SR Legacy records). Packaged products come from Open Food Facts, and only when the record has a photo, a full nutrition table and recent edits. Restaurant items come from the chains' own published nutrition documents. Every page names its source."],
   ["Is CalScan free?", "Reading any food, product, recipe or restaurant page and using the calculators is free, with no account. Photo scanning, the meal planner, adaptive coaching, recipe analysis beyond the free daily limit, and weekly reports are Pro products, each sold separately by the week or month, plus one-off scan credits."],
-  ["How accurate is photo calorie scanning?", "It is an estimate: the model recognises the foods and judges portions from the photo, then prices them with the same database you see on this site. Treat it as a fast first number you can correct, not a laboratory measurement."],
+  ["How accurate is photo calorie scanning?", "It is an estimate: the model recognises the foods and judges portions from the photo, then looks each food up in the same USDA database you see on this site. Treat it as a fast first number you can correct, not a laboratory measurement."],
   ["Does the site work with the CalScan apps?", "Yes. The iPhone and Android apps read the same database and the same account, so a Pro subscription bought here works in the apps and the other way round."],
 ];
 
 export default async function Home() {
   const [t, all, s, r] = await Promise.all([soft(getTrending()), soft(getFoods()), soft(getSectors()), soft(getRecipes())]);
-  const trending = t?.data ?? [], foods = all?.data ?? [], sectors = s?.data ?? [], recipes = (r?.data ?? []).slice(0, 6);
+  const trending = t?.data ?? [], foods = all?.data ?? [], sectors = s?.data ?? [], recipes = (r?.data ?? []).filter((x) => x.nutrition).slice(0, 6);
   const hiPro = [...foods].filter((f) => f.protein != null && f.kcal).sort((a, b) => (b.protein! / b.kcal!) - (a.protein! / a.kcal!)).slice(0, 6);
   const lowCal = [...foods].filter((f) => f.kcal != null).sort((a, b) => a.kcal! - b.kcal!).slice(0, 6);
   return (
@@ -36,7 +36,7 @@ export default async function Home() {
           <div className="chips">{trending.slice(0, 8).map((f) => <Link key={f.slug} href={`/calories/${f.slug}`}>{f.name} · {f.kcal != null ? Math.round(f.kcal) : "—"} kcal</Link>)}</div>
         </div>
         <div className="hcard">
-          <div className="eyebrow">most_searched_today</div>
+          <div className="eyebrow">most_searched</div>
           {trending.slice(0, 6).map((f) => (
             <Link key={f.slug} className="hrow" href={`/calories/${f.slug}`}>
               {f.image ? <img src={f.image} alt="" width={40} height={40} /> : <span className="glyph">{f.name[0]}</span>}

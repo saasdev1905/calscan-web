@@ -54,7 +54,7 @@ export default async function RecipePage({ params }: { params: Promise<{ slug: s
                 {n.perServing.fiber != null && <div><i style={{ background: "var(--raise-2)" }} /><span>Fiber</span><small>{amt(n.perServing.fiber)}</small><span className="pct" /></div>}
                 {n.perServing.sodium != null && <div><i style={{ background: "var(--raise-2)" }} /><span>Sodium</span><small>{amt(n.perServing.sodium, "mg")}</small><span className="pct" /></div>}
               </div></div>
-              <p className="lfoot" style={{ padding: "0 20px 16px", margin: 0 }}>Estimate for {n.servings} servings, {n.matched} of {n.of} ingredients matched to USDA foods. Unmatched ingredients are not counted.</p>
+              <p className="lfoot" style={{ padding: "0 20px 16px", margin: 0 }}>Estimate assuming {n.servings} servings (the source does not state a yield); {n.matched} of {n.of} ingredients matched to USDA foods, seasonings counted as zero. Unmatched minor ingredients are not counted; a recipe with an unmatched calorie-dense ingredient gets no label.</p>
             </div>
           ) : (
             <div className="card" style={{ padding: 20 }}><div className="eyebrow">nutrition</div><p style={{ margin: "8px 0 0", color: "var(--fg-2)" }}>We could not match enough of this recipe&apos;s ingredients to publish an honest estimate. Recipe Pro lets you set each ingredient by hand and get a full label.</p><Link className="btn pit" href="/pro/recipes" style={{ marginTop: 12 }}>Analyse with Recipe Pro</Link></div>
