@@ -1,4 +1,5 @@
 "use client";
+import { foodEmoji } from "@/lib/emoji";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -106,7 +107,7 @@ function Sidebar({ foods, sectors, path, onNavigate }: { foods: FoodLite[]; sect
         <div className="sgrp"><h2>Most searched</h2>
           {foods.slice(0, 10).map((f) => (
             <Link key={f.slug} href={`/calories/${f.slug}`} aria-current={cur(`/calories/${f.slug}`)} onClick={onNavigate} className="coinl">
-              {f.image ? <img src={f.image} alt="" width={18} height={18} loading="lazy" /> : <i>{f.name[0]}</i>}
+              {f.image ? <img src={f.image} alt="" width={18} height={18} loading="lazy" /> : <i className="emo">{foodEmoji(f.slug, f.sector)}</i>}
               <span>{f.name}</span><b>{f.kcal != null ? `${Math.round(f.kcal)}` : "—"}</b>
             </Link>
           ))}

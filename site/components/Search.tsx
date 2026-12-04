@@ -1,4 +1,5 @@
 "use client";
+import { foodEmoji } from "@/lib/emoji";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { SearchHit as Hit } from "@/lib/api";
@@ -63,7 +64,7 @@ export function Search({ placeholder = "search any food: banana, chicken breast,
         <div className="sres" id={compact ? "hsres" : "sres"} role="listbox">
           {hits.length ? hits.map((h, k) => (
             <button key={h.kind + h.id} type="button" role="option" aria-selected={k === idx} className={k === idx ? "act" : ""} onMouseDown={(e) => { e.preventDefault(); go(h.href); }}>
-              {h.image ? <img className="coinlogo" src={h.image} alt="" width={32} height={32} /> : <span className="glyph">{h.name[0]}</span>}
+              {h.image ? <img className="coinlogo" src={h.image} alt="" width={32} height={32} /> : <span className="glyph emo">{h.kind === "food" ? foodEmoji(h.id) : h.name[0]}</span>}
               <span style={{ minWidth: 0 }}><b><Mark text={h.name} term={term} /></b><small>{h.sub}</small></span>
               <span className="r">{h.kcal != null ? `${Math.round(h.kcal)} kcal` : ""}<br /><span style={{ color: "var(--muted)" }}>{h.kind === "food" ? "per 100 g" : h.kind === "recipe" ? "per serving" : ""}</span></span>
             </button>

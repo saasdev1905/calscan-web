@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { foodEmoji } from "@/lib/emoji";
 import Link from "next/link";
 import { Search } from "@/components/Search";
 import { AppBand, Faq, FoodRows, ProBand } from "@/components/Blocks";
@@ -39,7 +40,7 @@ export default async function Home() {
           <div className="eyebrow">most_searched</div>
           {trending.slice(0, 6).map((f) => (
             <Link key={f.slug} className="hrow" href={`/calories/${f.slug}`}>
-              {f.image ? <img src={f.image} alt="" width={40} height={40} /> : <span className="glyph">{f.name[0]}</span>}
+              {f.image ? <img src={f.image} alt="" width={40} height={40} /> : <span className="glyph emo">{foodEmoji(f.slug, f.sector)}</span>}
               <span><b>{f.name}</b><small>{f.protein != null ? `${f.protein.toFixed(1)} g protein per 100 g` : "per 100 g"}</small></span>
               <span className="k">{f.kcal != null ? Math.round(f.kcal) : "—"}</span>
             </Link>

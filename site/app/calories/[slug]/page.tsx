@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { foodEmoji } from "@/lib/emoji";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NutritionPanel } from "@/components/Nutrition";
@@ -65,7 +66,7 @@ export default async function FoodPage({ params }: { params: Promise<{ slug: str
         </div>
         <aside className="side">
           <div className="card"><h4 className="panel-h">similar_{sectorName.toLowerCase().replace(/[^a-z]+/g, "_")}</h4><div style={{ padding: "0 0 6px" }}>{r.related.map((x) => (
-            <Link key={x.slug} className="foodrow" href={`/calories/${x.slug}`}>{x.image ? <img src={x.image} alt="" width={40} height={40} /> : <span className="glyph">{x.name[0]}</span>}<span><b>{x.name}</b><small>per 100 g</small></span><span className="k">{x.kcal != null ? `${Math.round(x.kcal)} kcal` : "—"}</span><span className="p">{x.protein != null ? `${x.protein.toFixed(1)} g P` : ""}</span></Link>
+            <Link key={x.slug} className="foodrow" href={`/calories/${x.slug}`}>{x.image ? <img src={x.image} alt="" width={40} height={40} /> : <span className="glyph emo">{foodEmoji(x.slug, x.sector)}</span>}<span><b>{x.name}</b><small>per 100 g</small></span><span className="k">{x.kcal != null ? `${Math.round(x.kcal)} kcal` : "—"}</span><span className="p">{x.protein != null ? `${x.protein.toFixed(1)} g P` : ""}</span></Link>
           ))}</div></div>
           {cmp.length > 0 && <div className="card"><h4 className="panel-h">compare_{f.slug.replace(/-/g, "_")}_with</h4><div className="chips" style={{ padding: "0 16px 16px", marginTop: 0 }}>{cmp.map((x) => <Link key={x.slug} href={`/compare/${f.slug}-vs-${x.slug}`}>{f.name} vs {x.name}</Link>)}</div></div>}
           <div className="card"><h4 className="panel-h">quick_links</h4><div className="chips" style={{ padding: "0 16px 16px", marginTop: 0 }}>

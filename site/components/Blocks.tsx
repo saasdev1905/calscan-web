@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { foodEmoji } from "@/lib/emoji";
 import { APP_STORE_URL, PLAY_STORE_URL, type FoodLite, type Sector } from "@/lib/api";
 import { Logo } from "./Logo";
 
@@ -71,7 +72,7 @@ export function FoodRows({ foods, showProtein = true }: { foods: FoodLite[]; sho
     <div className="card">
       {foods.map((f) => (
         <Link key={f.slug} className="foodrow" href={`/calories/${f.slug}`}>
-          {f.image ? <img src={f.image} alt="" width={40} height={40} loading="lazy" /> : <span className="glyph">{f.name[0]}</span>}
+          {f.image ? <img src={f.image} alt="" width={40} height={40} loading="lazy" /> : <span className="glyph emo">{foodEmoji(f.slug, f.sector)}</span>}
           <span><b>{f.name}</b><small>per 100 g</small></span>
           <span className="k">{f.kcal != null ? `${Math.round(f.kcal)} kcal` : "—"}</span>
           {showProtein && <span className="p">{f.protein != null ? `${f.protein.toFixed(1)} g protein` : ""}</span>}
