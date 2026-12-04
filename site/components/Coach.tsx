@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Paywall } from "@/components/Paywall";
 
 interface Advice { ready: boolean; reason?: string; window: { from: string; to: string; loggedDays: number; weighIns: number }; avgIntake: number | null; weightStart: number | null; weightEnd: number | null; weeklyChange: number | null; expenditure: number | null; goalRate: number; currentTarget: number; suggestedTarget: number | null; delta: number | null; floor: number; explanation: string[] }
 interface State { signedIn: boolean; allowed: boolean; settings?: { sex: "f" | "m"; goal: "lose" | "maintain" | "gain"; floor?: number }; currentTarget?: number; advice?: Advice; history?: { day: string; from: number; to: number }[] }
 
-export function Coach() {
+export function Coach({ head }: { head?: ReactNode }) {
   const [st, setSt] = useState<State | null>(null);
   const [sex, setSex] = useState<"f" | "m">("m"), [goal, setGoal] = useState<"lose" | "maintain" | "gain">("maintain"), [floor, setFloor] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
@@ -18,7 +18,7 @@ export function Coach() {
   if (!st) return <div className="card" style={{ padding: 24, color: "var(--muted)" }}>Loading…</div>;
   if (!st.allowed) return <Paywall product="coach" signedIn={st.signedIn} />;
   const a = st.advice!;
-  return (
+  return (<>{head}
     <div className="plangrid">
       <aside className="card planprefs">
         <div className="eyebrow">your_goal</div>
@@ -45,5 +45,5 @@ export function Coach() {
         <p className="fine">Arithmetic on your own logs, not medical advice. Talk to a clinician before any aggressive diet; the coach never goes below the floor.</p>
       </div>
     </div>
-  );
+  </>);
 }

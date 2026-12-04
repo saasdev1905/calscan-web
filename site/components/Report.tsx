@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Paywall } from "@/components/Paywall";
 
 interface Status { signedIn: boolean; allowed: boolean; subscribed: boolean; credits: number; loggedDays?: number; generated?: number; coachEmail?: string }
@@ -20,7 +20,7 @@ const api = (p: string, init?: RequestInit) => fetch(`/api/v1/report${p}`, { cre
 const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const sign = (n: number | null, unit = "") => (n == null ? "—" : `${n > 0 ? "+" : ""}${n}${unit}`);
 
-export function Report({ initialWeek }: { initialWeek?: string }) {
+export function Report({ initialWeek, head }: { initialWeek?: string; head?: ReactNode }) {
   const [status, setStatus] = useState<Status | null>(null);
   const [weeks, setWeeks] = useState<Week[]>([]);
   const [report, setReport] = useState<Report | null>(null);
@@ -47,7 +47,7 @@ export function Report({ initialWeek }: { initialWeek?: string }) {
   if (!status.signedIn || (!status.allowed && !(status.generated ?? 0))) return <Paywall product="report" signedIn={status.signedIn} credits={{ n: 1, price: 2.99, label: "a single report" }} />;
   const r = report;
   const maxK = r ? Math.max(r.target * 1.2, ...r.days.map((d) => d.kcal)) : 1;
-  return (
+  return (<>{head}
     <div className="plangrid">
       <aside className="card planprefs">
         <div className="eyebrow">weeks</div>
@@ -88,5 +88,5 @@ export function Report({ initialWeek }: { initialWeek?: string }) {
         )}
       </div>
     </div>
-  );
+  </>);
 }

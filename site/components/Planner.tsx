@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Icon } from "@/components/Shell";
 import { addToToday } from "@/lib/diary";
 import { Paywall } from "@/components/Paywall";
@@ -18,7 +18,7 @@ const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const r0 = (n?: number) => Math.round(n ?? 0);
 const api = (path: string, init?: RequestInit) => fetch(`/api/v1/planner${path}`, { credentials: "include", cache: "no-store", headers: { "content-type": "application/json" }, ...init });
 
-export function Planner() {
+export function Planner({ head }: { head?: ReactNode }) {
   const [status, setStatus] = useState<Status | null>(null);
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT);
   const [exclude, setExclude] = useState("");
@@ -70,7 +70,7 @@ export function Planner() {
   const aisles = plan ? [...new Set(plan.grocery.map((g) => g.aisle))] : [];
   const set = <K extends keyof Prefs>(k: K, v: Prefs[K]) => setPrefs({ ...prefs, [k]: v });
 
-  return (
+  return (<>{head}
     <div className="plangrid">
       <aside className="card planprefs">
         <div className="eyebrow">your_targets</div>
@@ -141,5 +141,5 @@ export function Planner() {
         )}
       </div>
     </div>
-  );
+  </>);
 }

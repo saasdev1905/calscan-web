@@ -13,27 +13,27 @@ import type { ProductId } from "@/lib/me";
 export interface PaywallProps { product: ProductId; signedIn: boolean; credits?: { n: number; price: number; label: string } | null }
 
 type Step = { kicker: string; title: string; sub: string; points: [string, string, string] };
-const COPY: Record<ProductId, { name: string; steps: [Step, Step]; unlock: [string, string, string] }> = {
+const COPY: Record<ProductId, { name: string; steps: [Step, Step]; unlock: [string, string, string]; closer: string }> = {
   planner: { name: "Meal Planner", steps: [
-    { kicker: "your week", title: "Seven days. Planned for you.", sub: "Built around your calories and protein from real recipes and whole foods.", points: ["Every day lands within 5% of target", "Breakfast, lunch, dinner, snack", "Leftovers planned on purpose"] },
-    { kicker: "one tap", title: "Don't like it? Swap it.", sub: "Change any meal; the day re-balances. Shop from one list sorted by aisle.", points: ["Swap keeps calories on target", "Grocery list by aisle, tick as you go", "Add any meal to your diary"] },
-  ], unlock: ["7-day plans, unlimited rebuilds", "Grocery lists and swaps", "Vegetarian, vegan, gluten-free, low-carb"] },
+    { kicker: "no more thinking", title: "Stop thinking about what to eat.", sub: "Open the app. Your meals for the week are there. Right calories, right protein.", points: ["7 days of meals, ready", "Fits your calorie goal", "Real food you like"] },
+    { kicker: "easy shopping", title: "Shopping takes 10 minutes.", sub: "One list, sorted by aisle. Don't like a meal? Tap Swap. The day stays on target.", points: ["Shopping list made for you", "Swap any meal in one tap", "Add a meal to your diary"] },
+  ], unlock: ["New plan any time", "Shopping list + swaps", "Vegan, gluten-free, low-carb options"], closer: "A week of meals for the price of one coffee." },
   coach: { name: "Adaptive Coach", steps: [
-    { kicker: "measured on you", title: "Find what you really burn.", sub: "Your diary and weigh-ins become a measured expenditure, not a formula guess.", points: ["Regression on your weigh-ins, not daily noise", "Expenditure from intake vs weight change", "Updates every week"] },
-    { kicker: "safe steps", title: "A target that moves with you.", sub: "Lose, maintain or gain: the coach nudges your target toward the goal, never more than 150 kcal at a time.", points: ["Clear reasoning for every change", "Calorie floor you set", "One tap to apply"] },
-  ], unlock: ["Weekly target reviews", "Measured expenditure and trend weight", "Adjustment history"] },
+    { kicker: "real numbers", title: "Stop guessing your calories.", sub: "Calculators guess. The coach reads your food and your weight, and finds the real number for your body.", points: ["Uses your own data", "Not a formula, a measurement", "Updates every week"] },
+    { kicker: "safe changes", title: "Lose weight without starving.", sub: "Every week the coach moves your target a little, in the right direction. Never too fast. Never below your floor.", points: ["Small, safe steps", "Tells you why", "One tap to apply"] },
+  ], unlock: ["Weekly check-in", "Your real daily burn", "History of changes"], closer: "Like a personal coach, for $5 a week." },
   report: { name: "Weekly Report", steps: [
-    { kicker: "every monday", title: "Your week on one page.", sub: "Averages, the days you hit target, trend weight and your biggest calorie sources.", points: ["Day-by-day chart against target", "Trend weight, water noise removed", "What changed since last week"] },
-    { kicker: "share it", title: "Emailed to you. And your coach.", sub: "Every Monday morning, with a copy to a dietitian or coach if you add one. Printable as PDF.", points: ["Automatic Monday email", "Copy to one more address", "Full history kept"] },
-  ], unlock: ["Every week's report, automatically", "Email delivery with coach copy", "Archive and PDF"] },
+    { kicker: "every monday", title: "See your week in 10 seconds.", sub: "One page: your average calories, the days you hit target, your weight trend.", points: ["Simple chart, day by day", "Your weight trend", "What changed since last week"] },
+    { kicker: "share it", title: "Your coach gets it too.", sub: "Every Monday morning in your email. Add your coach or dietitian and they get a copy.", points: ["Arrives by email", "Copy to your coach", "Print as PDF"] },
+  ], unlock: ["Report every Monday", "Email to you + coach", "All past weeks kept"], closer: "Your progress, on one page, every week." },
   scan: { name: "Photo Scan", steps: [
-    { kicker: "ai vision", title: "Photograph it. Know the calories.", sub: "The AI names every food on the plate, judges the portion and writes the macros in seconds.", points: ["No barcode, no typing", "Mixed plates and restaurant meals", "Checked against USDA values"] },
-    { kicker: "you stay in charge", title: "Every number is editable.", sub: "Each food shows its grams and confidence. Correct a line and the total updates, then save to your diary.", points: ["Tap a line to fix the portion", "Edits never cost a scan", "History with photos"] },
-  ], unlock: ["Up to 100 scans a week or 400 a month", "Edits and history included", "Same account in the apps"] },
+    { kicker: "one photo", title: "Take a photo. Get the calories.", sub: "No typing. No searching. The AI sees the food, the portion, and gives you calories and protein in seconds.", points: ["Works on any plate", "Restaurant meals too", "Checked with USDA data"] },
+    { kicker: "you decide", title: "Wrong portion? Fix it in one tap.", sub: "Every food shows its grams. Change a number, the total changes. Save to your diary.", points: ["Edit any line, free", "Saved with the photo", "Same account in the apps"] },
+  ], unlock: ["100 scans a week or 400 a month", "Edits and history", "Works in the apps too"], closer: "Log a meal in 4 seconds, not 4 minutes." },
   recipes: { name: "Recipe Pro", steps: [
-    { kicker: "any recipe", title: "A label for every recipe.", sub: "Paste the ingredients; get calories and macros per serving, no daily cap.", points: ["Up to 100 analyses a week", "Values from the pack for anything we lack", "Remembered next time"] },
-    { kicker: "your cookbook", title: "Keep what you cook.", sub: "Every recipe saved with its label; change servings and the label updates.", points: ["Saved cookbook", "One tap to your diary", "Edit and re-save"] },
-  ], unlock: ["No daily limit", "Custom ingredients from packaging", "Saved cookbook"] },
+    { kicker: "any recipe", title: "Calories for your own recipes.", sub: "Paste the ingredients. Get calories and protein per serving. No daily limit.", points: ["100 recipes a week", "Add values from the pack", "Remembered next time"] },
+    { kicker: "your cookbook", title: "Keep what you cook.", sub: "Every recipe saved with its label. Change the servings, the label changes.", points: ["Saved cookbook", "One tap to your diary", "Edit any time"] },
+  ], unlock: ["No daily limit", "Your own ingredients", "Saved cookbook"], closer: "Your recipes, with real numbers." },
 };
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -148,12 +148,12 @@ export function Paywall({ product, signedIn, credits }: PaywallProps) {
         {last ? (
           <div className="pst"><div className="psh"><b>{c.name}</b><span className="pspill">what you unlock</span></div>{c.unlock.map((u) => <div key={u} className="psrow"><span className="psic" style={{ background: "var(--gold)", color: "#012C1C" }}><Icon n="target" size={13} /></span><span><b>{u}</b></span></div>)}<div className="psfoot">Sold on its own · cancel any time from your account</div></div>
         ) : <Stage key={`${product}-${step}`} product={product} step={step} />}
-        <div className="pw2cap">{last ? "Your access" : "Live preview · sample data"}</div>
+        <div className="pw2cap">{last ? "What you get" : "Preview · example data"}</div>
       </div>
       <div className="pw2copy">
         <div className="pw2prog" aria-label={`Step ${step + 1} of 3`}>{[0, 1, 2].map((i) => <i key={i} className={i <= step ? "on" : ""} />)}</div>
-        <div className="eyebrow" style={{ color: "#E2914D" }}>{c.name.toLowerCase().replace(/ /g, "_")} · {last ? "choose_plan" : cur!.kicker.replace(/ /g, "_")}</div>
-        <h2>{last ? `Unlock ${c.name}.` : cur!.title}</h2>
+        <div className="pw2kick"><span className="pw2prem">Premium</span>{c.name}{last ? "" : ` · ${cur!.kicker}`}</div>
+        <h2>{last ? c.closer : cur!.title}</h2>
         {!last && <p className="pw2sub">{cur!.sub}</p>}
         <ul className="pwlist">{(last ? c.unlock : cur!.points).map((b) => <li key={b}><span className="pwtick"><Icon n="target" size={13} /></span>{b}</li>)}</ul>
         {last && (
@@ -167,7 +167,7 @@ export function Paywall({ product, signedIn, credits }: PaywallProps) {
             ? <Link className="btn gold pwcta" href={`/checkout?product=${product}&plan=${plan}`}>{plan === "monthly" ? "Continue to payment · $15/month" : "Continue to payment · $5/week"}</Link>
             : <button type="button" className="btn gold pwcta" onClick={() => setStep(step + 1)}>Continue →</button>}
           {last && credits && <Link className="pwalt" href={`/checkout?product=${product}&credits=${credits.n}`}>Or {credits.label} for ${credits.price}, no subscription</Link>}
-          <p className="pwfine">{last ? <>Cancel any time · Secure card payment by Stripe</> : <>{step + 1} of 3 · no payment yet</>}{!signedIn ? <> · <Link href="/account">Already subscribed? Sign in</Link></> : null}{step > 0 && <> · <button type="button" className="pwback" onClick={() => setStep(step - 1)}>Back</button></>}</p>
+          <p className="pwfine">{last ? <>Cancel any time · Safe payment by Stripe</> : <>{step + 1} of 3 · nothing to pay yet</>}{!signedIn ? <> · <Link href="/account">Already subscribed? Sign in</Link></> : null}{step > 0 && <> · <button type="button" className="pwback" onClick={() => setStep(step - 1)}>Back</button></>}</p>
         </div>
       </div>
     </div>

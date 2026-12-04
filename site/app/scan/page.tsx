@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Faq } from "@/components/Blocks";
 import { Scanner } from "@/components/Scanner";
+import { ScanGate } from "@/components/ScanGate";
 import { productById } from "@/lib/products";
 import { faqNode, JsonLd, pageGraph } from "@/lib/seo";
 
@@ -19,6 +20,7 @@ export default function Scan() {
   return (
     <div className="gutter page"><div className="wrap">
       <JsonLd data={pageGraph({ path: "/scan", title: "AI meal scanner", description: metadata.description as string, crumbs: [{ name: "Scan", path: "/scan" }], extra: [faqNode("/scan", p.faq)] })} />
+      <ScanGate>
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Scan a meal</span></nav>
       <div className="prohero" style={{ marginTop: 18 }}><div className="hgrid">
         <div><div className="eyebrow" style={{ color: "#E2914D" }}>photo_scan · ai_vision</div><h1 style={{ fontSize: "clamp(32px,5vw,56px)" }}>Point. Shoot. <em>Know.</em></h1><p className="lead">No barcode, no typing, no guessing portions. Take one photo of your plate and CalScan&apos;s AI reads it like a dietitian would: what is on it, how much, and what that adds up to in calories, protein, fat and carbs.</p>
@@ -30,6 +32,7 @@ export default function Scan() {
         <div className="vgrid" style={{ marginTop: 0 }}>{STEPS.map(([h, t], i) => <div className="card" key={h} style={{ padding: 20 }}><div className="eyebrow">step_{i + 1}</div><h3 style={{ margin: "6px 0 8px" }}>{h}</h3><p style={{ margin: 0, color: "var(--muted)" }}>{t}</p></div>)}</div></section>
       <section className="blk" id="scanner" style={{ paddingBottom: 0 }}><div className="shead"><div><div className="eyebrow">scanner</div><h2>Scan your plate</h2></div></div><Scanner /></section>
       <section className="blk" style={{ paddingBottom: 0 }}><div className="shead"><div><div className="eyebrow">faq</div><h2>Questions</h2></div></div><Faq qa={p.faq} /></section>
+      </ScanGate>
     </div></div>
   );
 }
