@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Paywall } from "@/components/Paywall";
 
 interface Status { signedIn: boolean; allowed: boolean; subscribed: boolean; credits: number; loggedDays?: number; generated?: number; coachEmail?: string }
 interface Week { weekStart: string; weekEnd: string; generated: boolean; loggedDays: number }
@@ -43,14 +44,7 @@ export function Report({ initialWeek }: { initialWeek?: string }) {
   const saveCoach = async () => { await fetch("/api/v1/diary/settings", { method: "PUT", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ coachEmail }) }); setMsg(coachEmail ? `Reports will also go to ${coachEmail}.` : "Coach address removed."); };
 
   if (!status) return <div className="card" style={{ padding: 24, color: "var(--muted)" }}>Loading…</div>;
-  if (!status.signedIn || (!status.allowed && !(status.generated ?? 0))) return (
-    <div className="card" style={{ padding: 28, maxWidth: 640 }}>
-      <div className="eyebrow" style={{ color: "#E2914D" }}>weekly_report · premium</div>
-      <h2 style={{ margin: "8px 0 6px" }}>{status.signedIn ? "Weekly Report is not on your account yet" : "Sign in to see your reports"}</h2>
-      <p style={{ margin: 0, color: "var(--muted)" }}>Every Monday: your averages, the days you hit target, your trend weight, your biggest calorie sources and what changed since last week. Emailed to you (and your coach, if you add one). $5 a week, $15 a month, or a single report for $2.99.</p>
-      <div style={{ display: "flex", gap: 8, marginTop: 16, flexWrap: "wrap" }}><Link className="btn gold" href="/checkout?product=report&plan=monthly">Start monthly · $15</Link><Link className="btn pit" href="/checkout?product=report&credits=1">One report · $2.99</Link>{!status.signedIn && <Link className="btn ghost" href="/account">Sign in</Link>}</div>
-    </div>
-  );
+  if (!status.signedIn || (!status.allowed && !(status.generated ?? 0))) return <Paywall product="report" title="Your week of eating, every Monday" benefits={["Averages, target days, trend weight", "Biggest calorie sources and swings", "Emailed to you and your coach"]} signedIn={status.signedIn} credits={{ n: 1, price: 2.99, label: "a single report" }} />;
   const r = report;
   const maxK = r ? Math.max(r.target * 1.2, ...r.days.map((d) => d.kcal)) : 1;
   return (

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { fmt } from "@/lib/format";
 import { addToToday } from "@/lib/diary";
+import { Paywall } from "@/components/Paywall";
 
 interface Item { name: string; grams: number; per100g: { kcal?: number; protein?: number; fat?: number; carbs?: number; fiber?: number; sugar?: number; sodium?: number }; confidence: number; slug: string | null; source: "usda" | "model" }
 interface Scan { id: string; createdAt: number; items: Item[]; totals: Record<string, number>; note: string; image: string | null }
@@ -62,14 +63,7 @@ export function Scanner() {
   const t = tot(items);
 
   if (!status) return <div className="card empty">Checking your account…</div>;
-  if (!status.signedIn) return (
-    <div className="card" style={{ padding: 28, textAlign: "center", border: "2px dashed var(--line-2)", background: "var(--ink)" }}>
-      <img src="/mascot.png" alt="" width={120} height={120} style={{ borderRadius: 30 }} />
-      <h3 style={{ margin: "14px 0 6px" }}>Sign in to scan</h3>
-      <p style={{ margin: 0, color: "var(--muted)" }}>Photo Scan needs an active subscription or scan credits. Your first purchase creates the account.</p>
-      <div className="hcta" style={{ justifyContent: "center" }}><Link className="btn pit" href="/checkout?product=scan&plan=weekly">Start · $5/week</Link><Link className="btn ghost" href="/account">I already have an account</Link></div>
-    </div>
-  );
+  if (!status.signedIn || !status.allowed) return <Paywall product="scan" title="Photograph it. Know the calories." benefits={["AI names every food and judges the portion", "Calories, protein, fat, carbs in seconds", "Checked against USDA, editable, saved to your diary"]} signedIn={status.signedIn} credits={{ n: 50, price: 9.99, label: "50 scans" }} />;
   return (
     <div className="calc">
       <div className="card cform">

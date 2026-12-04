@@ -622,3 +622,23 @@ body.noscroll{overflow:hidden}
 .card .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font:500 13px var(--mono);color:var(--fg-2)}
 .glyph.emo{font-size:20px;border-radius:12px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--line);line-height:1}
 .sidenav a.coinl i.emo{font-size:14px;background:none;box-shadow:none;width:20px;height:20px}
+
+/* ---- paywall ---- */
+.pw{max-width:520px;padding:26px 26px 22px;border-radius:24px;background:linear-gradient(180deg,var(--panel),var(--ink));box-shadow:inset 0 0 0 1px var(--line-2),0 30px 60px -40px rgba(0,0,0,.8);display:grid;gap:16px}
+.pwhead{display:flex;gap:16px;align-items:center}
+.pwhead img{width:72px;height:72px;border-radius:20px;flex:none}
+.pwhead h2{margin:4px 0 0;font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.pwlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pwlist li{display:flex;gap:10px;align-items:center;font:500 14.5px var(--sans);color:var(--fg-2)}
+.pwtick{width:22px;height:22px;border-radius:7px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;flex:none}
+.pwplans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pwplan{position:relative;border:0;border-radius:16px;padding:18px 14px 14px;background:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);color:var(--fg);display:grid;gap:2px;cursor:pointer;text-align:center}
+.pwplan b{font:800 30px var(--sans);letter-spacing:-.03em}
+.pwplan small{font:500 12px var(--mono);color:var(--muted)}
+.pwplan.on{box-shadow:inset 0 0 0 2px var(--gold);background:var(--raise)}
+.pwbadge{position:absolute;top:-10px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--gold);color:#012C1C}
+.pwcta{height:52px;justify-content:center;font-size:16px}
+.pwalt{text-align:center;font:500 13px var(--mono);color:var(--fg-2);text-decoration:underline;text-underline-offset:3px}
+.pwfine{margin:0;text-align:center;font:500 11.5px var(--mono);color:var(--muted)}
+.pwfine a{color:var(--gold)}
+@media (max-width:480px){.pw{padding:20px 16px}.pwhead h2{font-size:21px}.pwplan b{font-size:26px}}

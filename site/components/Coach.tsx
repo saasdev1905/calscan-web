@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Paywall } from "@/components/Paywall";
 
 interface Advice { ready: boolean; reason?: string; window: { from: string; to: string; loggedDays: number; weighIns: number }; avgIntake: number | null; weightStart: number | null; weightEnd: number | null; weeklyChange: number | null; expenditure: number | null; goalRate: number; currentTarget: number; suggestedTarget: number | null; delta: number | null; floor: number; explanation: string[] }
 interface State { signedIn: boolean; allowed: boolean; settings?: { sex: "f" | "m"; goal: "lose" | "maintain" | "gain"; floor?: number }; currentTarget?: number; advice?: Advice; history?: { day: string; from: number; to: number }[] }
@@ -15,14 +16,7 @@ export function Coach() {
   const apply = async (target: number) => { const r = await fetch("/api/v1/coach/apply", { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ target }) }); if (r.ok) { setMsg(`Target set to ${target} kcal. The diary uses it from today.`); try { const j = JSON.parse(localStorage.getItem("cs.diary") ?? "{}"); localStorage.setItem("cs.diary", JSON.stringify({ ...j, target })); } catch {} load(); } };
 
   if (!st) return <div className="card" style={{ padding: 24, color: "var(--muted)" }}>Loading…</div>;
-  if (!st.allowed) return (
-    <div className="card" style={{ padding: 28, maxWidth: 640 }}>
-      <div className="eyebrow" style={{ color: "#E2914D" }}>adaptive_coach · premium</div>
-      <h2 style={{ margin: "8px 0 6px" }}>{st.signedIn ? "Adaptive Coach is not on your account yet" : "Sign in to use the Adaptive Coach"}</h2>
-      <p style={{ margin: 0, color: "var(--muted)" }}>Calculators guess once. The coach reads your diary and weigh-ins every week, works out what your body actually burns, and moves your target in small, safe steps. $5 a week or $15 a month.</p>
-      <div style={{ display: "flex", gap: 8, marginTop: 16, flexWrap: "wrap" }}><Link className="btn gold" href="/checkout?product=coach&plan=monthly">Start monthly · $15</Link><Link className="btn pit" href="/checkout?product=coach&plan=weekly">Weekly · $5</Link>{!st.signedIn && <Link className="btn ghost" href="/account">Sign in</Link>}</div>
-    </div>
-  );
+  if (!st.allowed) return <Paywall product="coach" title="Calorie targets measured on you" benefits={["Reads your diary and weigh-ins weekly", "Finds what your body really burns", "Moves your target in safe steps"]} signedIn={st.signedIn} />;
   const a = st.advice!;
   return (
     <div className="plangrid">

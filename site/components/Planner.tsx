@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Shell";
 import { addToToday } from "@/lib/diary";
+import { Paywall } from "@/components/Paywall";
 
 type Slot = "breakfast" | "lunch" | "dinner" | "snack";
 interface Prefs { kcal: number; protein: number; diet: "none" | "vegetarian" | "vegan" | "pescatarian"; dairyFree: boolean; glutenFree: boolean; lowCarb: boolean; exclude: string[]; meals: 3 | 4; quick: boolean; leftovers: boolean }
@@ -63,14 +64,7 @@ export function Planner() {
   };
 
   if (!status) return <div className="card" style={{ padding: 24, color: "var(--muted)" }}>Loading…</div>;
-  if (!status.allowed) return (
-    <div className="card" style={{ padding: 28, maxWidth: 640 }}>
-      <div className="eyebrow" style={{ color: "#E2914D" }}>meal_planner · premium</div>
-      <h2 style={{ margin: "8px 0 6px" }}>{status.signedIn ? "Meal Planner is not on your account yet" : "Sign in to use the Meal Planner"}</h2>
-      <p style={{ margin: 0, color: "var(--muted)" }}>A 7-day plan built around your calories and protein, from real recipes and whole foods, with a grocery list and one-click swaps. $5 a week or $15 a month, cancel any time.</p>
-      <div style={{ display: "flex", gap: 8, marginTop: 16, flexWrap: "wrap" }}><Link className="btn gold" href="/checkout?product=planner&plan=monthly">Start monthly · $15</Link><Link className="btn pit" href="/checkout?product=planner&plan=weekly">Weekly · $5</Link>{!status.signedIn && <Link className="btn ghost" href="/account">Sign in</Link>}</div>
-    </div>
-  );
+  if (!status.allowed) return <Paywall product="planner" title="Your whole week, planned in one tap" benefits={["7 days matched to your calories and protein", "Grocery list by aisle", "Swap any meal, the day re-balances"]} signedIn={status.signedIn} />;
 
   const d = plan?.days.find((x) => x.day === day) ?? null;
   const aisles = plan ? [...new Set(plan.grocery.map((g) => g.aisle))] : [];
