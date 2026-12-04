@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { foodEmoji } from "@/lib/emoji";
 import { Icon } from "@/components/Shell";
 import type { ProductId } from "@/lib/me";
 
@@ -40,6 +41,18 @@ const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const MENUS = [["Greek yogurt, berries, granola", "Chicken, rice & broccoli bowl", "Salmon, sweet potato, asparagus"], ["Scrambled eggs on sourdough", "Tuna salad wrap", "Turkey & black bean chili"], ["Oatmeal with banana", "Chickpea & quinoa salad", "Steak, potato, green beans"], ["Chia pudding with mango", "Shrimp stir-fry, jasmine rice", "Lentil curry, basmati"], ["Cottage cheese & pineapple", "Chicken Caesar", "Cod, couscous, roasted veg"], ["Tofu scramble & toast", "Beef tacos", "Pork tenderloin & quinoa"], ["Pancakes, yogurt, strawberries", "Hummus & grilled veg pita", "Egg fried rice with edamame"]];
 const KCAL = [[480, 690, 720], [520, 640, 760], [430, 610, 850], [410, 700, 790], [360, 560, 720], [520, 640, 780], [540, 600, 720]];
 
+/** Scales its child down so the whole paywall fits the viewport: no scrolling to reach Continue, on any screen. */
+function FitBox({ children }: { children: React.ReactNode }) {
+  const outer = useRef<HTMLDivElement>(null), inner = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const fit = () => { const o = outer.current, i = inner.current; if (!o || !i) return; const s = Math.min(1, o.clientHeight / i.offsetHeight, o.clientWidth / i.offsetWidth); setScale(s > 0 ? s : 1); };
+    fit(); const ro = new ResizeObserver(fit); if (outer.current) ro.observe(outer.current); if (inner.current) ro.observe(inner.current); window.addEventListener("resize", fit);
+    return () => { ro.disconnect(); window.removeEventListener("resize", fit); };
+  }, []);
+  return <div ref={outer} className="fitbox"><div ref={inner} className="fitin" style={{ transform: `scale(${scale})` }}>{children}</div></div>;
+}
+
 function Stage({ product, step }: { product: ProductId; step: number }) {
   const [day, setDay] = useState(0);
   const [swapped, setSwapped] = useState(false);
@@ -58,8 +71,8 @@ function Stage({ product, step }: { product: ProductId; step: number }) {
       <div className="pst">
         <div className="psh"><b>Your week</b><span className="pspill">2,100 kcal · 130 g protein</span></div>
         <div className="psdays">{DAYS.map((d, i) => <button key={d} type="button" aria-pressed={i === day} onClick={() => setDay(i)}><b>{d}</b><small>{KCAL[i].reduce((a, b) => a + b, 0) + 190}</small></button>)}</div>
-        {meals.map((m, i) => <div key={m} className="psrow"><span className="psic"><Icon n={i === 0 ? "plate" : "chef"} size={13} /></span><span><b>{m}</b><small>{["Breakfast", "Lunch", "Dinner"][i]}</small></span><em>{k[i]} kcal</em></div>)}
-        <div className="psrow"><span className="psic"><Icon n="apple" size={13} /></span><span><b>Apple with almonds</b><small>Snack</small></span><em>190 kcal</em></div>
+        {meals.map((m, i) => <div key={m} className="psrow"><span className="psic psemo">{foodEmoji(["greek-yogurt", "chicken-breast", "salmon"][i])}</span><span><b>{m}</b><small>{["Breakfast", "Lunch", "Dinner"][i]}</small></span><em>{k[i]} kcal</em></div>)}
+        <div className="psrow"><span className="psic psemo">🍎</span><span><b>Apple with almonds</b><small>Snack</small></span><em>190 kcal</em></div>
         <div className="psfoot">Day total <b>{tot} kcal</b> · within 5% of target</div>
       </div>
     ) : (
@@ -81,14 +94,15 @@ function Stage({ product, step }: { product: ProductId; step: number }) {
         <div className="psh"><b>Last 3 weeks</b><span className="pspill">17 logged days · 7 weigh-ins</span></div>
         <div className="psmet"><div><small>Avg intake</small><b>1,980</b></div><div><small>Trend weight</small><b>83.8 → 82.5</b></div><div><small>Expenditure</small><b>2,330</b></div></div>
         <svg className="pssvg" viewBox="0 0 320 120" aria-hidden="true"><polyline points={`${path} 300,110 20,110`} fill="rgba(208,223,67,.12)" stroke="none" /><polyline points={path} fill="none" stroke="var(--gold)" strokeWidth="3" strokeLinejoin="round" />{pts.map((p, i) => <circle key={i} cx={20 + i * 56} cy={20 + (83.9 - p) * 60} r="4" fill="var(--gold)" />)}</svg>
-        <div className="psfoot">Weight slope −0.5 kg/week → your body used about <b>2,330 kcal/day</b></div>
+        <div className="psfoot">You burn <b>2,330 kcal/day</b> · measured</div>
       </div>
     ) : (
       <div className="pst">
         <div className="psh"><b>This week&apos;s read</b><span className="pspill">goal: lose 0.5 kg/wk</span></div>
-        <div className="psmet"><div><small>Current target</small><b>2,000</b></div><div><small>Suggested</small><b style={{ color: "var(--gold)" }}>1,850</b></div><div><small>Change</small><b>−150</b></div></div>
-        <ul className="psul"><li>Averaged 1,980 kcal; trend weight 83.8 → 82.5 kg.</li><li>Expenditure ≈ 2,330 kcal/day, measured on you.</li><li>Deficit for 0.5 kg/week → 1,780; capped at −150 per step; floor 1,500.</li></ul>
-        <span className="btn gold" style={{ height: 36, fontSize: 13, justifyContent: "center" }}>Apply 1,850 kcal as my target</span>
+        <div className="psarrow"><div><small>now</small><b>2,000</b></div><span>→</span><div className="hi"><small>new target</small><b>1,850</b></div></div>
+        <div className="psscale"><i style={{ left: "62%" }} /><i className="new" style={{ left: "52%" }} /><small style={{ left: "20%" }}>1,500 floor</small><small style={{ left: "80%" }}>2,330 burn</small></div>
+        <div className="psmet"><div><small>Avg intake</small><b>1,980</b></div><div><small>Weight / week</small><b>−0.5 kg</b></div><div><small>Step</small><b>−150</b></div></div>
+        <span className="btn gold" style={{ height: 36, fontSize: 13, justifyContent: "center" }}>Apply</span>
       </div>
     );
   }
@@ -154,18 +168,18 @@ export function Paywall({ product, signedIn, credits }: PaywallProps) {
     <div className="pw3" data-step={step}>
       <div className="pw3top"><span className="pw2prem">Premium</span><span>{c.name}</span><span className="pw3dots">{[0, 1, 2].map((i) => <i key={i} className={i <= step ? "on" : ""} />)}</span></div>
       {!last ? (
-        <div className="phone" key={`${product}-${step}`}>
+        <FitBox key={`${product}-${step}`}><div className="phone">
           <div className="phonebar"><i /><i /><i /></div>
           <div className="phonebody"><Stage product={product} step={step} /></div>
           <div className="phoneglow" />
-        </div>
+        </div></FitBox>
       ) : (
-        <div className="pwplans pw3plans">
+        <div className="pwplans pw3plans"><div className="pw3unlock">{c.unlock.map((u) => <span key={u}><Icon n="target" size={12} />{u}</span>)}</div>
           <button type="button" className={`pwplan${plan === "monthly" ? " on" : ""}`} aria-pressed={plan === "monthly"} onClick={() => setPlan("monthly")}><span className="pwbadge">Best value</span><b>$15</b><small>per month</small></button>
           <button type="button" className={`pwplan${plan === "weekly" ? " on" : ""}`} aria-pressed={plan === "weekly"} onClick={() => setPlan("weekly")}><b>$5</b><small>per week</small></button>
         </div>
       )}
-      <h2 className="pw3h">{last ? c.closer : cur!.title}</h2>
+      <h2 className="pw3h">{last ? `${c.name} Premium` : cur!.title}</h2>
       <div className="pw2act">
         {last
           ? <Link className="btn gold pwcta" href={`/checkout?product=${product}&plan=${plan}`}>{plan === "monthly" ? "Unlock · $15/month" : "Unlock · $5/week"}</Link>
