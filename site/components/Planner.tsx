@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Shell";
+import { addToToday } from "@/lib/diary";
 
 type Slot = "breakfast" | "lunch" | "dinner" | "snack";
 interface Prefs { kcal: number; protein: number; diet: "none" | "vegetarian" | "vegan" | "pescatarian"; dairyFree: boolean; glutenFree: boolean; lowCarb: boolean; exclude: string[]; meals: 3 | 4; quick: boolean; leftovers: boolean }
@@ -57,14 +58,8 @@ export function Planner() {
   const tick = (name: string) => { const t = { ...ticked, [name]: !ticked[name] }; setTicked(t); try { localStorage.setItem("cs.grocery", JSON.stringify(t)); } catch {} };
   const [added, setAdded] = useState<string | null>(null);
   const toDiary = (m: Meal) => {
-    try {
-      const day = new Date().toISOString().slice(0, 10);
-      const j = JSON.parse(localStorage.getItem("cs.diary") ?? "{}");
-      const entries = j.day === day ? j.entries ?? [] : [];
-      entries.push({ slug: m.kind === "recipe" ? "" : m.id, name: m.name, grams: m.items ? m.items.reduce((a, i) => a + i.grams, 0) : Math.round(m.servings * 350), kcal: m.nutrition.kcal ?? 0, protein: m.nutrition.protein ?? 0, fat: m.nutrition.fat ?? 0, carbs: m.nutrition.carbs ?? 0, t: Date.now() + Math.random() });
-      localStorage.setItem("cs.diary", JSON.stringify({ day, entries, target: j.target ?? prefs.kcal }));
-      setAdded(`${m.slot}-${m.id}`); setTimeout(() => setAdded(null), 2000);
-    } catch {}
+    addToToday([{ slug: m.kind === "recipe" ? "" : m.id, name: m.name, grams: m.items ? m.items.reduce((a, i) => a + i.grams, 0) : Math.round(m.servings * 350), kcal: m.nutrition.kcal ?? 0, protein: m.nutrition.protein ?? 0, fat: m.nutrition.fat ?? 0, carbs: m.nutrition.carbs ?? 0 }]);
+    setAdded(`${m.slot}-${m.id}`); setTimeout(() => setAdded(null), 2000);
   };
 
   if (!status) return <div className="card" style={{ padding: 24, color: "var(--muted)" }}>Loading…</div>;

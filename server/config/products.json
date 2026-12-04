@@ -32,7 +32,7 @@
       "name": "CalScan Adaptive Coach",
       "weekly": 500,
       "monthly": 1500,
-      "available": false
+      "available": true
     },
     "recipes": {
       "name": "CalScan Recipe Pro",
@@ -56,7 +56,7 @@
           "price": 299
         }
       ],
-      "available": false
+      "available": true
     }
   }
 }

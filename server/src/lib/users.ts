@@ -54,6 +54,7 @@ export class UserStore {
   }
   save(u: User) { this.index(u); this.dirty = true; }
   count() { return this.users.size; }
+  all(): User[] { return [...this.users.values()]; }
 
   static normEmail(e: string) { return e.trim().toLowerCase(); }
   byId(id: string) { return this.users.get(id) ?? null; }

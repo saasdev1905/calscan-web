@@ -14,6 +14,9 @@ import { scanRoutes } from "./routes/scan.js";
 import { Planner } from "./lib/planner.js";
 import { plannerRoutes } from "./routes/planner.js";
 import { cookbookRoutes } from "./routes/cookbook.js";
+import { DiaryStore } from "./lib/diary.js";
+import { insightRoutes } from "./routes/insights.js";
+import { makeMailer } from "./lib/mail.js";
 
 function bearerIs(req: FastifyRequest, token: string): boolean {
   if (!token) return false;
@@ -64,6 +67,7 @@ export async function buildApp(engine: Engine, opts: { logger?: boolean } = {}) 
   const planner = new Planner(env.dataDir, () => engine.foods(), () => engine.recipes());
   await app.register(plannerRoutes, { users, planner });
   await app.register(cookbookRoutes, { users, dataDir: env.dataDir });
+  await app.register(insightRoutes, { users, diary: new DiaryStore(env.dataDir), mailer: makeMailer({ resendKey: env.resendKey, from: env.mailFrom, log: app.log }), siteOrigin: env.siteOrigin });
   app.addHook("onClose", async () => users.flush());
 
   // Product lookups and searches can reach upstream: cap each visitor.

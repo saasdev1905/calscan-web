@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { FoodLite } from "@/lib/api";
 import { fmt } from "@/lib/format";
+import { addToToday } from "@/lib/diary";
 
 const ACT: [number, string][] = [[1.2, "Sedentary (desk job, little exercise)"], [1.375, "Light (1–3 days a week)"], [1.55, "Moderate (3–5 days a week)"], [1.725, "Active (6–7 days a week)"], [1.9, "Very active (physical job + training)"]];
 
@@ -183,7 +184,7 @@ export function RecipeCalc({ foods }: { foods: FoodLite[] }) {
   };
   const openSaved = (r: CookRecipe) => { setName(r.name); setServings(r.servings); setText(r.lines.map((l) => l.line).join("\n")); setEditing(r.id); setRes(r.lines.map((l) => { const p = parseLine(l.line, foods); return { ...p, grams: l.grams, custom: l.custom ?? null }; })); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const del = async (id: string) => { await cb(`/${id}`, { method: "DELETE" }); if (editing === id) setEditing(null); loadPro(); };
-  const toDiary = (r: CookRecipe) => { try { const day = new Date().toISOString().slice(0, 10); const j = JSON.parse(localStorage.getItem("cs.diary") ?? "{}"); const entries = j.day === day ? j.entries ?? [] : []; entries.push({ slug: "", name: `${r.name} (1 serving)`, grams: Math.round(r.lines.reduce((a, l) => a + l.grams, 0) / r.servings), kcal: r.perServing.kcal, protein: r.perServing.protein, fat: r.perServing.fat, carbs: r.perServing.carbs, t: Date.now() + Math.random() }); localStorage.setItem("cs.diary", JSON.stringify({ day, entries, target: j.target ?? 2000 })); setMsg(`${r.name} added to today's diary.`); } catch {} };
+  const toDiary = (r: CookRecipe) => { addToToday([{ slug: "", name: `${r.name} (1 serving)`, grams: Math.round(r.lines.reduce((a, l) => a + l.grams, 0) / r.servings), kcal: r.perServing.kcal, protein: r.perServing.protein, fat: r.perServing.fat, carbs: r.perServing.carbs }]); setMsg(`${r.name} added to today's diary.`); };
   const left = pro?.subscribed && pro.quota ? Math.max(0, pro.quota - pro.used) : null;
   return (
     <div className="calc">

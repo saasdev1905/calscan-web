@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { fmt } from "@/lib/format";
+import { addToToday } from "@/lib/diary";
 
 interface Item { name: string; grams: number; per100g: { kcal?: number; protein?: number; fat?: number; carbs?: number; fiber?: number; sugar?: number; sodium?: number }; confidence: number; slug: string | null; source: "usda" | "model" }
 interface Scan { id: string; createdAt: number; items: Item[]; totals: Record<string, number>; note: string; image: string | null }
@@ -55,14 +56,8 @@ export function Scanner() {
   const saveEdits = async () => { if (!scan) return; await fetch(`/api/v1/scan/${scan.id}`, { method: "PUT", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ items }) }); };
   const toDiary = async () => {
     await saveEdits();
-    try {
-      const day = new Date().toISOString().slice(0, 10);
-      const j = JSON.parse(localStorage.getItem("cs.diary") ?? "{}");
-      const entries = j.day === day ? j.entries ?? [] : [];
-      for (const it of items) entries.push({ slug: it.slug ?? "", name: it.name, grams: it.grams, kcal: ((it.per100g.kcal ?? 0) * it.grams) / 100, protein: ((it.per100g.protein ?? 0) * it.grams) / 100, fat: ((it.per100g.fat ?? 0) * it.grams) / 100, carbs: ((it.per100g.carbs ?? 0) * it.grams) / 100, t: Date.now() + Math.random() });
-      localStorage.setItem("cs.diary", JSON.stringify({ day, entries, target: j.target ?? 2000 }));
-      setSaved(true);
-    } catch {}
+    addToToday(items.map((it) => ({ slug: it.slug ?? "", name: it.name, grams: it.grams, kcal: ((it.per100g.kcal ?? 0) * it.grams) / 100, protein: ((it.per100g.protein ?? 0) * it.grams) / 100, fat: ((it.per100g.fat ?? 0) * it.grams) / 100, carbs: ((it.per100g.carbs ?? 0) * it.grams) / 100 })));
+    setSaved(true);
   };
   const t = tot(items);
 
