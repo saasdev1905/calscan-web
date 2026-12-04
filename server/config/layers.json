@@ -5,17 +5,37 @@
     "enabled": true,
     "provider": "usda",
     "refreshSec": 604800,
-    "options": { "pauseMs": 1200, "dataTypes": ["Foundation", "SR Legacy"] },
-    "_alternatives": ["usda", "demo"],
+    "options": {
+      "pauseMs": 1200,
+      "dataTypes": [
+        "Foundation",
+        "SR Legacy"
+      ]
+    },
+    "_alternatives": [
+      "usda",
+      "demo"
+    ],
     "_note": "Tier 1: the curated whole foods in config/foods.json. Each is looked up once on USDA FoodData Central (free, 1,000 calls an hour per key), nutrients per 100 g and USDA portions are stored, then refreshed weekly. Visitors never trigger a USDA call."
   },
   "products": {
     "tier": "free",
     "enabled": true,
     "provider": "openfoodfacts",
-    "cacheSec": { "product": 2592000, "search": 86400 },
-    "options": { "minNutrients": 8, "minScans": 50, "maxAgeDays": 730, "seedBarcodes": "config/products-seed.json" },
-    "_alternatives": ["openfoodfacts", "demo"],
+    "cacheSec": {
+      "product": 2592000,
+      "search": 86400
+    },
+    "options": {
+      "minNutrients": 8,
+      "minScans": 50,
+      "maxAgeDays": 730,
+      "seedBarcodes": "config/products-seed.json"
+    },
+    "_alternatives": [
+      "openfoodfacts",
+      "demo"
+    ],
     "_note": "Tier 3: packaged products from Open Food Facts (free). A product gets a page only when it has a photo, at least minNutrients values, was edited within maxAgeDays and has minScans scans. Seeds are fetched at start; anything else is fetched on first visit and kept for 30 days."
   },
   "recipes": {
@@ -23,15 +43,24 @@
     "enabled": true,
     "provider": "mealdb",
     "refreshSec": 86400,
-    "options": { "pauseMs": 400 },
-    "_alternatives": ["mealdb", "spoonacular", "demo"],
+    "options": {
+      "pauseMs": 400
+    },
+    "_alternatives": [
+      "mealdb",
+      "spoonacular",
+      "demo"
+    ],
     "_upgrade": "Paid: set provider to spoonacular and SPOONACULAR_API_KEY in .env for a larger catalogue with nutrition per recipe."
   },
   "restaurants": {
-    "tier": "free",
     "enabled": true,
-    "provider": "config",
-    "_note": "Tier 2: our own database built from the chains' official nutrition PDFs, one JSON per chain in config/restaurants/. Add a file, restart, the pages appear."
+    "provider": "usda",
+    "refreshSec": 604800,
+    "options": {
+      "pauseMs": 1200
+    },
+    "_note": "Tier 2: chain menus from USDA FoodData Central (SR Legacy fast-food/restaurant items, per actual serving), list in config/chains.json; a hand-made config/restaurants/<slug>.json (from a chain's own PDF) overrides the USDA one. Weekly refresh."
   },
   "brief": {
     "tier": "free",
@@ -43,9 +72,22 @@
     "tier": "pro",
     "enabled": true,
     "provider": "anthropic",
-    "_alternatives": ["anthropic", "demo"],
+    "_alternatives": [
+      "anthropic",
+      "demo"
+    ],
     "_note": "Pro: photo of a meal -> foods, portions, calories and macros, priced with the USDA foods. Needs ANTHROPIC_API_KEY (model SCAN_MODEL, default claude-sonnet-5-5); without a key it returns a demo plate. One credit per scan unless subscribed."
   },
-  "planner": { "tier": "pro", "enabled": false, "provider": "internal", "_note": "Pro: weekly meal plan + grocery list from the recipes and foods layers. Phase 4." },
-  "coach": { "tier": "pro", "enabled": false, "provider": "internal", "_note": "Pro: adaptive calorie target from the diary's weight trend. Phase 4." }
+  "planner": {
+    "tier": "pro",
+    "enabled": false,
+    "provider": "internal",
+    "_note": "Pro: weekly meal plan + grocery list from the recipes and foods layers. Phase 4."
+  },
+  "coach": {
+    "tier": "pro",
+    "enabled": false,
+    "provider": "internal",
+    "_note": "Pro: adaptive calorie target from the diary's weight trend. Phase 4."
+  }
 }

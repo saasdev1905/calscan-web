@@ -22,11 +22,11 @@ export interface UsdaHit { fdcId: number; description: string; dataType: string 
 export const searchable = (q: string) => q.replace(/["/%:()[\]{}^~*?!\\]/g, " ").replace(/\s+/g, " ").trim();
 const canon = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-export async function usdaSearch(key: string, query: string, dataTypes: string[]): Promise<UsdaHit[]> {
+export async function usdaSearch(key: string, query: string, dataTypes: string[], pageSize = 10): Promise<UsdaHit[]> {
   query = searchable(query);
   const r = await fetchJson<{ foods?: { fdcId: number; description: string; dataType: string }[] }>(`${BASE}/foods/search?api_key=${encodeURIComponent(key)}`, {
     method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ query, dataType: dataTypes, pageSize: 10 }),
+    body: JSON.stringify({ query, dataType: dataTypes, pageSize }),
   });
   return (r.foods ?? []).map((f) => ({ fdcId: f.fdcId, description: f.description, dataType: f.dataType }));
 }

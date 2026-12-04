@@ -57,7 +57,7 @@ export const getProductSearch = (q: string) => get<{ data: Product[] }>(`/v1/pro
 export const getProductIndex = () => get<{ data: string[] }>("/v1/products-index", 3600);
 export const getRecipes = (q = "") => get<{ data: RecipeLite[]; total: number }>(`/v1/recipes${q}`, 600);
 export const getRecipe = (slug: string) => get<{ data: Recipe; related: RecipeLite[] }>(`/v1/recipes/${encodeURIComponent(slug)}`, 600);
-export const getRestaurants = () => get<{ data: Omit<Restaurant, "items">[] }>("/v1/restaurants", 3600);
+export const getRestaurants = () => get<{ data: (Omit<Restaurant, "items"> & { items: number })[] }>("/v1/restaurants", 3600);
 export const getRestaurant = (slug: string) => get<{ data: Restaurant }>(`/v1/restaurants/${encodeURIComponent(slug)}`, 3600);
 
 /** Barcode is the last run of digits in a product slug. */

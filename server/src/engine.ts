@@ -5,6 +5,7 @@ import { ImageStore } from "./lib/images.js";
 import { CONFIG_DIR, env, loadLayers, readJson, type LayerConfig } from "./lib/config.js";
 import { sleep } from "./lib/http.js";
 import type { Food, FoodLite, Nutrients, Portion, Product, Recipe, Restaurant, SearchHit, Sector, SectorId } from "./lib/types.js";
+import { fetchChain, type Chain } from "./providers/usdaRestaurants.js";
 import { estimateRecipe } from "./lib/recipeNutrition.js";
 import { pickHit, qualityScore, usdaFood, usdaSearch } from "./providers/usda.js";
 import { offProduct, offSearch, toProduct, type OffRules } from "./providers/openfoodfacts.js";
@@ -35,7 +36,8 @@ export class Engine {
   private running = new Set<string>();
   private curated: CuratedFood[] = [];
   private sectors: Sector[] = [];
-  private restaurants: Restaurant[] = [];
+  /** hand-made chains (config/restaurants/*.json); they override the USDA-built ones with the same slug */
+  private restaurantFiles: Restaurant[] = [];
   /** foodSlug -> brief text, persisted */
   private briefs = new Map<string, string>();
   private briefsToday = { day: "", n: 0 };
@@ -49,7 +51,7 @@ export class Engine {
     this.indexNow = new IndexNow(env.indexNowKey, env.indexNowEnabled, env.siteOrigin, log);
     this.curated = readJson<{ foods: CuratedFood[] }>("foods.json").foods;
     this.sectors = readJson<Sector[]>("sectors.json");
-    this.restaurants = loadRestaurants();
+    this.restaurantFiles = loadRestaurants();
     this.loadJson("briefs.json", (o: Record<string, string>) => { for (const [k, v] of Object.entries(o)) this.briefs.set(k, v); });
     this.loadJson("searches.json", (o: Record<string, number>) => { for (const [k, v] of Object.entries(o)) this.searches.set(k, v); });
   }
@@ -84,6 +86,7 @@ export class Engine {
     const L = this.layers;
     if (L.foods?.enabled) every("foods", L.foods.refreshSec ?? 604800, () => this.refreshFoods());
     if (L.recipes?.enabled) every("recipes", L.recipes.refreshSec ?? 86400, () => this.refreshRecipes());
+    if (L.restaurants?.enabled && L.restaurants.provider === "usda") every("restaurants", L.restaurants.refreshSec ?? 604800, () => this.refreshRestaurants());
     if (L.products?.enabled && L.products.provider !== "demo") every("products-seed", 86400, () => this.seedProducts());
     if (L.products?.provider === "demo") this.cache.set("products:index", demo.DEMO_PRODUCTS.map((p) => p.slug), "demo");
     for (const p of demo.DEMO_PRODUCTS) if (L.products?.provider === "demo") this.cache.set(`product:${p.barcode}`, p, "demo");
@@ -258,9 +261,34 @@ export class Engine {
   recipes(): Recipe[] { return this.cache.get<Recipe[]>("recipes").data ?? []; }
   recipe(slug: string): Recipe | null { return this.recipes().find((r) => r.slug === slug) ?? null; }
 
-  // ---------- restaurants (tier 2, our own files) ----------
-  restaurantList(): Omit<Restaurant, "items">[] { return this.restaurants.map(({ items, ...r }) => r); }
+  // ---------- restaurants (tier 2: USDA-built chains + our own files) ----------
+  private get restaurants(): Restaurant[] {
+    const built = this.cache.get<Restaurant[]>("restaurants").data ?? [];
+    const own = new Set(this.restaurantFiles.map((r) => r.slug));
+    return [...this.restaurantFiles, ...built.filter((r) => !own.has(r.slug))].sort((a, b) => a.name.localeCompare(b.name));
+  }
+  restaurantList(): (Omit<Restaurant, "items"> & { items: number })[] { return this.restaurants.map(({ items, ...r }) => ({ ...r, items: items.length })); }
   restaurant(slug: string): Restaurant | null { return this.restaurants.find((r) => r.slug === slug) ?? null; }
+
+  /** One chain at a time, publishing after each so pages appear as they are built; weekly refresh. */
+  private async refreshRestaurants() {
+    const cfg = this.layers.restaurants;
+    const chains = readJson<{ chains: Chain[] }>("chains.json").chains;
+    const prev = new Map((this.cache.get<Restaurant[]>("restaurants").data ?? []).map((r) => [r.slug, r]));
+    const fresh = (r?: Restaurant) => r && Date.now() - Date.parse(r.updatedAt) < (cfg.refreshSec ?? 604800) * 1000;
+    const out: Restaurant[] = [];
+    for (const c of chains) {
+      const old = prev.get(c.slug);
+      if (fresh(old)) { out.push(old!); continue; }
+      const r = await fetchChain(env.usdaKey, c, cfg.options?.pauseMs ?? 1200, this.log);
+      if (r) out.push(r); else if (old) out.push(old);
+      this.cache.set("restaurants", [...out, ...[...prev.values()].filter((p) => !out.some((o) => o.slug === p.slug))], "usda");
+      this.cache.saveSnapshot();
+      this.indexNow.add(out.map((x) => `/restaurants/${x.slug}`));
+    }
+    this.cache.set("restaurants", out, "usda");
+    this.log.info({ chains: out.length, items: out.reduce((a, r) => a + r.items.length, 0) }, "restaurants refreshed");
+  }
 
   // ---------- search ----------
   search(q: string, limit = 8): SearchHit[] {

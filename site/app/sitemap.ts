@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getFoods, getProductIndex, getRecipes, getRestaurants, getSectors, soft, SITE_URL } from "@/lib/api";
+import { getFoods, getProductIndex, getRecipes, getRestaurant, getRestaurants, getSectors, soft, SITE_URL } from "@/lib/api";
 import { CALCS } from "@/lib/calculators";
 import { PRODUCTS } from "@/lib/products";
 // If the API is down this throws, and Next keeps serving the last good sitemap.
@@ -12,6 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const recipes = (await soft(getRecipes()))?.data ?? [];
   const products = (await soft(getProductIndex()))?.data ?? [];
   const restaurants = (await soft(getRestaurants()))?.data ?? [];
+  const menuItems: { r: string; i: string; at: string }[] = [];
+  for (const r of restaurants) { const full = await soft(getRestaurant(r.slug)); for (const i of full?.data.items ?? []) menuItems.push({ r: r.slug, i: i.slug, at: r.updatedAt }); }
   const now = new Date();
   const u = (path: string, o: Partial<MetadataRoute.Sitemap[number]> = {}) => ({ url: `${SITE_URL}${path}`, lastModified: now, ...o });
   // Popular pairs: the first 40 foods against their nearest sector neighbours, one canonical order each
@@ -34,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...recipes.map((r) => u(`/recipes/${r.slug}`, { lastModified: new Date(r.updatedAt), changeFrequency: "monthly", priority: r.nutrition ? 0.6 : 0.4 })),
     u("/restaurants", { changeFrequency: "weekly", priority: 0.7 }),
     ...restaurants.map((r) => u(`/restaurants/${r.slug}`, { lastModified: new Date(r.updatedAt), changeFrequency: "monthly", priority: 0.7 })),
+    ...menuItems.map((m) => u(`/restaurants/${m.r}/${m.i}`, { lastModified: new Date(m.at), changeFrequency: "monthly", priority: 0.6 })),
     u("/calculators", { changeFrequency: "monthly", priority: 0.8 }),
     ...CALCS.map((c) => u(`/calculators/${c.slug}`, { changeFrequency: "monthly", priority: 0.8 })),
     u("/diary", { changeFrequency: "monthly", priority: 0.5 }),

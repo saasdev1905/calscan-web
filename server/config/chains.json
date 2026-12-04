@@ -1,0 +1,227 @@
+{
+  "_readme": "Restaurant chains whose menu items are published in USDA FoodData Central (SR Legacy, food group 'Fast Foods' / 'Restaurant Foods'). The server searches each `query`, keeps items whose description starts with it, reads the lab-measured per-100 g values and the item weight, and builds one restaurant page per chain. Chains that return no items are skipped silently. A hand-made config/restaurants/<slug>.json (from a chain's own nutrition PDF) overrides the USDA set for that slug.",
+  "chains": [
+    {
+      "slug": "mcdonalds",
+      "name": "McDonald's",
+      "query": "McDONALD'S",
+      "country": "US"
+    },
+    {
+      "slug": "burger-king",
+      "name": "Burger King",
+      "query": "BURGER KING",
+      "country": "US"
+    },
+    {
+      "slug": "wendys",
+      "name": "Wendy's",
+      "query": "WENDY'S",
+      "country": "US"
+    },
+    {
+      "slug": "taco-bell",
+      "name": "Taco Bell",
+      "query": "TACO BELL",
+      "country": "US"
+    },
+    {
+      "slug": "subway",
+      "name": "Subway",
+      "query": "SUBWAY",
+      "country": "US"
+    },
+    {
+      "slug": "kfc",
+      "name": "KFC",
+      "query": "KFC",
+      "country": "US"
+    },
+    {
+      "slug": "pizza-hut",
+      "name": "Pizza Hut",
+      "query": "PIZZA HUT",
+      "country": "US"
+    },
+    {
+      "slug": "dominos",
+      "name": "Domino's",
+      "query": "DOMINO'S",
+      "country": "US"
+    },
+    {
+      "slug": "papa-johns",
+      "name": "Papa John's",
+      "query": "PAPA JOHN'S",
+      "country": "US"
+    },
+    {
+      "slug": "little-caesars",
+      "name": "Little Caesars",
+      "query": "LITTLE CAESARS",
+      "country": "US"
+    },
+    {
+      "slug": "chick-fil-a",
+      "name": "Chick-fil-A",
+      "query": "CHICK-FIL-A",
+      "country": "US"
+    },
+    {
+      "slug": "popeyes",
+      "name": "Popeyes",
+      "query": "POPEYES",
+      "country": "US"
+    },
+    {
+      "slug": "arbys",
+      "name": "Arby's",
+      "query": "ARBY'S",
+      "country": "US"
+    },
+    {
+      "slug": "sonic",
+      "name": "Sonic Drive-In",
+      "query": "SONIC",
+      "country": "US"
+    },
+    {
+      "slug": "jack-in-the-box",
+      "name": "Jack in the Box",
+      "query": "JACK IN THE BOX",
+      "country": "US"
+    },
+    {
+      "slug": "dairy-queen",
+      "name": "Dairy Queen",
+      "query": "DAIRY QUEEN",
+      "country": "US"
+    },
+    {
+      "slug": "applebees",
+      "name": "Applebee's",
+      "query": "APPLEBEE'S",
+      "country": "US"
+    },
+    {
+      "slug": "dennys",
+      "name": "Denny's",
+      "query": "DENNY'S",
+      "country": "US"
+    },
+    {
+      "slug": "cracker-barrel",
+      "name": "Cracker Barrel",
+      "query": "CRACKER BARREL",
+      "country": "US"
+    },
+    {
+      "slug": "olive-garden",
+      "name": "Olive Garden",
+      "query": "OLIVE GARDEN",
+      "country": "US"
+    },
+    {
+      "slug": "carrabbas",
+      "name": "Carrabba's Italian Grill",
+      "query": "CARRABBA'S",
+      "country": "US"
+    },
+    {
+      "slug": "tgi-fridays",
+      "name": "TGI Fridays",
+      "query": "T.G.I. FRIDAY'S",
+      "country": "US"
+    },
+    {
+      "slug": "on-the-border",
+      "name": "On The Border",
+      "query": "ON THE BORDER",
+      "country": "US"
+    },
+    {
+      "slug": "chilis",
+      "name": "Chili's",
+      "query": "CHILI'S",
+      "country": "US"
+    },
+    {
+      "slug": "red-lobster",
+      "name": "Red Lobster",
+      "query": "RED LOBSTER",
+      "country": "US"
+    },
+    {
+      "slug": "outback",
+      "name": "Outback Steakhouse",
+      "query": "OUTBACK",
+      "country": "US"
+    },
+    {
+      "slug": "ihop",
+      "name": "IHOP",
+      "query": "IHOP",
+      "country": "US"
+    },
+    {
+      "slug": "panera",
+      "name": "Panera Bread",
+      "query": "PANERA",
+      "country": "US"
+    },
+    {
+      "slug": "starbucks",
+      "name": "Starbucks",
+      "query": "STARBUCKS",
+      "country": "US"
+    },
+    {
+      "slug": "dunkin",
+      "name": "Dunkin'",
+      "query": "DUNKIN'",
+      "country": "US"
+    },
+    {
+      "slug": "chipotle",
+      "name": "Chipotle",
+      "query": "CHIPOTLE",
+      "country": "US"
+    },
+    {
+      "slug": "panda-express",
+      "name": "Panda Express",
+      "query": "PANDA EXPRESS",
+      "country": "US"
+    },
+    {
+      "slug": "five-guys",
+      "name": "Five Guys",
+      "query": "FIVE GUYS",
+      "country": "US"
+    },
+    {
+      "slug": "in-n-out",
+      "name": "In-N-Out Burger",
+      "query": "IN-N-OUT",
+      "country": "US"
+    },
+    {
+      "slug": "shake-shack",
+      "name": "Shake Shack",
+      "query": "SHAKE SHACK",
+      "country": "US"
+    },
+    {
+      "slug": "whataburger",
+      "name": "Whataburger",
+      "query": "WHATABURGER",
+      "country": "US"
+    },
+    {
+      "slug": "culvers",
+      "name": "Culver's",
+      "query": "CULVER'S",
+      "country": "US"
+    }
+  ]
+}
