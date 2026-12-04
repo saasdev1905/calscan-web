@@ -26,7 +26,7 @@
       "name": "CalScan Meal Planner",
       "weekly": 500,
       "monthly": 1500,
-      "available": false
+      "available": true
     },
     "coach": {
       "name": "CalScan Adaptive Coach",

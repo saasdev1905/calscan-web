@@ -1,0 +1,1339 @@
+{
+  "_readme": "Template meals built from curated foods (config/foods.json slugs) for the Meal Planner. Grams are for one serving. Nutrition is computed live from the food database so it stays in step with USDA. tags: vegetarian, vegan, pescatarian (implied by vegetarian/vegan), dairy-free, gluten-free, quick (<=10 min), low-carb, high-protein are derived from the numbers; only diet tags need listing.",
+  "meals": [
+    {
+      "id": "oats-banana-pb",
+      "name": "Oatmeal with banana and peanut butter",
+      "slot": "breakfast",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "oats",
+          "grams": 50
+        },
+        {
+          "slug": "banana",
+          "grams": 118
+        },
+        {
+          "slug": "peanut-butter",
+          "grams": 16
+        },
+        {
+          "slug": "oat-milk",
+          "grams": 240
+        }
+      ],
+      "steps": [
+        "Cook the oats in the oat milk for 4–5 minutes.",
+        "Top with sliced banana and a spoon of peanut butter."
+      ]
+    },
+    {
+      "id": "greek-yogurt-berries-granola",
+      "name": "Greek yogurt with berries and granola",
+      "slot": "breakfast",
+      "tags": [
+        "vegetarian",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "greek-yogurt",
+          "grams": 200
+        },
+        {
+          "slug": "blueberries",
+          "grams": 75
+        },
+        {
+          "slug": "granola",
+          "grams": 40
+        },
+        {
+          "slug": "honey",
+          "grams": 10
+        }
+      ],
+      "steps": [
+        "Spoon the yogurt into a bowl, add berries, granola and a drizzle of honey."
+      ]
+    },
+    {
+      "id": "scrambled-eggs-toast-avocado",
+      "name": "Scrambled eggs on sourdough with avocado",
+      "slot": "breakfast",
+      "tags": [
+        "vegetarian",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "egg",
+          "grams": 100
+        },
+        {
+          "slug": "sourdough-bread",
+          "grams": 60
+        },
+        {
+          "slug": "avocado",
+          "grams": 50
+        },
+        {
+          "slug": "butter",
+          "grams": 7
+        }
+      ],
+      "steps": [
+        "Scramble two eggs in butter over low heat.",
+        "Toast the sourdough, mash the avocado on top, add the eggs and black pepper."
+      ]
+    },
+    {
+      "id": "cottage-cheese-pineapple",
+      "name": "Cottage cheese with pineapple and walnuts",
+      "slot": "breakfast",
+      "tags": [
+        "vegetarian",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "cottage-cheese",
+          "grams": 200
+        },
+        {
+          "slug": "pineapple",
+          "grams": 120
+        },
+        {
+          "slug": "walnuts",
+          "grams": 15
+        }
+      ],
+      "steps": [
+        "Combine in a bowl. That is it."
+      ]
+    },
+    {
+      "id": "egg-white-veg-omelette",
+      "name": "Egg-white omelette with spinach and feta",
+      "slot": "breakfast",
+      "tags": [
+        "vegetarian",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "egg-white",
+          "grams": 180
+        },
+        {
+          "slug": "spinach",
+          "grams": 60
+        },
+        {
+          "slug": "feta",
+          "grams": 30
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 5
+        }
+      ],
+      "steps": [
+        "Wilt the spinach in oil, pour over the egg whites, crumble feta on top and fold."
+      ]
+    },
+    {
+      "id": "chia-pudding",
+      "name": "Chia pudding with mango",
+      "slot": "breakfast",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "gluten-free"
+      ],
+      "items": [
+        {
+          "slug": "chia-seeds",
+          "grams": 30
+        },
+        {
+          "slug": "almond-milk",
+          "grams": 240
+        },
+        {
+          "slug": "mango",
+          "grams": 120
+        },
+        {
+          "slug": "maple-syrup",
+          "grams": 10
+        }
+      ],
+      "steps": [
+        "Stir chia into the milk with maple syrup, chill overnight.",
+        "Top with diced mango."
+      ]
+    },
+    {
+      "id": "protein-pancakes",
+      "name": "Pancakes with Greek yogurt and strawberries",
+      "slot": "breakfast",
+      "tags": [
+        "vegetarian"
+      ],
+      "items": [
+        {
+          "slug": "pancakes",
+          "grams": 120
+        },
+        {
+          "slug": "greek-yogurt",
+          "grams": 120
+        },
+        {
+          "slug": "strawberries",
+          "grams": 100
+        },
+        {
+          "slug": "maple-syrup",
+          "grams": 15
+        }
+      ],
+      "steps": [
+        "Stack the pancakes, add yogurt, berries and syrup."
+      ]
+    },
+    {
+      "id": "bagel-cream-cheese-smoked",
+      "name": "Bagel with cream cheese and smoked salmon",
+      "slot": "breakfast",
+      "tags": [
+        "pescatarian",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "bagel",
+          "grams": 95
+        },
+        {
+          "slug": "cream-cheese",
+          "grams": 30
+        },
+        {
+          "slug": "salmon",
+          "grams": 60
+        },
+        {
+          "slug": "cucumber",
+          "grams": 40
+        }
+      ],
+      "steps": [
+        "Toast and split the bagel, spread the cream cheese, layer salmon and cucumber."
+      ]
+    },
+    {
+      "id": "tofu-scramble",
+      "name": "Tofu scramble with peppers and toast",
+      "slot": "breakfast",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "tofu",
+          "grams": 150
+        },
+        {
+          "slug": "bell-pepper",
+          "grams": 80
+        },
+        {
+          "slug": "onion",
+          "grams": 40
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 7
+        },
+        {
+          "slug": "whole-wheat-bread",
+          "grams": 60
+        }
+      ],
+      "steps": [
+        "Crumble the tofu into a hot pan with oil, peppers and onion; season with turmeric, salt and pepper.",
+        "Serve on toast."
+      ]
+    },
+    {
+      "id": "cornflakes-milk-banana",
+      "name": "Cornflakes with milk and banana",
+      "slot": "breakfast",
+      "tags": [
+        "vegetarian",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "cornflakes",
+          "grams": 40
+        },
+        {
+          "slug": "milk-2-percent",
+          "grams": 240
+        },
+        {
+          "slug": "banana",
+          "grams": 100
+        }
+      ],
+      "steps": [
+        "Pour, slice, eat."
+      ]
+    },
+    {
+      "id": "chicken-rice-broccoli",
+      "name": "Chicken, rice and broccoli bowl",
+      "slot": "main",
+      "tags": [
+        "dairy-free",
+        "gluten-free"
+      ],
+      "items": [
+        {
+          "slug": "chicken-breast",
+          "grams": 150
+        },
+        {
+          "slug": "brown-rice",
+          "grams": 180
+        },
+        {
+          "slug": "broccoli",
+          "grams": 120
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 7
+        }
+      ],
+      "steps": [
+        "Season and pan-cook the chicken 6 minutes a side.",
+        "Steam the broccoli, serve over rice with a little olive oil and lemon."
+      ]
+    },
+    {
+      "id": "salmon-sweet-potato-asparagus",
+      "name": "Baked salmon with sweet potato and asparagus",
+      "slot": "main",
+      "tags": [
+        "pescatarian",
+        "dairy-free",
+        "gluten-free"
+      ],
+      "items": [
+        {
+          "slug": "salmon",
+          "grams": 150
+        },
+        {
+          "slug": "sweet-potato",
+          "grams": 200
+        },
+        {
+          "slug": "asparagus",
+          "grams": 100
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 8
+        }
+      ],
+      "steps": [
+        "Roast the sweet potato wedges 25 minutes at 200 °C.",
+        "Add salmon and asparagus for the last 12 minutes."
+      ]
+    },
+    {
+      "id": "tuna-salad-wrap",
+      "name": "Tuna salad wrap",
+      "slot": "main",
+      "tags": [
+        "pescatarian",
+        "dairy-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "tuna",
+          "grams": 120
+        },
+        {
+          "slug": "tortilla",
+          "grams": 60
+        },
+        {
+          "slug": "lettuce",
+          "grams": 40
+        },
+        {
+          "slug": "tomato",
+          "grams": 60
+        },
+        {
+          "slug": "mayonnaise",
+          "grams": 15
+        }
+      ],
+      "steps": [
+        "Mix tuna with mayo, pile onto the tortilla with lettuce and tomato, roll."
+      ]
+    },
+    {
+      "id": "turkey-chili-bowl",
+      "name": "Turkey and black bean chili",
+      "slot": "main",
+      "tags": [
+        "dairy-free",
+        "gluten-free"
+      ],
+      "items": [
+        {
+          "slug": "ground-turkey",
+          "grams": 150
+        },
+        {
+          "slug": "black-beans",
+          "grams": 130
+        },
+        {
+          "slug": "tomato",
+          "grams": 150
+        },
+        {
+          "slug": "onion",
+          "grams": 60
+        },
+        {
+          "slug": "bell-pepper",
+          "grams": 80
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 7
+        }
+      ],
+      "steps": [
+        "Brown the turkey with onion and pepper.",
+        "Add tomatoes, beans, chili powder and cumin; simmer 20 minutes."
+      ]
+    },
+    {
+      "id": "steak-potato-green-beans",
+      "name": "Steak with baked potato and green beans",
+      "slot": "main",
+      "tags": [
+        "dairy-free",
+        "gluten-free"
+      ],
+      "items": [
+        {
+          "slug": "steak",
+          "grams": 170
+        },
+        {
+          "slug": "potato",
+          "grams": 220
+        },
+        {
+          "slug": "green-beans",
+          "grams": 100
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 8
+        }
+      ],
+      "steps": [
+        "Bake the potato 50 minutes.",
+        "Sear the steak 3–4 minutes a side, rest 5 minutes; blanch the beans."
+      ]
+    },
+    {
+      "id": "shrimp-stir-fry-rice",
+      "name": "Shrimp and vegetable stir-fry with jasmine rice",
+      "slot": "main",
+      "tags": [
+        "pescatarian",
+        "dairy-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "shrimp",
+          "grams": 150
+        },
+        {
+          "slug": "jasmine-rice",
+          "grams": 180
+        },
+        {
+          "slug": "broccoli",
+          "grams": 80
+        },
+        {
+          "slug": "bell-pepper",
+          "grams": 80
+        },
+        {
+          "slug": "soy-sauce",
+          "grams": 15
+        },
+        {
+          "slug": "coconut-oil",
+          "grams": 8
+        }
+      ],
+      "steps": [
+        "Stir-fry the vegetables 3 minutes, add shrimp and soy sauce for 3 more.",
+        "Serve over rice."
+      ]
+    },
+    {
+      "id": "lentil-curry-rice",
+      "name": "Red lentil curry with basmati rice",
+      "slot": "main",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "gluten-free"
+      ],
+      "items": [
+        {
+          "slug": "lentils",
+          "grams": 200
+        },
+        {
+          "slug": "basmati-rice",
+          "grams": 160
+        },
+        {
+          "slug": "tomato",
+          "grams": 120
+        },
+        {
+          "slug": "onion",
+          "grams": 60
+        },
+        {
+          "slug": "coconut-oil",
+          "grams": 8
+        },
+        {
+          "slug": "spinach",
+          "grams": 50
+        }
+      ],
+      "steps": [
+        "Soften onion in oil with curry powder, add tomatoes and lentils with water, simmer 25 minutes.",
+        "Stir in spinach, serve on rice."
+      ]
+    },
+    {
+      "id": "chickpea-quinoa-salad",
+      "name": "Chickpea and quinoa salad with feta",
+      "slot": "main",
+      "tags": [
+        "vegetarian",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "chickpeas",
+          "grams": 150
+        },
+        {
+          "slug": "quinoa",
+          "grams": 150
+        },
+        {
+          "slug": "cucumber",
+          "grams": 80
+        },
+        {
+          "slug": "tomato",
+          "grams": 80
+        },
+        {
+          "slug": "feta",
+          "grams": 40
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 10
+        },
+        {
+          "slug": "lemon",
+          "grams": 15
+        }
+      ],
+      "steps": [
+        "Toss everything with lemon juice, oil, salt and herbs."
+      ]
+    },
+    {
+      "id": "tofu-veg-stir-fry",
+      "name": "Crispy tofu stir-fry with brown rice",
+      "slot": "main",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "tofu",
+          "grams": 180
+        },
+        {
+          "slug": "brown-rice",
+          "grams": 180
+        },
+        {
+          "slug": "broccoli",
+          "grams": 100
+        },
+        {
+          "slug": "carrot",
+          "grams": 60
+        },
+        {
+          "slug": "soy-sauce",
+          "grams": 15
+        },
+        {
+          "slug": "coconut-oil",
+          "grams": 8
+        }
+      ],
+      "steps": [
+        "Pan-fry pressed tofu cubes until golden, add vegetables and soy sauce.",
+        "Serve over rice."
+      ]
+    },
+    {
+      "id": "pasta-chicken-tomato",
+      "name": "Chicken and tomato pasta",
+      "slot": "main",
+      "tags": [
+        "dairy-free"
+      ],
+      "items": [
+        {
+          "slug": "pasta",
+          "grams": 180
+        },
+        {
+          "slug": "chicken-breast",
+          "grams": 120
+        },
+        {
+          "slug": "tomato",
+          "grams": 150
+        },
+        {
+          "slug": "garlic",
+          "grams": 6
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 10
+        },
+        {
+          "slug": "parmesan",
+          "grams": 10
+        }
+      ],
+      "steps": [
+        "Cook the pasta; sauté chicken strips with garlic, add tomatoes and simmer 8 minutes.",
+        "Toss with the pasta and parmesan."
+      ]
+    },
+    {
+      "id": "omelette-salad-dinner",
+      "name": "Cheese omelette with a big green salad",
+      "slot": "main",
+      "tags": [
+        "vegetarian",
+        "gluten-free",
+        "quick",
+        "low-carb"
+      ],
+      "items": [
+        {
+          "slug": "egg",
+          "grams": 150
+        },
+        {
+          "slug": "cheddar-cheese",
+          "grams": 30
+        },
+        {
+          "slug": "romaine-lettuce",
+          "grams": 100
+        },
+        {
+          "slug": "tomato",
+          "grams": 80
+        },
+        {
+          "slug": "avocado",
+          "grams": 60
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 8
+        }
+      ],
+      "steps": [
+        "Three-egg omelette with cheddar; salad dressed with oil and vinegar."
+      ]
+    },
+    {
+      "id": "cod-couscous-veg",
+      "name": "Lemon cod with couscous and roasted vegetables",
+      "slot": "main",
+      "tags": [
+        "pescatarian",
+        "dairy-free"
+      ],
+      "items": [
+        {
+          "slug": "cod",
+          "grams": 170
+        },
+        {
+          "slug": "couscous",
+          "grams": 160
+        },
+        {
+          "slug": "zucchini",
+          "grams": 100
+        },
+        {
+          "slug": "bell-pepper",
+          "grams": 80
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 10
+        }
+      ],
+      "steps": [
+        "Roast the vegetables 20 minutes, add the cod for the last 10.",
+        "Serve with couscous and lemon."
+      ]
+    },
+    {
+      "id": "beef-tacos",
+      "name": "Beef tacos with salsa and guacamole",
+      "slot": "main",
+      "tags": [
+        "dairy-free"
+      ],
+      "items": [
+        {
+          "slug": "ground-beef-93",
+          "grams": 130
+        },
+        {
+          "slug": "corn-tortilla",
+          "grams": 75
+        },
+        {
+          "slug": "salsa",
+          "grams": 60
+        },
+        {
+          "slug": "guacamole",
+          "grams": 50
+        },
+        {
+          "slug": "lettuce",
+          "grams": 30
+        }
+      ],
+      "steps": [
+        "Brown the beef with taco seasoning, warm the tortillas, build."
+      ]
+    },
+    {
+      "id": "chicken-caesar",
+      "name": "Grilled chicken Caesar salad",
+      "slot": "main",
+      "tags": [
+        "quick",
+        "low-carb"
+      ],
+      "items": [
+        {
+          "slug": "chicken-breast",
+          "grams": 140
+        },
+        {
+          "slug": "romaine-lettuce",
+          "grams": 120
+        },
+        {
+          "slug": "parmesan",
+          "grams": 15
+        },
+        {
+          "slug": "ranch-dressing",
+          "grams": 25
+        },
+        {
+          "slug": "sourdough-bread",
+          "grams": 30
+        }
+      ],
+      "steps": [
+        "Grill the chicken, slice over romaine with croutons, parmesan and dressing."
+      ]
+    },
+    {
+      "id": "pork-tenderloin-quinoa",
+      "name": "Pork tenderloin with quinoa and Brussels sprouts",
+      "slot": "main",
+      "tags": [
+        "dairy-free",
+        "gluten-free"
+      ],
+      "items": [
+        {
+          "slug": "pork-tenderloin",
+          "grams": 150
+        },
+        {
+          "slug": "quinoa",
+          "grams": 160
+        },
+        {
+          "slug": "brussels-sprouts",
+          "grams": 120
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 10
+        }
+      ],
+      "steps": [
+        "Roast the sprouts 20 minutes; sear the pork and finish in the oven 12 minutes."
+      ]
+    },
+    {
+      "id": "hummus-veg-pita",
+      "name": "Hummus, grilled vegetables and pita",
+      "slot": "main",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "hummus",
+          "grams": 100
+        },
+        {
+          "slug": "pita-bread",
+          "grams": 70
+        },
+        {
+          "slug": "eggplant",
+          "grams": 100
+        },
+        {
+          "slug": "zucchini",
+          "grams": 80
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 8
+        },
+        {
+          "slug": "chickpeas",
+          "grams": 60
+        }
+      ],
+      "steps": [
+        "Grill the vegetable slices brushed with oil; serve with hummus, chickpeas and warm pita."
+      ]
+    },
+    {
+      "id": "black-bean-sweet-potato-bowl",
+      "name": "Black bean and sweet potato bowl with avocado",
+      "slot": "main",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "gluten-free"
+      ],
+      "items": [
+        {
+          "slug": "black-beans",
+          "grams": 150
+        },
+        {
+          "slug": "sweet-potato",
+          "grams": 200
+        },
+        {
+          "slug": "avocado",
+          "grams": 60
+        },
+        {
+          "slug": "corn",
+          "grams": 60
+        },
+        {
+          "slug": "salsa",
+          "grams": 50
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 7
+        }
+      ],
+      "steps": [
+        "Roast sweet potato cubes 25 minutes.",
+        "Warm the beans and corn, build the bowl with avocado and salsa."
+      ]
+    },
+    {
+      "id": "chickpea-coconut-curry",
+      "name": "Chickpea coconut curry with jasmine rice",
+      "slot": "main",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "gluten-free"
+      ],
+      "items": [
+        {
+          "slug": "chickpeas",
+          "grams": 180
+        },
+        {
+          "slug": "jasmine-rice",
+          "grams": 170
+        },
+        {
+          "slug": "tomato",
+          "grams": 120
+        },
+        {
+          "slug": "spinach",
+          "grams": 60
+        },
+        {
+          "slug": "onion",
+          "grams": 50
+        },
+        {
+          "slug": "coconut-oil",
+          "grams": 10
+        }
+      ],
+      "steps": [
+        "Fry onion with curry powder, add tomatoes and chickpeas, simmer 15 minutes, stir in spinach.",
+        "Serve over rice."
+      ]
+    },
+    {
+      "id": "tofu-quinoa-bowl",
+      "name": "Baked tofu and quinoa bowl with roasted vegetables",
+      "slot": "main",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "gluten-free"
+      ],
+      "items": [
+        {
+          "slug": "tofu",
+          "grams": 170
+        },
+        {
+          "slug": "quinoa",
+          "grams": 160
+        },
+        {
+          "slug": "broccoli",
+          "grams": 100
+        },
+        {
+          "slug": "bell-pepper",
+          "grams": 80
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 10
+        },
+        {
+          "slug": "pumpkin-seeds",
+          "grams": 12
+        }
+      ],
+      "steps": [
+        "Bake tofu cubes and vegetables 25 minutes at 200 °C.",
+        "Serve on quinoa with seeds and lemon."
+      ]
+    },
+    {
+      "id": "egg-fried-rice-peas",
+      "name": "Egg fried rice with peas and edamame",
+      "slot": "main",
+      "tags": [
+        "vegetarian",
+        "dairy-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "white-rice",
+          "grams": 200
+        },
+        {
+          "slug": "egg",
+          "grams": 100
+        },
+        {
+          "slug": "peas",
+          "grams": 70
+        },
+        {
+          "slug": "edamame",
+          "grams": 60
+        },
+        {
+          "slug": "soy-sauce",
+          "grams": 12
+        },
+        {
+          "slug": "coconut-oil",
+          "grams": 8
+        }
+      ],
+      "steps": [
+        "Scramble the eggs, add cold rice, peas, edamame and soy sauce; fry 4 minutes on high."
+      ]
+    },
+    {
+      "id": "sardines-toast-salad",
+      "name": "Sardines on toast with tomato salad",
+      "slot": "main",
+      "tags": [
+        "pescatarian",
+        "dairy-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "sardines",
+          "grams": 100
+        },
+        {
+          "slug": "whole-wheat-bread",
+          "grams": 70
+        },
+        {
+          "slug": "tomato",
+          "grams": 120
+        },
+        {
+          "slug": "arugula",
+          "grams": 30
+        },
+        {
+          "slug": "olive-oil",
+          "grams": 7
+        }
+      ],
+      "steps": [
+        "Toast, top with sardines and lemon; salad on the side."
+      ]
+    },
+    {
+      "id": "apple-almonds",
+      "name": "Apple with almonds",
+      "slot": "snack",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "apple",
+          "grams": 180
+        },
+        {
+          "slug": "almonds",
+          "grams": 20
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "greek-yogurt-honey",
+      "name": "Greek yogurt with honey",
+      "slot": "snack",
+      "tags": [
+        "vegetarian",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "greek-yogurt",
+          "grams": 150
+        },
+        {
+          "slug": "honey",
+          "grams": 10
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "carrots-hummus",
+      "name": "Carrot sticks with hummus",
+      "slot": "snack",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "carrot",
+          "grams": 120
+        },
+        {
+          "slug": "hummus",
+          "grams": 60
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "protein-bar",
+      "name": "Protein bar",
+      "slot": "snack",
+      "tags": [
+        "vegetarian",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "protein-bar",
+          "grams": 60
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "banana-pb",
+      "name": "Banana with peanut butter",
+      "slot": "snack",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "banana",
+          "grams": 118
+        },
+        {
+          "slug": "peanut-butter",
+          "grams": 16
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "cottage-cheese-berries",
+      "name": "Cottage cheese with berries",
+      "slot": "snack",
+      "tags": [
+        "vegetarian",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "cottage-cheese",
+          "grams": 150
+        },
+        {
+          "slug": "raspberries",
+          "grams": 70
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "trail-mix",
+      "name": "Trail mix",
+      "slot": "snack",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "trail-mix",
+          "grams": 40
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "rice-cakes-almond-butter",
+      "name": "Rice cakes with almond butter",
+      "slot": "snack",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "rice-cake",
+          "grams": 27
+        },
+        {
+          "slug": "almond-butter",
+          "grams": 20
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "edamame-bowl",
+      "name": "Edamame with sea salt",
+      "slot": "snack",
+      "tags": [
+        "vegetarian",
+        "vegan",
+        "dairy-free",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "edamame",
+          "grams": 120
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "beef-jerky",
+      "name": "Beef jerky",
+      "slot": "snack",
+      "tags": [
+        "dairy-free",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "beef-jerky",
+          "grams": 40
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "dark-chocolate-walnuts",
+      "name": "Dark chocolate and walnuts",
+      "slot": "snack",
+      "tags": [
+        "vegetarian",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "dark-chocolate",
+          "grams": 20
+        },
+        {
+          "slug": "walnuts",
+          "grams": 15
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "whey-shake",
+      "name": "Whey protein shake with milk",
+      "slot": "snack",
+      "tags": [
+        "vegetarian",
+        "gluten-free",
+        "quick"
+      ],
+      "items": [
+        {
+          "slug": "whey-protein",
+          "grams": 30
+        },
+        {
+          "slug": "skim-milk",
+          "grams": 300
+        }
+      ],
+      "steps": []
+    }
+  ]
+}

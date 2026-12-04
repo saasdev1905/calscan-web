@@ -11,6 +11,8 @@ import { Billing } from "./lib/billing.js";
 import { billingRoutes } from "./routes/billing.js";
 import { Scanner } from "./lib/scan.js";
 import { scanRoutes } from "./routes/scan.js";
+import { Planner } from "./lib/planner.js";
+import { plannerRoutes } from "./routes/planner.js";
 
 function bearerIs(req: FastifyRequest, token: string): boolean {
   if (!token) return false;
@@ -58,6 +60,8 @@ export async function buildApp(engine: Engine, opts: { logger?: boolean } = {}) 
   await app.register(billingRoutes, { users, billing });
   const scanner = new Scanner(env.dataDir, engine.layers.scan?.enabled && engine.layers.scan.provider === "anthropic" ? env.anthropicKey : "", () => engine.foods(), app.log);
   await app.register(scanRoutes, { users, scanner });
+  const planner = new Planner(env.dataDir, () => engine.foods(), () => engine.recipes());
+  await app.register(plannerRoutes, { users, planner });
   app.addHook("onClose", async () => users.flush());
 
   // Product lookups and searches can reach upstream: cap each visitor.

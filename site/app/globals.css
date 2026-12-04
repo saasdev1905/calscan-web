@@ -569,3 +569,39 @@ body.noscroll{overflow:hidden}
 .hcard .hrow b{display:block;font:600 14.5px var(--sans)}
 .hcard .hrow small{color:var(--muted);font-size:12.5px}
 .hcard .hrow .k{font:600 16px var(--mono);color:var(--gold)}
+
+/* ---- meal planner ---- */
+.plangrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:960px){.plangrid{grid-template-columns:1fr}}
+.planprefs{padding:20px;display:grid;gap:14px;position:sticky;top:76px}
+@media (max-width:960px){.planprefs{position:static}}
+.planchecks{display:grid;gap:8px;font:500 13px var(--sans);color:var(--fg-2)}
+.planchecks label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.planchecks input{accent-color:var(--gold);width:16px;height:16px}
+.planbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.planbar .meta{margin-left:auto}
+.daytabs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:4px;border-radius:14px;background:var(--ink);margin-bottom:12px}
+.daytabs button{border:0;background:none;border-radius:10px;padding:8px 2px;display:grid;gap:2px;color:var(--muted);cursor:pointer}
+.daytabs button b{font:600 13px var(--sans);color:inherit}
+.daytabs button small{font:500 10.5px var(--mono)}
+.daytabs button[aria-pressed=true]{background:var(--raise-2);color:var(--fg);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.mealsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:700px){.mealsgrid{grid-template-columns:1fr}}
+.meal{overflow:hidden;display:grid;grid-template-rows:auto 1fr;align-content:start}
+.slotic{display:inline-grid;place-items:center;margin-right:6px;vertical-align:-2px;color:var(--gold)}
+.meal img,.meal .ph{width:100%;aspect-ratio:16/7;object-fit:cover;background:var(--raise);display:grid;place-items:center;color:var(--gold)}
+.meal .mb{padding:14px 16px 16px;display:grid;gap:6px;align-content:start}
+.meal h3{margin:0;font-size:17px;letter-spacing:-.01em}
+.meal h3 a{color:var(--fg)}
+.meal .macro{display:flex;gap:10px;font:500 12px var(--mono);color:var(--muted)}
+.meal .macro b{color:var(--gold)}
+.ministeps{margin:4px 0 0;padding-left:18px;color:var(--fg-2);font-size:13px;line-height:1.5;display:grid;gap:3px}
+.mact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.mact .btn{height:32px;padding:0 12px;font-size:12.5px}
+.grow{display:flex;align-items:center;gap:10px;padding:8px 20px;cursor:pointer;color:var(--fg)}
+.grow:hover{background:var(--raise)}
+.grow input{accent-color:var(--gold);width:16px;height:16px}
+.grow small{margin-left:auto;font:500 12px var(--mono);color:var(--muted);text-align:right}
+.grow.done span{color:var(--muted);text-decoration:line-through}
+@media print{.topbar,.sidebar,.tabbar,.planprefs,.planbar,footer,.mact,.crumbs{display:none !important}.plangrid{grid-template-columns:1fr}.mealsgrid{grid-template-columns:1fr 1fr}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #ccc}}
+@media (max-width:700px){.daytabs small .u{display:none}}

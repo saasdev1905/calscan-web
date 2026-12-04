@@ -57,7 +57,7 @@ export function Account() {
         {PRODUCTS.map((p) => { const e = ent[p.id as ProductId]; return (
           <div key={p.id} className="foodrow" style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}>
             <span><b>{p.name}</b><small>{e.active ? `${e.plan} · ${e.cancelAtPeriodEnd ? "ends" : "renews"} ${new Date(e.until!).toLocaleDateString("en-GB")}${e.quota ? ` · ${Math.max(0, e.quota - (e.used ?? 0))}/${e.quota} left` : ""}${e.credits ? ` · +${e.credits} credits` : ""}` : e.credits ? `${e.credits} credits` : "not active"}</small></span>
-            {e.active ? <span className="chip up">ACTIVE</span> : e.credits ? <span className="chip gold">{e.credits} CREDITS</span> : <Link className="btn pit" href={`/pro/${p.id}`} style={{ height: 32, padding: "0 12px", fontSize: 12 }}>Get · $5/wk</Link>}
+            {e.active ? (p.app ? <Link className="btn gold" href={p.app} style={{ height: 32, padding: "0 12px", fontSize: 12 }}>Open</Link> : <span className="chip up">ACTIVE</span>) : e.credits ? <span className="chip gold">{e.credits} CREDITS</span> : <Link className="btn pit" href={`/pro/${p.id}`} style={{ height: 32, padding: "0 12px", fontSize: 12 }}>Get · $5/wk</Link>}
           </div>
         ); })}
       </div>

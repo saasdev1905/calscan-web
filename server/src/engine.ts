@@ -129,9 +129,9 @@ export class Engine {
   }
 
   private demoFood(c: CuratedFood): Food | null {
-    const d = demo.DEMO_FOODS[c.slug];
-    if (!d) return null;
-    return { slug: c.slug, name: c.name, sector: c.sector, aliases: c.aliases, fdcId: d.fdcId, source: "demo", sourceName: c.query, per100g: d.per100g, portions: c.portions, quality: qualityScore(d.per100g), rank: c.rank, updatedAt: "2026-11-01T00:00:00Z" };
+    // Real numbers for the demo set; sector-typical placeholders for the rest so every page and the planner work offline.
+    const d = demo.DEMO_FOODS[c.slug] ?? { fdcId: 0, per100g: demo.sectorTypical(c.sector) };
+    return { slug: c.slug, name: c.name, sector: c.sector, aliases: c.aliases, fdcId: d.fdcId || null, source: "demo", sourceName: c.query, per100g: d.per100g, portions: c.portions, quality: Math.max(60, qualityScore(d.per100g)), rank: c.rank, updatedAt: "2026-11-01T00:00:00Z" };
   }
 
   private async usdaFoodFor(c: CuratedFood, prev?: Food): Promise<Food | null> {
