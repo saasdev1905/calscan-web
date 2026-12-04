@@ -162,6 +162,7 @@ export function Paywall({ product, signedIn, credits }: PaywallProps) {
   const [step, setStep] = useState(0);
   const [plan, setPlan] = useState<"monthly" | "weekly">("monthly");
   const c = COPY[product];
+  useEffect(() => { const i = new Image(); i.src = "/pw/journey.webp"; }, []);
   const last = step === 2;
   const cur = last ? null : c.steps[step];
   return (
@@ -175,14 +176,14 @@ export function Paywall({ product, signedIn, credits }: PaywallProps) {
         </div></FitBox>
       ) : (
         <FitBox key="plans"><div className="pw3pay">
-          <div className="phone pwjourney"><img src="/pw/journey.gif" alt="" /></div>
+          <div className="phone pwjourney"><img src="/pw/journey.webp" alt="" /></div>
           <div className="pwplans pw3plans">
           <button type="button" className={`pwplan${plan === "monthly" ? " on" : ""}`} aria-pressed={plan === "monthly"} onClick={() => setPlan("monthly")}><span className="pwbadge">Best value</span><b>$15</b><small>per month</small></button>
           <button type="button" className={`pwplan${plan === "weekly" ? " on" : ""}`} aria-pressed={plan === "weekly"} onClick={() => setPlan("weekly")}><b>$5</b><small>per week</small></button>
           </div>
         </div></FitBox>
       )}
-      <h2 className="pw3h">{last ? "Your turn." : cur!.title}</h2>
+      <h2 className="pw3h">{last ? "Build the body you want." : cur!.title}</h2>
       <div className="pw2act">
         {last
           ? <Link className="btn gold pwcta" href={`/checkout?product=${product}&plan=${plan}`}>{plan === "monthly" ? "Unlock · $15/month" : "Unlock · $5/week"}</Link>
