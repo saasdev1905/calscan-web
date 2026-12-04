@@ -115,7 +115,11 @@ export class Engine {
         if (prev) out.push(prev);
         this.log.warn({ food: c.slug, err: String(e) }, "food lookup failed");
       }
-      if (cfg.provider !== "demo" && !prev) { this.publish(out); await sleep(cfg.options?.pauseMs ?? 1200); }
+      if (cfg.provider !== "demo" && !prev) {
+        this.publish(out);
+        if (out.length % 20 === 0) this.cache.saveSnapshot(); // a restart mid-load keeps what was fetched
+        await sleep(cfg.options?.pauseMs ?? 1200);
+      }
     }
     this.publish(out);
     this.log.info({ foods: out.length, changed }, "foods refreshed");
