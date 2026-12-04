@@ -24,4 +24,6 @@ rm -rf site/.next-old
 pm2 save >/dev/null
 
 install_proxy_conf || echo "Code deployed, but the web server change was rolled back. Check the message above."
+# Tell Bing/Yandex which pages changed (sitemap diff); never blocks the deploy.
+(sleep 90; cd server && DATA_DIR="${DATA_DIR:-/var/www/calscan/server/data}" npm run -s indexnow) >/tmp/indexnow.log 2>&1 &
 echo "Deployed $(git rev-parse --short HEAD) at $(date -u +%FT%TZ)"
