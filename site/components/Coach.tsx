@@ -16,7 +16,7 @@ export function Coach() {
   const apply = async (target: number) => { const r = await fetch("/api/v1/coach/apply", { method: "POST", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ target }) }); if (r.ok) { setMsg(`Target set to ${target} kcal. The diary uses it from today.`); try { const j = JSON.parse(localStorage.getItem("cs.diary") ?? "{}"); localStorage.setItem("cs.diary", JSON.stringify({ ...j, target })); } catch {} load(); } };
 
   if (!st) return <div className="card" style={{ padding: 24, color: "var(--muted)" }}>Loading…</div>;
-  if (!st.allowed) return <Paywall product="coach" title="Calorie targets measured on you" benefits={["Reads your diary and weigh-ins weekly", "Finds what your body really burns", "Moves your target in safe steps"]} signedIn={st.signedIn} />;
+  if (!st.allowed) return <Paywall product="coach" signedIn={st.signedIn} />;
   const a = st.advice!;
   return (
     <div className="plangrid">

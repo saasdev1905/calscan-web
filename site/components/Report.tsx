@@ -44,7 +44,7 @@ export function Report({ initialWeek }: { initialWeek?: string }) {
   const saveCoach = async () => { await fetch("/api/v1/diary/settings", { method: "PUT", credentials: "include", headers: { "content-type": "application/json" }, body: JSON.stringify({ coachEmail }) }); setMsg(coachEmail ? `Reports will also go to ${coachEmail}.` : "Coach address removed."); };
 
   if (!status) return <div className="card" style={{ padding: 24, color: "var(--muted)" }}>Loading…</div>;
-  if (!status.signedIn || (!status.allowed && !(status.generated ?? 0))) return <Paywall product="report" title="Your week of eating, every Monday" benefits={["Averages, target days, trend weight", "Biggest calorie sources and swings", "Emailed to you and your coach"]} signedIn={status.signedIn} credits={{ n: 1, price: 2.99, label: "a single report" }} />;
+  if (!status.signedIn || (!status.allowed && !(status.generated ?? 0))) return <Paywall product="report" signedIn={status.signedIn} credits={{ n: 1, price: 2.99, label: "a single report" }} />;
   const r = report;
   const maxK = r ? Math.max(r.target * 1.2, ...r.days.map((d) => d.kcal)) : 1;
   return (

@@ -64,7 +64,7 @@ export function Planner() {
   };
 
   if (!status) return <div className="card" style={{ padding: 24, color: "var(--muted)" }}>Loading…</div>;
-  if (!status.allowed) return <Paywall product="planner" title="Your whole week, planned in one tap" benefits={["7 days matched to your calories and protein", "Grocery list by aisle", "Swap any meal, the day re-balances"]} signedIn={status.signedIn} />;
+  if (!status.allowed) return <Paywall product="planner" signedIn={status.signedIn} />;
 
   const d = plan?.days.find((x) => x.day === day) ?? null;
   const aisles = plan ? [...new Set(plan.grocery.map((g) => g.aisle))] : [];

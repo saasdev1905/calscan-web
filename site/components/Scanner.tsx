@@ -63,7 +63,7 @@ export function Scanner() {
   const t = tot(items);
 
   if (!status) return <div className="card empty">Checking your account…</div>;
-  if (!status.signedIn || !status.allowed) return <Paywall product="scan" title="Photograph it. Know the calories." benefits={["AI names every food and judges the portion", "Calories, protein, fat, carbs in seconds", "Checked against USDA, editable, saved to your diary"]} signedIn={status.signedIn} credits={{ n: 50, price: 9.99, label: "50 scans" }} />;
+  if (!status.signedIn || !status.allowed) return <Paywall product="scan" signedIn={status.signedIn} credits={{ n: 50, price: 9.99, label: "50 scans" }} />;
   return (
     <div className="calc">
       <div className="card cform">
