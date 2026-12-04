@@ -18,7 +18,12 @@ const MAP: Record<string, NutrientKey> = {
 
 export interface UsdaHit { fdcId: number; description: string; dataType: string }
 
+/** USDA search parses Lucene-style operators; quotes, slashes, percent signs and colons in a description make it 400. */
+export const searchable = (q: string) => q.replace(/["/%:()[\]{}^~*?!\\]/g, " ").replace(/\s+/g, " ").trim();
+const canon = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
 export async function usdaSearch(key: string, query: string, dataTypes: string[]): Promise<UsdaHit[]> {
+  query = searchable(query);
   const r = await fetchJson<{ foods?: { fdcId: number; description: string; dataType: string }[] }>(`${BASE}/foods/search?api_key=${encodeURIComponent(key)}`, {
     method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ query, dataType: dataTypes, pageSize: 10 }),
@@ -33,10 +38,10 @@ export async function usdaSearch(key: string, query: string, dataTypes: string[]
  */
 export function pickHit(query: string, hits: UsdaHit[]): UsdaHit | null {
   if (!hits.length) return null;
-  const q = query.toLowerCase();
-  return hits.find((h) => h.description.toLowerCase() === q)
-    ?? hits.find((h) => h.dataType === "Foundation" && h.description.toLowerCase().startsWith(q.split(",")[0]))
-    ?? hits.find((h) => h.description.toLowerCase().startsWith(q.split(",")[0]))
+  const q = canon(query), head = canon(query.split(",")[0]);
+  return hits.find((h) => canon(h.description) === q)
+    ?? hits.find((h) => h.dataType === "Foundation" && canon(h.description).startsWith(head))
+    ?? hits.find((h) => canon(h.description).startsWith(head))
     ?? hits[0];
 }
 

@@ -116,7 +116,9 @@ export class Engine {
         this.log.warn({ food: c.slug, err: String(e) }, "food lookup failed");
       }
       if (cfg.provider !== "demo" && !prev) {
-        this.publish(out);
+        // during the initial load, keep serving everything already known alongside what has just arrived
+        const have = new Set(out.map((f) => f.slug));
+        this.publish([...out, ...existing.filter((f) => !have.has(f.slug))]);
         if (out.length % 20 === 0) this.cache.saveSnapshot(); // a restart mid-load keeps what was fetched
         await sleep(cfg.options?.pauseMs ?? 1200);
       }
