@@ -717,3 +717,5 @@ body.noscroll{overflow:hidden}
 .psscale{position:relative;height:30px;margin:4px 6px 2px;border-top:2px solid var(--line-2)}.psscale i{position:absolute;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--muted);transform:translateX(-50%)}.psscale i.new{background:var(--gold);box-shadow:0 0 0 4px rgba(208,223,67,.25)}.psscale small{position:absolute;top:8px;transform:translateX(-50%);font:500 9.5px var(--mono);color:var(--muted);white-space:nowrap}
 .pw3 .pw2act{margin-top:0}
 @media (max-width:860px){.pw3{height:calc(100dvh - 64px - 64px - 8px);min-height:380px}.pw3h{font-size:22px}}
+
+.pwjourney{padding:0;overflow:hidden;border-radius:26px}.pwjourney img{display:block;width:100%;height:auto;max-height:100%;object-fit:cover}
