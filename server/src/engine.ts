@@ -119,6 +119,18 @@ export class Engine {
     }
     this.publish(out);
     this.log.info({ foods: out.length, changed }, "foods refreshed");
+    this.reestimateRecipes();
+  }
+
+  /** Recipe nutrition depends on the food table; redo it (cheap, in memory) whenever the foods change. */
+  private reestimateRecipes() {
+    const list = this.recipes();
+    if (!list.length) return;
+    const foods = this.foods();
+    let n = 0;
+    for (const r of list) { r.nutrition = estimateRecipe(r, foods); if (r.nutrition) n++; }
+    this.cache.set("recipes", list, this.layers.recipes?.provider ?? "mealdb");
+    this.log.info({ recipes: list.length, withNutrition: n }, "recipe nutrition re-estimated");
   }
 
   private publish(foods: Food[]) {
