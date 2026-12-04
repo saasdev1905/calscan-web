@@ -14,7 +14,7 @@ import type { ProductId } from "@/lib/me";
 export interface PaywallProps { product: ProductId; signedIn: boolean; credits?: { n: number; price: number; label: string } | null }
 
 type Step = { kicker: string; title: string; sub: string; points: [string, string, string] };
-const COPY: Record<ProductId, { name: string; steps: [Step, Step]; unlock: [string, string, string]; closer: string }> = {
+export const COPY: Record<ProductId, { name: string; steps: [Step, Step]; unlock: [string, string, string]; closer: string }> = {
   planner: { name: "Meal Planner", steps: [
     { kicker: "no more thinking", title: "Stop thinking about what to eat.", sub: "Open the app. Your meals for the week are there. Right calories, right protein.", points: ["7 days of meals, ready", "Fits your calorie goal", "Real food you like"] },
     { kicker: "easy shopping", title: "Shopping takes 10 minutes.", sub: "One list, sorted by aisle. Don't like a meal? Tap Swap. The day stays on target.", points: ["Shopping list made for you", "Swap any meal in one tap", "Add a meal to your diary"] },
@@ -53,7 +53,7 @@ function FitBox({ children }: { children: React.ReactNode }) {
   return <div ref={outer} className="fitbox"><div ref={inner} className="fitin" style={{ transform: `scale(${scale})` }}>{children}</div></div>;
 }
 
-function Stage({ product, step }: { product: ProductId; step: number }) {
+export function Stage({ product, step }: { product: ProductId; step: number }) {
   const [day, setDay] = useState(0);
   const [swapped, setSwapped] = useState(false);
   const [grams, setGrams] = useState(150);
