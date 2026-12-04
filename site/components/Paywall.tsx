@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@/components/Shell";
 import type { ProductId } from "@/lib/me";
 
@@ -44,6 +44,14 @@ function Stage({ product, step }: { product: ProductId; step: number }) {
   const [day, setDay] = useState(0);
   const [swapped, setSwapped] = useState(false);
   const [grams, setGrams] = useState(150);
+  const [tick, setTick] = useState(0);
+  // the preview plays by itself: days cycle, a swap happens, a portion changes, so nobody has to read anything
+  useEffect(() => { const t = setInterval(() => setTick((x) => x + 1), 1400); return () => clearInterval(t); }, []);
+  useEffect(() => {
+    if (product === "planner" && step === 0) setDay(tick % 7);
+    if (product === "planner" && step === 1) setSwapped(tick % 4 >= 2);
+    if (product === "scan" && step === 1) setGrams(150 + ((tick % 4) - 1) * 25);
+  }, [tick, product, step]);
   if (product === "planner") {
     const meals = MENUS[day], k = KCAL[day], tot = k.reduce((a, b) => a + b, 0) + 190;
     return step === 0 ? (
@@ -143,32 +151,27 @@ export function Paywall({ product, signedIn, credits }: PaywallProps) {
   const last = step === 2;
   const cur = last ? null : c.steps[step];
   return (
-    <div className="pw2">
-      <div className="pw2stage">
-        {last ? (
-          <div className="pst"><div className="psh"><b>{c.name}</b><span className="pspill">what you unlock</span></div>{c.unlock.map((u) => <div key={u} className="psrow"><span className="psic" style={{ background: "var(--gold)", color: "#012C1C" }}><Icon n="target" size={13} /></span><span><b>{u}</b></span></div>)}<div className="psfoot">Sold on its own · cancel any time from your account</div></div>
-        ) : <Stage key={`${product}-${step}`} product={product} step={step} />}
-        <div className="pw2cap">{last ? "What you get" : "Preview · example data"}</div>
-      </div>
-      <div className="pw2copy">
-        <div className="pw2prog" aria-label={`Step ${step + 1} of 3`}>{[0, 1, 2].map((i) => <i key={i} className={i <= step ? "on" : ""} />)}</div>
-        <div className="pw2kick"><span className="pw2prem">Premium</span>{c.name}{last ? "" : ` · ${cur!.kicker}`}</div>
-        <h2>{last ? c.closer : cur!.title}</h2>
-        {!last && <p className="pw2sub">{cur!.sub}</p>}
-        <ul className="pwlist">{(last ? c.unlock : cur!.points).map((b) => <li key={b}><span className="pwtick"><Icon n="target" size={13} /></span>{b}</li>)}</ul>
-        {last && (
-          <div className="pwplans">
-            <button type="button" className={`pwplan${plan === "monthly" ? " on" : ""}`} aria-pressed={plan === "monthly"} onClick={() => setPlan("monthly")}><span className="pwbadge">Best value · save 25%</span><b>$15</b><small>per month</small></button>
-            <button type="button" className={`pwplan${plan === "weekly" ? " on" : ""}`} aria-pressed={plan === "weekly"} onClick={() => setPlan("weekly")}><b>$5</b><small>per week</small></button>
-          </div>
-        )}
-        <div className="pw2act">
-          {last
-            ? <Link className="btn gold pwcta" href={`/checkout?product=${product}&plan=${plan}`}>{plan === "monthly" ? "Continue to payment · $15/month" : "Continue to payment · $5/week"}</Link>
-            : <button type="button" className="btn gold pwcta" onClick={() => setStep(step + 1)}>Continue →</button>}
-          {last && credits && <Link className="pwalt" href={`/checkout?product=${product}&credits=${credits.n}`}>Or {credits.label} for ${credits.price}, no subscription</Link>}
-          <p className="pwfine">{last ? <>Cancel any time · Safe payment by Stripe</> : <>{step + 1} of 3 · nothing to pay yet</>}{!signedIn ? <> · <Link href="/account">Already subscribed? Sign in</Link></> : null}{step > 0 && <> · <button type="button" className="pwback" onClick={() => setStep(step - 1)}>Back</button></>}</p>
+    <div className="pw3" data-step={step}>
+      <div className="pw3top"><span className="pw2prem">Premium</span><span>{c.name}</span><span className="pw3dots">{[0, 1, 2].map((i) => <i key={i} className={i <= step ? "on" : ""} />)}</span></div>
+      {!last ? (
+        <div className="phone" key={`${product}-${step}`}>
+          <div className="phonebar"><i /><i /><i /></div>
+          <div className="phonebody"><Stage product={product} step={step} /></div>
+          <div className="phoneglow" />
         </div>
+      ) : (
+        <div className="pwplans pw3plans">
+          <button type="button" className={`pwplan${plan === "monthly" ? " on" : ""}`} aria-pressed={plan === "monthly"} onClick={() => setPlan("monthly")}><span className="pwbadge">Best value</span><b>$15</b><small>per month</small></button>
+          <button type="button" className={`pwplan${plan === "weekly" ? " on" : ""}`} aria-pressed={plan === "weekly"} onClick={() => setPlan("weekly")}><b>$5</b><small>per week</small></button>
+        </div>
+      )}
+      <h2 className="pw3h">{last ? c.closer : cur!.title}</h2>
+      <div className="pw2act">
+        {last
+          ? <Link className="btn gold pwcta" href={`/checkout?product=${product}&plan=${plan}`}>{plan === "monthly" ? "Unlock · $15/month" : "Unlock · $5/week"}</Link>
+          : <button type="button" className="btn gold pwcta" onClick={() => setStep(step + 1)}>Continue →</button>}
+        {last && credits && <Link className="pwalt" href={`/checkout?product=${product}&credits=${credits.n}`}>Or {credits.label} · ${credits.price}</Link>}
+        <p className="pwfine">{last ? "Cancel any time · Stripe" : `${step + 1} / 3`}{!signedIn ? <> · <Link href="/account">Sign in</Link></> : null}{step > 0 && <> · <button type="button" className="pwback" onClick={() => setStep(step - 1)}>Back</button></>}</p>
       </div>
     </div>
   );
