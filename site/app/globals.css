@@ -605,3 +605,6 @@ body.noscroll{overflow:hidden}
 .grow.done span{color:var(--muted);text-decoration:line-through}
 @media print{.topbar,.sidebar,.tabbar,.planprefs,.planbar,footer,.mact,.crumbs{display:none !important}.plangrid{grid-template-columns:1fr}.mealsgrid{grid-template-columns:1fr 1fr}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #ccc}}
 @media (max-width:700px){.daytabs small .u{display:none}}
+.customrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 0 8px;font:500 11.5px var(--mono);color:var(--muted)}
+.customrow label{display:flex;gap:4px;align-items:center}
+.customrow input{width:64px;height:28px;border-radius:7px;border:0;background:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2);color:var(--fg);font:500 12px var(--mono);padding:0 6px}

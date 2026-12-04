@@ -13,6 +13,7 @@ import { Scanner } from "./lib/scan.js";
 import { scanRoutes } from "./routes/scan.js";
 import { Planner } from "./lib/planner.js";
 import { plannerRoutes } from "./routes/planner.js";
+import { cookbookRoutes } from "./routes/cookbook.js";
 
 function bearerIs(req: FastifyRequest, token: string): boolean {
   if (!token) return false;
@@ -62,6 +63,7 @@ export async function buildApp(engine: Engine, opts: { logger?: boolean } = {}) 
   await app.register(scanRoutes, { users, scanner });
   const planner = new Planner(env.dataDir, () => engine.foods(), () => engine.recipes());
   await app.register(plannerRoutes, { users, planner });
+  await app.register(cookbookRoutes, { users, dataDir: env.dataDir });
   app.addHook("onClose", async () => users.flush());
 
   // Product lookups and searches can reach upstream: cap each visitor.
