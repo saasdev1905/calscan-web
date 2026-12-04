@@ -99,6 +99,7 @@ export async function billingRoutes(app: FastifyInstance, opts: { users: UserSto
     const b = (req.body ?? {}) as { product?: string; plan?: string; credits?: number | string };
     const product = b.product as ProductId;
     if (!PRODUCT_IDS.includes(product)) return reply.code(400).send({ error: "bad_product" });
+    if (billing.catalogue.products[product].available === false) return reply.code(400).send({ error: "not_on_sale" });
     let kind: "weekly" | "monthly" | `credits_${number}`;
     if (b.credits) { const n = Number(b.credits); if (!billing.catalogue.products[product].credits?.some((c) => c.n === n)) return reply.code(400).send({ error: "bad_pack" }); kind = `credits_${n}`; }
     else if (b.plan === "weekly" || b.plan === "monthly") kind = b.plan;

@@ -2,11 +2,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { startCheckout, type ProductId } from "@/lib/me";
+import { productById } from "@/lib/products";
 
 /** Sends the visitor to Stripe Checkout. Shows a plain fallback if billing is not connected. */
 export function CheckoutRedirect({ product, plan, credits, label }: { product: ProductId; plan?: "weekly" | "monthly"; credits?: number; label: string }) {
   const [state, setState] = useState<"working" | "failed">("working");
   useEffect(() => {
+    if (!productById(product)?.available) { setState("failed"); return; }
     startCheckout(product, plan ? { plan } : { credits }).then((url) => { if (url) location.href = url; else setState("failed"); });
   }, [product, plan, credits]);
   return (

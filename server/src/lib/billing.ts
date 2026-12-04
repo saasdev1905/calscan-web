@@ -7,7 +7,7 @@ import { PRODUCT_IDS, type ProductId, type User, type UserStore } from "./users.
  * config/products.json using lookup keys (scan_weekly, scan_credits_50 ...),
  * so the Stripe dashboard needs nothing but the API key and a webhook.
  */
-interface Catalogue { currency: string; products: Record<ProductId, { name: string; weekly: number; monthly: number; credits?: { n: number; price: number }[] }> }
+interface Catalogue { currency: string; products: Record<ProductId, { name: string; weekly: number; monthly: number; credits?: { n: number; price: number }[]; available?: boolean }> }
 
 export class Billing {
   readonly stripe: Stripe | null;
