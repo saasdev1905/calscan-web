@@ -54,6 +54,7 @@ export const getSector = (id: string) => get<{ data: { sector: Sector; foods: Fo
 export const getTrending = () => get<{ data: FoodLite[] }>("/v1/trending", 300);
 export const getProduct = (barcode: string) => get<{ data: Product }>(`/v1/products/${encodeURIComponent(barcode)}`, 3600);
 export const getProductSearch = (q: string) => get<{ data: Product[] }>(`/v1/products?q=${encodeURIComponent(q)}`, 3600);
+export const getPopularProducts = () => get<{ data: Product[] }>("/v1/products/popular", 1800);
 export const getProductIndex = () => get<{ data: string[] }>("/v1/products-index", 3600);
 export const getRecipes = (q = "") => get<{ data: RecipeLite[]; total: number }>(`/v1/recipes${q}`, 600);
 export const getRecipe = (slug: string) => get<{ data: Recipe; related: RecipeLite[] }>(`/v1/recipes/${encodeURIComponent(slug)}`, 600);

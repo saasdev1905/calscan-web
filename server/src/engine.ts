@@ -221,6 +221,16 @@ export class Engine {
 
   /** Slugs of products we have made pages for (sitemap). */
   productIndex(): string[] { return this.cache.get<string[]>("products:index").data ?? []; }
+  /** Cached products, most scanned first (no network; whatever is warm right now). */
+  popularProducts(limit = 60): Product[] {
+    const out: Product[] = [];
+    for (const slug of this.productIndex()) {
+      const code = slug.match(/(\d{6,14})$/)?.[1];
+      const p = code ? this.cache.get<Product>(`product:${code}`).data : null;
+      if (p) out.push(p);
+    }
+    return out.sort((a, b) => b.popularity - a.popularity).slice(0, limit);
+  }
 
   async productSearch(q: string): Promise<Product[]> {
     if (this.layers.products?.provider === "demo") return demo.DEMO_PRODUCTS.filter((p) => `${p.brand} ${p.name}`.toLowerCase().includes(q.toLowerCase()));
@@ -235,13 +245,41 @@ export class Engine {
   }
 
   /** Popular barcodes from config, fetched once a day so their pages are warm and in the sitemap. */
+  /**
+   * Seed the packaged-product tier so the pages are not empty on day one:
+   * config/products-seed.json holds search terms (brands, staples) and/or
+   * barcodes. Each term is searched on Open Food Facts sorted by scan count;
+   * only products passing the quality rules (photo, nutrients, recent edit,
+   * enough scans) are kept. Daily, cheap: ~1 request per term.
+   */
   private async seedProducts() {
     const file = this.layers.products?.options?.seedBarcodes;
     if (!file) return;
     const p = resolve(CONFIG_DIR, "..", file);
     if (!existsSync(p)) return;
-    const codes = JSON.parse(readFileSync(p, "utf8")) as string[];
-    for (const c of codes) { try { await this.product(c); } catch {} await sleep(500); }
+    const seeds = JSON.parse(readFileSync(p, "utf8")) as string[];
+    const ttl = (this.layers.products?.cacheSec?.product ?? 2_592_000) * 1000;
+    const rules = this.offRules();
+    let kept = 0;
+    for (const seed of seeds) {
+      try {
+        if (/^\d{6,14}$/.test(seed)) { if (await this.product(seed)) kept++; continue; }
+        const raws = await offSearch(seed);
+        for (const raw of raws) {
+          const prod = toProduct(raw, rules);
+          if (!prod) continue;
+          const key = `product:${prod.barcode}`;
+          if (this.cache.get<Product>(key).data) continue;
+          prod.image = this.images.ref(`product-${prod.barcode}`, prod.image) ?? prod.image;
+          this.cache.set(key, prod, "openfoodfacts", ttl);
+          this.indexProduct(prod.slug);
+          kept++;
+        }
+      } catch (e) { this.log.warn({ seed, err: String(e) }, "product seed failed"); }
+      await sleep(this.layers.products?.options?.pauseMs ?? 1500);
+    }
+    this.cache.saveSnapshot();
+    this.log.info({ seeds: seeds.length, kept, index: this.productIndex().length }, "products seeded");
   }
 
   // ---------- recipes ----------

@@ -142,6 +142,7 @@ export async function buildApp(engine: Engine, opts: { logger?: boolean } = {}) 
     publicCache(reply, 3600);
     return { data: await engine.productSearch(q) };
   });
+  app.get("/v1/products/popular", async (_req, reply) => { publicCache(reply, 1800); return { data: engine.popularProducts() }; });
   app.get("/v1/products-index", async (_req, reply) => { publicCache(reply, 3600); return { data: engine.productIndex() }; });
 
   // ---------- recipes ----------

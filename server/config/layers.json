@@ -30,7 +30,8 @@
       "minNutrients": 8,
       "minScans": 50,
       "maxAgeDays": 730,
-      "seedBarcodes": "config/products-seed.json"
+      "seedBarcodes": "config/products-seed.json",
+      "pauseMs": 1500
     },
     "_alternatives": [
       "openfoodfacts",
