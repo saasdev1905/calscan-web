@@ -719,3 +719,5 @@ body.noscroll{overflow:hidden}
 @media (max-width:860px){.pw3{height:calc(100dvh - 64px - 64px - 8px);min-height:380px}.pw3h{font-size:22px}}
 
 .pwjourney{padding:0;overflow:hidden;border-radius:26px}.pwjourney img{display:block;width:100%;height:auto;max-height:100%;object-fit:cover}
+
+.pw3pay{width:min(100%,420px);display:grid;gap:12px}.pw3pay .pwjourney{width:100%}.pw3pay .pw3plans{margin:0;width:100%}

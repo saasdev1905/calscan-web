@@ -162,32 +162,33 @@ export function Paywall({ product, signedIn, credits }: PaywallProps) {
   const [step, setStep] = useState(0);
   const [plan, setPlan] = useState<"monthly" | "weekly">("monthly");
   const c = COPY[product];
-  const last = step === 3;
-  const cur = last || step === 0 ? null : c.steps[step - 1];
+  const last = step === 2;
+  const cur = last ? null : c.steps[step];
   return (
     <div className="pw3" data-step={step}>
-      <div className="pw3top"><span className="pw2prem">Premium</span><span>{c.name}</span><span className="pw3dots">{[0, 1, 2, 3].map((i) => <i key={i} className={i <= step ? "on" : ""} />)}</span></div>
-      {step === 0 ? (
-        <FitBox key="journey"><div className="phone pwjourney"><img src="/pw/journey.gif" alt="" /><div className="phoneglow" /></div></FitBox>
-      ) : !last ? (
+      <div className="pw3top"><span className="pw2prem">Premium</span><span>{c.name}</span><span className="pw3dots">{[0, 1, 2].map((i) => <i key={i} className={i <= step ? "on" : ""} />)}</span></div>
+      {!last ? (
         <FitBox key={`${product}-${step}`}><div className="phone">
           <div className="phonebar"><i /><i /><i /></div>
-          <div className="phonebody"><Stage product={product} step={step - 1} /></div>
+          <div className="phonebody"><Stage product={product} step={step} /></div>
           <div className="phoneglow" />
         </div></FitBox>
       ) : (
-        <div className="pwplans pw3plans"><div className="pw3unlock">{c.unlock.map((u) => <span key={u}><Icon n="target" size={12} />{u}</span>)}</div>
+        <FitBox key="plans"><div className="pw3pay">
+          <div className="phone pwjourney"><img src="/pw/journey.gif" alt="" /></div>
+          <div className="pwplans pw3plans">
           <button type="button" className={`pwplan${plan === "monthly" ? " on" : ""}`} aria-pressed={plan === "monthly"} onClick={() => setPlan("monthly")}><span className="pwbadge">Best value</span><b>$15</b><small>per month</small></button>
           <button type="button" className={`pwplan${plan === "weekly" ? " on" : ""}`} aria-pressed={plan === "weekly"} onClick={() => setPlan("weekly")}><b>$5</b><small>per week</small></button>
-        </div>
+          </div>
+        </div></FitBox>
       )}
-      <h2 className="pw3h">{step === 0 ? "Your turn." : last ? `${c.name} Premium` : cur!.title}</h2>
+      <h2 className="pw3h">{last ? "Your turn." : cur!.title}</h2>
       <div className="pw2act">
         {last
           ? <Link className="btn gold pwcta" href={`/checkout?product=${product}&plan=${plan}`}>{plan === "monthly" ? "Unlock · $15/month" : "Unlock · $5/week"}</Link>
           : <button type="button" className="btn gold pwcta" onClick={() => setStep(step + 1)}>Continue →</button>}
         {last && credits && <Link className="pwalt" href={`/checkout?product=${product}&credits=${credits.n}`}>Or {credits.label} · ${credits.price}</Link>}
-        <p className="pwfine">{last ? "Cancel any time · Stripe" : `${step + 1} / 4`}{!signedIn ? <> · <Link href="/account">Sign in</Link></> : null}{step > 0 && <> · <button type="button" className="pwback" onClick={() => setStep(step - 1)}>Back</button></>}</p>
+        <p className="pwfine">{last ? "Cancel any time · Stripe" : `${step + 1} / 3`}{!signedIn ? <> · <Link href="/account">Sign in</Link></> : null}{step > 0 && <> · <button type="button" className="pwback" onClick={() => setStep(step - 1)}>Back</button></>}</p>
       </div>
     </div>
   );
